@@ -35,10 +35,25 @@ public final class LearnerActivityContextProvider {
             double nearbyObservationRadius,
             boolean includePeerObservations,
             int maxScienceTools,
+            long scienceToolsLookbackMs,
             long positionLookbackMs,
             int positionRowLimit,
             boolean includeProgress
     ) {
+        /** Default window for "recent" science measurements: 24 hours. */
+        public static final long DEFAULT_SCIENCE_TOOLS_LOOKBACK_MS = 86_400_000L;
+
+        /**
+         * Earliest measurement time (epoch ms) that counts as recent. Returns 0, which matches every row,
+         * when the lookback is 0 (no time limit).
+         */
+        public long scienceToolsSince(long nowMs) {
+            if (scienceToolsLookbackMs <= 0L) {
+                return 0L;
+            }
+            return Math.max(0L, nowMs - scienceToolsLookbackMs);
+        }
+
         public static QueryOptions fromConfig(FileConfiguration cfg) {
             return new QueryOptions(
                     Math.max(0, cfg.getInt("llm.activity-context.max-own-observations", 10)),
@@ -46,6 +61,8 @@ public final class LearnerActivityContextProvider {
                     Math.max(1.0, cfg.getDouble("llm.activity-context.nearby-observation-radius", 80.0)),
                     cfg.getBoolean("llm.activity-context.include-peer-observations", true),
                     Math.max(0, cfg.getInt("llm.activity-context.max-science-tools", 12)),
+                    Math.max(0L, cfg.getLong("llm.activity-context.science-tools-lookback-ms",
+                            DEFAULT_SCIENCE_TOOLS_LOOKBACK_MS)),
                     Math.max(60_000L, cfg.getLong("llm.activity-context.position-lookback-ms", 900_000L)),
                     Math.max(20, cfg.getInt("llm.activity-context.position-row-limit", 200)),
                     cfg.getBoolean("llm.activity-context.include-progress", true)
@@ -76,6 +93,13 @@ public final class LearnerActivityContextProvider {
     }
 
     public static String formatForPrompt(LearnerActivitySnapshot snapshot, Player player) {
+        return formatForPrompt(snapshot, player, System.currentTimeMillis());
+    }
+
+    /**
+     * @param nowMs current time (epoch ms); used to say how old each stored record is
+     */
+    public static String formatForPrompt(LearnerActivitySnapshot snapshot, Player player, long nowMs) {
         if (snapshot == null || snapshot.isEmpty()) {
             // Still show live location if we have a player and no DB rows.
             if (player == null || !player.isOnline()) {
@@ -111,7 +135,8 @@ public final class LearnerActivityContextProvider {
 
         ProgressScore progress = snapshot.progress();
         if (progress != null) {
-            out.append("\n### Progress (latest)\n");
+            out.append("\n### Progress (").append(progressFreshness(progress.time(), nowMs)).append(")\n");
+            out.append("These scores were saved earlier and do not include activity since then.\n");
             out.append(String.format(Locale.ROOT,
                     "observation=%.2f science_tools=%.2f exploration=%.2f quest=%.2f poi_exploration=%.2f overall=%.2f\n",
                     progress.observation(),
@@ -158,7 +183,9 @@ public final class LearnerActivityContextProvider {
                         .append(" (")
                         .append(fmt(row.x())).append(", ")
                         .append(fmt(row.y())).append(", ")
-                        .append(fmt(row.z())).append(")\n");
+                        .append(fmt(row.z())).append(")")
+                        .append(ageSuffix(row.time(), nowMs))
+                        .append('\n');
             }
         }
 
@@ -337,6 +364,47 @@ public final class LearnerActivityContextProvider {
 
     private static String fmt(double value) {
         return String.format(Locale.ROOT, "%.0f", value);
+    }
+
+    /**
+     * Heading note for the stored progress row. whimc_progress is written by Student Feedback (when a
+     * session ends), so the newest row describes an earlier point in time, not the current activity.
+     */
+    static String progressFreshness(long savedMs, long nowMs) {
+        String age = describeAge(savedMs, nowMs);
+        return age.isEmpty() ? "last saved score, not live" : "last saved " + age + ", not live";
+    }
+
+    /** Line suffix such as ", 5 min ago"; empty when the record has no usable timestamp. */
+    static String ageSuffix(long timeMs, long nowMs) {
+        String age = describeAge(timeMs, nowMs);
+        return age.isEmpty() ? "" : ", " + age;
+    }
+
+    /**
+     * Coarse relative age of a stored record: "just now", "5 min ago", "3 h ago", "2 d ago".
+     * Empty when either time is missing or the record is dated more than a minute in the future.
+     */
+    static String describeAge(long timeMs, long nowMs) {
+        if (timeMs <= 0L || nowMs <= 0L) {
+            return "";
+        }
+        long delta = nowMs - timeMs;
+        if (delta < -60_000L) {
+            return "";
+        }
+        long minutes = Math.max(0L, delta) / 60_000L;
+        if (minutes < 1L) {
+            return "just now";
+        }
+        if (minutes < 60L) {
+            return minutes + " min ago";
+        }
+        long hours = minutes / 60L;
+        if (hours < 48L) {
+            return hours + " h ago";
+        }
+        return (hours / 24L) + " d ago";
     }
 
     private static String blankToUnknown(String value) {
