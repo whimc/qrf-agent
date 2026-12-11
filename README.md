@@ -178,9 +178,9 @@ When enabled, each LLM turn (dialogue **Discuss something** with `llm.use-for-re
 
 | Table | What is injected |
 |-------|------------------|
-| `whimc_progress` | Latest component scores (observation, tools, exploration, quest, POI, overall) |
+| `whimc_progress` | Saved component scores (observation, tools, exploration, quest, POI, overall), labelled with how long ago the scored session started |
 | `whimc_player_positions` | Recent path summarized to biomes / hotspots |
-| `whimc_sciencetools` | Recent measurements for this player |
+| `whimc_sciencetools` | This player's measurements from the lookback window, each with its age |
 | `whimc_observations` | This player's recent active observations + nearby peers' public ones |
 
 | Key | Default | Description |
@@ -191,9 +191,10 @@ When enabled, each LLM turn (dialogue **Discuss something** with `llm.use-for-re
 | `llm.activity-context.nearby-observation-radius` | `80` | Peer observation search radius (blocks) |
 | `llm.activity-context.include-peer-observations` | `true` | Include other students' nearby observations |
 | `llm.activity-context.max-science-tools` | `12` | Cap for recent science-tool readings |
+| `llm.activity-context.science-tools-lookback-ms` | `86400000` | How far back a science-tool reading still counts as recent (24 h). `0` = no time limit |
 | `llm.activity-context.position-lookback-ms` | `900000` | How far back to read positions (15 min) |
 | `llm.activity-context.position-row-limit` | `200` | Max position rows fetched before summarizing |
-| `llm.activity-context.include-progress` | `true` | Include latest `whimc_progress` scores |
+| `llm.activity-context.include-progress` | `true` | Include the latest stored `whimc_progress` scores and label when the scored session started |
 
 Example:
 
