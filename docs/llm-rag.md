@@ -175,7 +175,7 @@ These also extend the system prompt but are separate from `llm-context`:
 
 When `llm.activity-context.enabled` is true, each LLM turn (dialogue discuss + `/agent chat test`) queries the same MySQL database as `mysql:` for:
 
-- `whimc_progress` — last saved component scores, labelled with how long ago they were saved (not live)
+- `whimc_progress` — saved component scores, labelled with how long ago the scored session started. Later activity is excluded from the saved assessment
 - `whimc_player_positions` — recent trail summarized to biomes / hotspots (not every 2s row)
 - `whimc_sciencetools` — this player's measurements from the last `science-tools-lookback-ms` (default 24 h), each with its age
 - `whimc_observations` — this player's recent active observations, plus nearby peers' public observations

@@ -135,8 +135,8 @@ public final class LearnerActivityContextProvider {
 
         ProgressScore progress = snapshot.progress();
         if (progress != null) {
-            out.append("\n### Progress (").append(progressFreshness(progress.time(), nowMs)).append(")\n");
-            out.append("These scores were saved earlier and do not include activity since then.\n");
+            out.append("\n### Progress (").append(scoredSessionLabel(progress.time(), nowMs)).append(")\n");
+            out.append("These saved scores exclude activity after the assessment.\n");
             out.append(String.format(Locale.ROOT,
                     "observation=%.2f science_tools=%.2f exploration=%.2f quest=%.2f poi_exploration=%.2f overall=%.2f\n",
                     progress.observation(),
@@ -366,13 +366,10 @@ public final class LearnerActivityContextProvider {
         return String.format(Locale.ROOT, "%.0f", value);
     }
 
-    /**
-     * Heading note for the stored progress row. whimc_progress is written by Student Feedback (when a
-     * session ends), so the newest row describes an earlier point in time, not the current activity.
-     */
-    static String progressFreshness(long savedMs, long nowMs) {
-        String age = describeAge(savedMs, nowMs);
-        return age.isEmpty() ? "last saved score, not live" : "last saved " + age + ", not live";
+    /** Student Feedback stores the start of the assessed session in whimc_progress.time. */
+    static String scoredSessionLabel(long sessionStartMs, long nowMs) {
+        String age = describeAge(sessionStartMs, nowMs);
+        return age.isEmpty() ? "saved session scores" : "scored session started " + age;
     }
 
     /** Line suffix such as ", 5 min ago"; empty when the record has no usable timestamp. */
