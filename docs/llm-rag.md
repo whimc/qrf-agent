@@ -175,9 +175,9 @@ These also extend the system prompt but are separate from `llm-context`:
 
 When `llm.activity-context.enabled` is true, each LLM turn (dialogue discuss + `/agent chat test`) queries the same MySQL database as `mysql:` for:
 
-- `whimc_progress` — latest component scores
+- `whimc_progress` — last saved component scores, labelled with how long ago they were saved (not live)
 - `whimc_player_positions` — recent trail summarized to biomes / hotspots (not every 2s row)
-- `whimc_sciencetools` — recent measurements for this player
+- `whimc_sciencetools` — this player's measurements from the last `science-tools-lookback-ms` (default 24 h), each with its age
 - `whimc_observations` — this player's recent active observations, plus nearby peers' public observations
 
 The prompt also includes the player's **live** coordinates. Results are appended under `## Learner activity context` with instructions to ground directions and notice strong peer observations.
@@ -190,6 +190,7 @@ The prompt also includes the player's **live** coordinates. Results are appended
 | `nearby-observation-radius` | `80` |
 | `include-peer-observations` | `true` |
 | `max-science-tools` | `12` |
+| `science-tools-lookback-ms` | `86400000` |
 | `position-lookback-ms` | `900000` |
 | `position-row-limit` | `200` |
 | `include-progress` | `true` |

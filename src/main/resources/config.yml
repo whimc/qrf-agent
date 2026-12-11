@@ -129,6 +129,9 @@ llm:
     nearby-observation-radius: 80
     include-peer-observations: true
     max-science-tools: 12
+    # Only measurements newer than this count as "recent" (default 24 h). Without a limit, an account
+    # reused across camps lists readings from earlier camps. 0 = no time limit.
+    science-tools-lookback-ms: 86400000
     # Position trail is summarized (biomes / hotspots); not every 2s row.
     position-lookback-ms: 900000
     position-row-limit: 200

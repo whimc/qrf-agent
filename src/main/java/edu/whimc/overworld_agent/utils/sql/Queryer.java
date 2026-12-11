@@ -148,9 +148,10 @@ public class Queryer {
                     + "AND x BETWEEN ? AND ? AND z BETWEEN ? AND ? "
                     + "ORDER BY time DESC LIMIT ?";
 
+    /** The time floor keeps readings from earlier camps on a reused account out of the "recent" list. */
     private static final String QUERY_RECENT_SCIENCE_TOOLS =
             "SELECT tool, measurement, x, y, z, world, time FROM whimc_sciencetools "
-                    + "WHERE uuid = ? ORDER BY time DESC LIMIT ?";
+                    + "WHERE uuid = ? AND time >= ? ORDER BY time DESC LIMIT ?";
 
     private static final String QUERY_RECENT_POSITIONS =
             "SELECT x, y, z, world, biome, time FROM whimc_player_positions "
@@ -951,7 +952,11 @@ public class Queryer {
                             options.maxPeerObservations());
                 }
                 if (options.maxScienceTools() > 0) {
-                    scienceTools = queryRecentScienceTools(connection, uuid, options.maxScienceTools());
+                    scienceTools = queryRecentScienceTools(
+                            connection,
+                            uuid,
+                            options.scienceToolsSince(now),
+                            options.maxScienceTools());
                 }
                 List<PositionSample> samples = queryRecentPositions(
                         connection,
@@ -1091,11 +1096,12 @@ public class Queryer {
                 distance);
     }
 
-    private List<ScienceToolRow> queryRecentScienceTools(Connection connection, String uuid, int limit) {
+    private List<ScienceToolRow> queryRecentScienceTools(Connection connection, String uuid, long sinceMs, int limit) {
         List<ScienceToolRow> out = new ArrayList<>();
         try (PreparedStatement statement = connection.prepareStatement(QUERY_RECENT_SCIENCE_TOOLS)) {
             statement.setString(1, uuid);
-            statement.setInt(2, limit);
+            statement.setLong(2, sinceMs);
+            statement.setInt(3, limit);
             try (ResultSet results = statement.executeQuery()) {
                 while (results.next()) {
                     out.add(new ScienceToolRow(
