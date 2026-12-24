@@ -136,8 +136,8 @@ llm:
     position-lookback-ms: 900000
     position-row-limit: 200
     include-progress: true
-  # When Journey is installed, append destinations to the LLM system prompt and run navigation
-  # when the model emits JOURNEY:<name_id> or the player message matches a known destination.
+  # Free discussion can start a path search for an explicit request naming one listed destination.
+  # A scene comment, a place mention or a model directive alone never starts a search.
   journey-actions:
     enabled: true
     max-destinations: 60

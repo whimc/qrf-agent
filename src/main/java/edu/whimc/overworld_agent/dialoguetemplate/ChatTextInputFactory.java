@@ -8,9 +8,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.Plugin;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -30,6 +32,17 @@ public final class ChatTextInputFactory implements Listener {
 
     private final Plugin plugin;
     private final Map<UUID, PendingInput> pending = new ConcurrentHashMap<>();
+    private final Map<UUID, ChatHistory> visits = new HashMap<>();
+
+    // Main thread only. Replacing the object invalidates late replies even after a round trip.
+    ChatHistory currentVisit(Player player) {
+        return visits.computeIfAbsent(player.getUniqueId(), id -> new ChatHistory(player.getWorld().getUID()));
+    }
+
+    boolean isCurrentVisit(Player player, ChatHistory visit) {
+        return player.isOnline() && visits.get(player.getUniqueId()) == visit
+                && visit.inWorld(player.getWorld().getUID());
+    }
 
     public ChatTextInputFactory(Plugin plugin) {
         this.plugin = plugin;
@@ -45,6 +58,7 @@ public final class ChatTextInputFactory implements Listener {
         if (!player.isOnline()) {
             return;
         }
+        visits.remove(player.getUniqueId());
         pending.put(player.getUniqueId(), new PendingInput(onSubmit, false));
         for (String line : instructionLines) {
             player.sendMessage(line);
@@ -61,6 +75,7 @@ public final class ChatTextInputFactory implements Listener {
         if (!player.isOnline()) {
             return;
         }
+        visits.remove(player.getUniqueId());
         pending.put(player.getUniqueId(), new PendingInput(onMessage, true));
         for (String line : instructionLines) {
             player.sendMessage(line);
@@ -80,29 +95,22 @@ public final class ChatTextInputFactory implements Listener {
         event.setCancelled(true);
         String plain = PlainTextComponentSerializer.plainText().serialize(event.message()).trim();
 
-        if (input.session()) {
-            if (isSessionExit(plain)) {
-                pending.remove(player.getUniqueId());
-                Bukkit.getScheduler().runTask(plugin, () -> {
-                    if (player.isOnline()) {
-                        player.sendMessage(ChatColor.YELLOW + "AI chat mode ended.");
-                    }
-                });
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            UUID id = player.getUniqueId();
+            if (!player.isOnline() || pending.get(id) != input) {
                 return;
             }
-            Bukkit.getScheduler().runTask(plugin, () -> {
-                if (player.isOnline()) {
+            if (input.session()) {
+                if (isSessionExit(plain)) {
+                    pending.remove(id);
+                    visits.remove(id);
+                    player.sendMessage(ChatColor.YELLOW + "AI chat mode ended.");
+                } else {
                     input.callback().accept(plain);
                 }
-            });
-            return;
-        }
-
-        pending.remove(player.getUniqueId());
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            if (!player.isOnline()) {
                 return;
             }
+            pending.remove(id);
             if ("cancel".equalsIgnoreCase(plain)) {
                 player.sendMessage(ChatColor.RED + "Cancelled.");
                 return;
@@ -116,7 +124,25 @@ public final class ChatTextInputFactory implements Listener {
     }
 
     @EventHandler
+    public void onWorldChange(PlayerChangedWorldEvent event) {
+        UUID id = event.getPlayer().getUniqueId();
+        visits.remove(id);
+        JourneyNavigationHelper.supersede(id);
+        // Keep discussion open while invalidating chat lines queued before the portal.
+        PendingInput input = pending.get(id);
+        if (input == null) return;
+        if (input.session()) {
+            pending.put(id, new PendingInput(input.callback(), true));
+        } else {
+            pending.remove(id);
+            event.getPlayer().sendMessage("World changed. Your agent prompt closed. Reopen the menu to reply privately.");
+        }
+    }
+
+    @EventHandler
     public void onQuit(PlayerQuitEvent event) {
+        JourneyNavigationHelper.supersede(event.getPlayer().getUniqueId());
         pending.remove(event.getPlayer().getUniqueId());
+        visits.remove(event.getPlayer().getUniqueId());
     }
 }

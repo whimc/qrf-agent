@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 
 /**
  * Lets the optional LLM trigger Journey navigation via a structured {@code JOURNEY:name_id}
- * directive (own line or trailing) and fuzzy matching against the guidance catalog.
+ * directive (own line or trailing) after an explicit player request for a listed destination.
  */
 public final class JourneyLlmBridge {
 
@@ -28,6 +28,21 @@ public final class JourneyLlmBridge {
             "(?i)(?:^|[\\s.!?])JOURNEY\\s*:\\s*([A-Za-z0-9_.:/-]+)\\s*$");
 
     public record ParsedReply(String displayText, String journeyNameId) {}
+
+    /** Only the current player message can authorize a route. Scene snapshots never qualify. */
+    private static final Pattern REQUEST = Pattern.compile(
+            "^(?:please )?(?:(?:can|could|would|will) you )?(?:please )?"
+            + "(?:(?:take|lead|guide|bring|direct|navigate|walk) (?:me |us )?to"
+            + "|show (?:me|us) (?:the )?(?:way|route|path|trail|directions) to"
+            + "|(?:get |find )?(?:a |the )?(?:route|path|trail|directions) to"
+            + "|how (?:can|do) (?:i|we) get to) (.+?)$");
+
+    enum TurnKind { SCENE, DIRECTIONS, DISCUSSION }
+
+    static TurnKind kind(boolean scene, String message) {
+        if (scene) return TurnKind.SCENE;
+        return REQUEST.matcher(normalize(message)).matches() ? TurnKind.DIRECTIONS : TurnKind.DISCUSSION;
+    }
 
     private JourneyLlmBridge() {}
 
@@ -45,13 +60,15 @@ public final class JourneyLlmBridge {
 
         StringBuilder block = new StringBuilder();
         block.append("\n\n## Navigation (Journey plugin)\n");
-        block.append("When you want the server to take the player somewhere from the list below, ");
-        block.append("end your reply with a FINAL line that contains ONLY this (no other words on that line):\n");
-        block.append("JOURNEY:<name_id>\n");
-        block.append("That line is stripped before the player sees your message — it does not count toward ");
-        block.append("your 2-sentence limit. Use the name_id from the list (not the display label). ");
-        block.append("Do not write Journey: inline inside a sentence.\n");
-        block.append("Available destinations (name_id — label):\n");
+        block.append("Journey starts a path search. If a path is found, the player sees a trail to follow. ")
+                .append("You cannot teleport players or provide clickable links. Never promise arrival or a successful route. ")
+                .append("Let the plugin report the destination and the search result.\n")
+                .append("Only when the player explicitly asks for directions to one listed destination, ")
+                .append("end your reply with its name_id on a separate final line in this format.\n")
+                .append("JOURNEY:<name_id>\n")
+                .append("This line is hidden and does not count toward the two-sentence limit. ")
+                .append("For questions about a place, refusals and scene comments, omit the line.\n")
+                .append("Available destinations (name_id — label)\n");
         for (JourneyGuidanceCatalog.Destination d : sorted) {
             block.append("- ").append(d.jtKey()).append(" — ").append(d.label()).append('\n');
         }
@@ -89,51 +106,40 @@ public final class JourneyLlmBridge {
     }
 
     /**
-     * Best-effort match of free text (player message or destination phrase) to a catalog entry.
+     * Resolve the destination from the current request, independently of the model. A directive
+     * may confirm that exact entry. Neither the model nor the classifier can invent a destination.
      */
-    public static Optional<String> matchDestination(String text, List<JourneyGuidanceCatalog.Destination> destinations) {
-        if (StringUtils.isBlank(text) || destinations == null || destinations.isEmpty()) {
-            return Optional.empty();
-        }
-        String norm = normalize(text);
-        if (norm.isBlank()) {
-            return Optional.empty();
-        }
-
-        JourneyGuidanceCatalog.Destination best = null;
-        int bestScore = 0;
-        for (JourneyGuidanceCatalog.Destination d : destinations) {
-            int score = scoreMatch(norm, d);
-            if (score > bestScore) {
-                bestScore = score;
-                best = d;
-            }
-        }
-        if (best != null && bestScore >= 80) {
-            return Optional.of(best.jtKey());
-        }
-        return Optional.empty();
+    static Optional<JourneyNavigationHelper.Request> route(boolean scene, String message, String directive,
+            List<JourneyGuidanceCatalog.Destination> destinations) {
+        if (scene) return Optional.empty();
+        return requestedDestination(message, destinations)
+                .filter(d -> directive == null || d.jtKey().equalsIgnoreCase(directive))
+                .map(d -> new JourneyNavigationHelper.Request(d.jtKey(), d.label(),
+                        directive == null ? "text_match" : "directive"));
     }
 
-    private static int scoreMatch(String norm, JourneyGuidanceCatalog.Destination d) {
-        String labelNorm = normalize(d.label());
-        String keyNorm = normalize(stripScopePrefix(d.jtKey()));
-        if (norm.equals(labelNorm) || norm.equals(keyNorm)) {
-            return 100;
+    public static Optional<String> matchDestination(String text, List<JourneyGuidanceCatalog.Destination> destinations) {
+        return requestedDestination(text, destinations).map(JourneyGuidanceCatalog.Destination::jtKey);
+    }
+
+    private static Optional<JourneyGuidanceCatalog.Destination> requestedDestination(String text,
+            List<JourneyGuidanceCatalog.Destination> destinations) {
+        if (destinations == null || destinations.isEmpty()) return Optional.empty();
+        Matcher request = REQUEST.matcher(normalize(text));
+        if (!request.matches()) return Optional.empty();
+        String target = request.group(1).replaceFirst(" please$", "").replaceFirst("^the ", "");
+        if (target.length() < 3) return Optional.empty();
+        JourneyGuidanceCatalog.Destination matched = null;
+        for (var d : destinations) {
+            if (StringUtils.isBlank(d.jtKey())) continue;
+            String label = normalize(d.label()).replaceFirst("^the ", "");
+            if (!target.equals(label) && !target.equals(normalize(d.jtKey()))
+                    && !target.equals(normalize(stripScopePrefix(d.jtKey())))) continue;
+            // A duplicate label can identify different waypoints. Never choose by iteration order.
+            if (matched != null && !matched.jtKey().equalsIgnoreCase(d.jtKey())) return Optional.empty();
+            matched = d;
         }
-        if (labelNorm.contains(norm) || norm.contains(labelNorm)) {
-            return 90;
-        }
-        if (keyNorm.contains(norm) || norm.contains(keyNorm)) {
-            return 85;
-        }
-        if (labelNorm.length() >= 4 && norm.contains(labelNorm)) {
-            return 88;
-        }
-        if (keyNorm.length() >= 4 && norm.contains(keyNorm)) {
-            return 86;
-        }
-        return 0;
+        return Optional.ofNullable(matched);
     }
 
     private static String stripScopePrefix(String jtKey) {
@@ -151,7 +157,7 @@ public final class JourneyLlmBridge {
         if (text == null) {
             return "";
         }
-        return text.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "");
+        return text.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", " ").trim();
     }
 
     public static List<JourneyGuidanceCatalog.Destination> fromWaypointChoices(

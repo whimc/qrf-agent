@@ -133,14 +133,18 @@ When **Journey** is installed and the player uses **free discussion** with `llm.
 
 | Key | Description |
 |-----|-------------|
-| `llm.journey-actions.enabled` | When `true`, appends the Journey destination catalog to the system prompt and may run `/journey server waypoint …` after the LLM reply. |
+| `llm.journey-actions.enabled` | When `true`, an explicit directions request can include the Journey catalog and start a route search after the reply. |
 | `llm.journey-actions.max-destinations` | Max destinations listed in the prompt (default `60`). |
 
-The model may end its reply with a line `JOURNEY:<name_id>` (stripped before the player sees it). The plugin also fuzzy-matches the player’s message against known `name_id` / labels.
+A player can ask “Take me to the Wind Turbine” or “How do I get to the Wind Turbine?” The current message must ask for directions in English and specify one complete, unambiguous catalog label or ID. The model may confirm that destination with a hidden `JOURNEY:<name_id>` line. A conflicting or unknown ID cancels the action. Without a directive the explicit request can still match by text. A refusal, a casual place mention and the **Look at this!** button stay out of navigation. Players can use the menu for other phrasing.
+
+The plugin asks Journey to search for a path. A successful search can produce a trail to follow. The model is instructed to leave route status to the plugin and avoid promises of teleportation, links or arrival. The instructions alone cannot guarantee the wording of a generated answer.
 
 #### Journey guidance dispatch (`journey.*`)
 
-Guidance menu clicks and PMML **guidance** intents dispatch navigation as the player. Prefer **`dispatch-command: auto`** (default): runs **`/journey server waypoint <name_id>`**, which avoids `/jt` merging all Journey scopes.
+Guidance menu choices and explicit chat requests dispatch as the player. Local template mode uses the same request check. Scene snapshots and directions requests bypass predicted tool commands. The default **`dispatch-command: auto`** tries the Journey API first. An unavailable API falls back to **`/journey server waypoint <name_id>`**. The command path can confirm command acceptance only.
+
+The API reports the destination at search start. A failed requested search offers another choice. Canceled or superseded requests stay silent. Journey controls the search timeout and its own status messages. The console records `source` and `destination_id` for each dispatch, with sources `menu`, `directive` or `text_match`. For discussion turns the `journey_dispatch` event also stores those fields. The event records an attempt. A separate completion message records the API outcome. Menu clicks keep their existing Guidance interaction and have no synthetic chat turn.
 
 | Key | Default | Description |
 |-----|---------|-------------|
@@ -191,8 +195,8 @@ When enabled, each LLM turn (dialogue **Discuss something** with `llm.use-for-re
 | `llm.activity-context.nearby-observation-radius` | `80` | Peer observation search radius (blocks) |
 | `llm.activity-context.include-peer-observations` | `true` | Include other students' nearby observations |
 | `llm.activity-context.max-science-tools` | `12` | Cap for recent science-tool readings |
-| `llm.activity-context.science-tools-lookback-ms` | `86400000` | How far back a science-tool reading still counts as recent (24 h). `0` = no time limit |
-| `llm.activity-context.position-lookback-ms` | `900000` | How far back to read positions (15 min) |
+| `llm.activity-context.science-tools-lookback-ms` | `86400000` | Rolling science window (24 h). This can include earlier logins on a shared account. `0` removes the time limit |
+| `llm.activity-context.position-lookback-ms` | `900000` | How far back to read positions (15 min). Tracker timestamps may use seconds or milliseconds |
 | `llm.activity-context.position-row-limit` | `200` | Max position rows fetched before summarizing |
 | `llm.activity-context.include-progress` | `true` | Include the latest stored `whimc_progress` scores and label when the scored session started |
 
@@ -283,7 +287,7 @@ Separate from embodied right-click dialogue and from `llm.use-for-reply` on the 
 1. Player runs `/agent chat test`.
 2. Each chat line is intercepted (public chat is cancelled; the player sees a private `You: …` echo).
 3. The plugin builds a system prompt from world/`llm.system-prompt`, optional **RAG** (`llm.rag`), optional **nearby NPC context** (`llm.npc-context`), and optional **learner activity** (`llm.activity-context`).
-4. Up to **10** prior user/assistant lines in the session are prepended to the user message for short-term memory.
+4. Both discussion modes remember at most **five exchanges** from the last **five minutes** in this world visit. Crossing a world boundary clears prompt memory and discards late replies. Ongoing chat can continue. The optional learner activity block and stored research records have separate retention rules.
 5. The LLM runs **async**; the player sees `Thinking…` then the assistant reply.
 6. Type **`exit`**, **`quit`**, **`stop`**, or run `/agent chat end` to leave the mode. Quitting the server also ends the session.
 
@@ -291,7 +295,7 @@ Separate from embodied right-click dialogue and from `llm.use-for-reply` on the 
 
 **Research logging (MySQL)**
 
-Each turn from **`/agent chat test`** and from **dialogue free discussion** (Discuss something → chat input, `command = dialogue_discussion`) is stored for analysis (conversation id, turn index, provider/model, latency, status, errors). PMML-only dialogue turns log with `provider = pmml`; LLM dialogue turns include full request/response payloads. Related tables:
+Each completed turn from **`/agent chat test`** and from **dialogue free discussion** (Discuss something → chat input, `command = dialogue_discussion`) is stored for analysis (conversation id, turn index, provider/model, latency, status, errors). PMML-only dialogue turns log with `provider = pmml`; LLM dialogue turns include the prompt and the response prepared for display. Hidden navigation directives are tracked by dispatch source and destination without retaining an extra copy of the raw model reply. Related tables:
 
 | Table | Purpose |
 |-------|---------|
@@ -382,12 +386,14 @@ Use these as **`<skin>`** after **`player`**; names are **lowercase** and must m
 
 ## Player dialogue options
 
+Each menu line is single use. Selecting an expired or already-used option explains how to reopen the menu. Old options expire on a world change or logout.
+
 The main menu lists **free discussion first** ("I want to discuss something"), then guidance, scores, build, edit, and close.
 
 ### Guide
 | Dialogue option | Description |
 |-----------------|-------------|
-| Free discussion | **First option** in the menu. **Ongoing AI chat mode**: clicking toggles chat mode on and every chat message is routed to the agent through **`doResponse()`** (PMML intent by default; **`llm.use-for-reply`** when an `LlmProvider` is configured, with short-term conversation history). Type **`stop`** or **`exit`** in chat to end the session. |
+| Free discussion | **First option** in the menu. **Ongoing AI chat mode**: clicking toggles chat mode on and every chat message is routed to the agent through **`doResponse`** (PMML intent by default; **`llm.use-for-reply`** when an `LlmProvider` is configured, with short-term conversation history). Type **`stop`** or **`exit`** in chat to end the session. |
 | Look at this! | Gathers a live **scene summary** (biome, nearby blocks, WorldGuard regions at the player's feet, nearby Journey `poi-*` / `npc-*` destinations) and asks the LLM (with world RAG) for a short scientific comment. Toggle with **`template-gui.show-look-at-this`**. |
 | Guidance ("something cool") | If **Journey** is present and **`template-gui.show-guidance`** is true: shows the **3 nearest** **`poi-*` / `npc-*`** destinations on the player's **current world**. Each choice runs Journey navigation as the player. Falls back to **chat** entry if none are nearby. |
 | Scores | Runs **`/progress`** (e.g. **WHIMC-StudentFeedback**); session is ensured when possible. |

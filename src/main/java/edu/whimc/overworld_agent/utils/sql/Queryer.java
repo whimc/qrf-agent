@@ -153,9 +153,12 @@ public class Queryer {
             "SELECT tool, measurement, x, y, z, world, time FROM whimc_sciencetools "
                     + "WHERE uuid = ? AND time >= ? ORDER BY time DESC LIMIT ?";
 
+    // PositionTracker writes epoch seconds. Keep millisecond records compatible and sort
+    // both clocks together before limiting the results. Leave the indexed time column bare in WHERE.
     private static final String QUERY_RECENT_POSITIONS =
-            "SELECT x, y, z, world, biome, time FROM whimc_player_positions "
-                    + "WHERE uuid = ? AND time >= ? ORDER BY time DESC LIMIT ?";
+            "SELECT x, y, z, world, biome, CASE WHEN time <= ? THEN time * 1000 ELSE time END AS sampled_ms "
+                    + "FROM whimc_player_positions WHERE uuid = ? "
+                    + "AND (time BETWEEN ? AND ? OR time BETWEEN ? AND ?) ORDER BY sampled_ms DESC LIMIT ?";
 
     private final OverworldAgent plugin;
     private final MySQLConnection sqlConnection;
@@ -962,6 +965,7 @@ public class Queryer {
                         connection,
                         uuid,
                         now - options.positionLookbackMs(),
+                        now,
                         options.positionRowLimit());
                 positionSummary = LearnerActivityContextProvider.summarizePositions(samples, 5, 5);
             } catch (SQLException exc) {
@@ -1120,12 +1124,18 @@ public class Queryer {
         return out;
     }
 
-    private List<PositionSample> queryRecentPositions(Connection connection, String uuid, long sinceTime, int limit) {
+    static List<PositionSample> queryRecentPositions(
+            Connection connection, String uuid, long sinceMs, long nowMs, int limit) throws SQLException {
+        long lastSecond = Math.floorDiv(nowMs, 1_000L);
         List<PositionSample> out = new ArrayList<>();
         try (PreparedStatement statement = connection.prepareStatement(QUERY_RECENT_POSITIONS)) {
-            statement.setString(1, uuid);
-            statement.setLong(2, sinceTime);
-            statement.setInt(3, limit);
+            statement.setLong(1, lastSecond);
+            statement.setString(2, uuid);
+            statement.setLong(3, Math.ceilDiv(Math.max(0L, sinceMs), 1_000L));
+            statement.setLong(4, lastSecond);
+            statement.setLong(5, Math.max(sinceMs, lastSecond + 1));
+            statement.setLong(6, nowMs);
+            statement.setInt(7, limit);
             try (ResultSet results = statement.executeQuery()) {
                 while (results.next()) {
                     out.add(new PositionSample(
@@ -1134,11 +1144,9 @@ public class Queryer {
                             results.getInt("z"),
                             results.getString("world"),
                             results.getString("biome"),
-                            results.getLong("time")));
+                            results.getLong("sampled_ms")));
                 }
             }
-        } catch (SQLException exc) {
-            plugin.getLogger().warning("activity-context: whimc_player_positions query failed: " + exc.getMessage());
         }
         return out;
     }

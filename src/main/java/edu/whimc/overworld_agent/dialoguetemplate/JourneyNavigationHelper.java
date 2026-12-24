@@ -5,9 +5,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
+import java.util.WeakHashMap;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.CompletionStage;
+import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -19,58 +26,112 @@ public final class JourneyNavigationHelper {
 
     private JourneyNavigationHelper() {}
 
-    /**
-     * Starts navigation on the main thread using the resolved public waypoint cell.
-     *
-     * @return true when Journey accepted the navigation request
-     */
-    public static boolean startNavigationOnMainThread(Player player, String nameId, Logger logger, boolean debugLog) {
-        Object manager = journeyPublicWaypointManager();
-        if (manager == null) {
-            return false;
-        }
-        Object destinationCell = invokeGetWaypoint(manager, nameId);
-        if (destinationCell == null) {
-            return false;
-        }
-        if (startViaLaunchIngameSearch(player, destinationCell, logger, debugLog)) {
-            logger.info("[OverworldAgent][Journey] navigation started via launchIngameSearch for "
-                    + player.getName()
-                    + " -> "
-                    + nameId);
-            return true;
-        }
-        if (startViaSearchApi(player, destinationCell, logger, debugLog)) {
-            logger.info("[OverworldAgent][Journey] navigation started via Journey API for "
-                    + player.getName()
-                    + " -> "
-                    + nameId);
-            return true;
-        }
-        return false;
+    // Access only on the Bukkit thread. A queued search can supersede one already running.
+    private static final Map<UUID, Request> PENDING = new WeakHashMap<>();
+
+    static void supersede(UUID id) {
+        PENDING.remove(id);
     }
 
-    /**
-     * Schedules {@link #startNavigationOnMainThread} on the server main thread when needed.
-     */
+    record Request(String nameId, String label, String source) {
+        Request {
+            if (label == null || label.isBlank()) label = nameId;
+        }
+
+        String context() {
+            return "[OverworldAgent][Journey] source=" + source + " destination_id=" + nameId;
+        }
+
+        String recovery(Outcome outcome) {
+            if (outcome != Outcome.FAILED || !("menu".equals(source) || "directive".equals(source)
+                    || "text_match".equals(source))) return null;
+            return "I couldn't find a path to " + label + ". Try choosing another place from the guidance menu.";
+        }
+    }
+
+    /** Resolve an optional API before invoking it. A thrown launch must never dispatch twice. */
+    private record Launch(Method method, Object receiver, Object... arguments) {}
+
+    /** Retained for callers without a player-requested guidance source. */
+    public static boolean startNavigationOnMainThread(Player player, String nameId, Logger logger, boolean debugLog) {
+        return startNavigationOnMainThread(JavaPlugin.getProvidingPlugin(JourneyNavigationHelper.class),
+                player, new Request(nameId, nameId, "api"), logger, debugLog);
+    }
+
+    private static boolean startNavigationOnMainThread(JavaPlugin plugin, Player player, Request request,
+            Logger logger, boolean debugLog) {
+        UUID id = player.getUniqueId();
+        supersede(id);
+        Object manager = journeyPublicWaypointManager();
+        Object cell = manager == null ? null : invokeGetWaypoint(manager, request.nameId());
+        if (cell == null) return false;
+        Launch launch = prepareIngameSearch(player, cell, logger, debugLog);
+        if (launch == null) launch = prepareSearchApi(player, cell, logger, debugLog);
+        if (launch == null) return false;
+
+        Object future;
+        try {
+            future = launch.method().invoke(launch.receiver(), launch.arguments());
+        } catch (IllegalAccessException | IllegalArgumentException unavailable) {
+            return false; // The target method was never entered.
+        } catch (InvocationTargetException error) {
+            logger.warning(request.context() + " launch error=" + error.getCause().getClass().getSimpleName());
+            player.sendMessage("I couldn't start a search for " + request.label() + ".");
+            return true; // Journey may have started a search before throwing.
+        }
+
+        if (future == null) {
+            logger.warning(request.context() + " no search handle");
+            return true; // No confirmation of acceptance. Avoid issuing the same search again.
+        }
+        logger.info(request.context() + " started via=" + launch.method().getName());
+        player.sendMessage("Searching for a path to " + request.label() + "…");
+        if (future instanceof CompletionStage<?> stage) {
+            PENDING.put(id, request);
+            var world = player.getWorld();
+            watch(stage, request, logger, outcome -> {
+                if (!plugin.isEnabled()) return;
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (!takeCurrent(PENDING, id, request)) return;
+                    String hint = request.recovery(outcome);
+                    if (hint != null && player.isOnline() && Bukkit.getPlayer(id) == player && player.getWorld() == world) {
+                        player.sendMessage(hint);
+                    }
+                });
+            });
+        } else {
+            logger.warning(request.context() + " completion unavailable");
+        }
+        return true;
+    }
+
+    // Identity matters even if a player requests the very same destination twice.
+    static boolean takeCurrent(Map<UUID, Request> requests, UUID id, Request request) {
+        if (requests.get(id) != request) return false;
+        requests.remove(id);
+        return true;
+    }
+
     public static void scheduleNavigation(JavaPlugin plugin, Player player, String nameId, Logger logger,
             boolean debugLog, Runnable onUnavailable) {
+        scheduleNavigation(plugin, player, nameId, nameId, "api", logger, debugLog, onUnavailable);
+    }
+
+    public static void scheduleNavigation(JavaPlugin plugin, Player player, String nameId, String displayName,
+            String source, Logger logger, boolean debugLog, Runnable onUnavailable) {
+        Request request = new Request(nameId, displayName, source);
         Runnable start = () -> {
-            if (!startNavigationOnMainThread(player, nameId, logger, debugLog)) {
-                onUnavailable.run();
-            }
+            if (!player.isOnline()) return;
+            if (!startNavigationOnMainThread(plugin, player, request, logger, debugLog)) onUnavailable.run();
         };
-        if (Bukkit.isPrimaryThread()) {
-            start.run();
-        } else {
-            Bukkit.getScheduler().runTask(plugin, start);
-        }
+        if (Bukkit.isPrimaryThread()) start.run();
+        else Bukkit.getScheduler().runTask(plugin, start);
     }
 
     /**
      * Mirrors {@code JourneyExecutor.destinationSearch}: player caller, flag preferences, ingame launch.
      */
-    private static boolean startViaLaunchIngameSearch(Player player, Object destinationCell, Logger logger,
+    private static Launch prepareIngameSearch(Player player, Object destinationCell, Logger logger,
             boolean debugLog) {
         try {
             Class<?> journeyClass = Class.forName("net.whimxiqal.journey.Journey");
@@ -82,7 +143,7 @@ public final class JourneyNavigationHelper {
                     .getMethod("onlinePlayer", UUID.class)
                     .invoke(platform, player.getUniqueId());
             if (!optionalPresent(journeyPlayerOpt)) {
-                return false;
+                return null;
             }
             Object journeyPlayer = optionalValue(journeyPlayerOpt);
 
@@ -90,8 +151,8 @@ public final class JourneyNavigationHelper {
                     .getMethod("entityCellLocation", UUID.class)
                     .invoke(platform, player.getUniqueId());
             if (!optionalPresent(startOpt)) {
-                logger.warning("[OverworldAgent][Journey] entityCellLocation empty for " + player.getName());
-                return false;
+                logger.warning("[OverworldAgent][Journey] entityCellLocation empty");
+                return null;
             }
             Object startCell = optionalValue(startOpt);
 
@@ -110,21 +171,18 @@ public final class JourneyNavigationHelper {
             sessionClass.getMethod("addFlags", flagSetClass).invoke(session, flagPrefs);
 
             Class<?> searchSessionClass = Class.forName("net.whimxiqal.journey.search.SearchSession");
-            Object future = searchManager.getClass()
-                    .getMethod("launchIngameSearch", searchSessionClass)
-                    .invoke(searchManager, session);
-            logSearchCompletion(future, player, logger, debugLog);
-            return true;
+            Method launch = searchManager.getClass().getMethod("launchIngameSearch", searchSessionClass);
+            return new Launch(launch, searchManager, session);
         } catch (Exception ex) {
             if (debugLog) {
                 logger.log(Level.FINE, "[OverworldAgent][Journey] launchIngameSearch unavailable", ex);
             }
-            return false;
+            return null;
         }
     }
 
     /** Fallback when launchIngameSearch reflection fails. */
-    private static boolean startViaSearchApi(Player player, Object destinationCell, Logger logger, boolean debugLog) {
+    private static Launch prepareSearchApi(Player player, Object destinationCell, Logger logger, boolean debugLog) {
         try {
             Class<?> provider = Class.forName("net.whimxiqal.journey.JourneyApiProvider");
             Object api = provider.getMethod("get").invoke(null);
@@ -143,49 +201,54 @@ public final class JourneyNavigationHelper {
                 }
             }
             if (run == null) {
-                return false;
+                return null;
             }
-            Object future = run.invoke(searchApi, player.getUniqueId(), destinationCell, true, emptyFlags);
-            logSearchCompletion(future, player, logger, debugLog);
-            return true;
+            return new Launch(run, searchApi, player.getUniqueId(), destinationCell, true, emptyFlags);
         } catch (Exception ex) {
             if (debugLog) {
                 logger.fine("[OverworldAgent][Journey] Journey API navigation unavailable: " + ex.getMessage());
             }
-            return false;
+            return null;
         }
     }
 
-    private static void logSearchCompletion(Object future, Player player, Logger logger, boolean debugLog) {
-        if (!(future instanceof java.util.concurrent.CompletionStage<?> stage)) {
-            return;
-        }
-        stage.whenComplete((result, error) -> {
-            if (error != null) {
-                logger.log(Level.WARNING,
-                        "[OverworldAgent][Journey] navigation error for " + player.getName(),
-                        error);
-                return;
-            }
-            if (result == null) {
-                logger.warning("[OverworldAgent][Journey] navigation returned null for " + player.getName());
-                return;
-            }
+    enum Outcome { SUCCESS, FAILED, CANCELED, ERROR, UNKNOWN }
+
+    static Outcome outcome(Object result, Throwable error) {
+        if (error instanceof CompletionException) error = error.getCause();
+        if (error instanceof CancellationException) return Outcome.CANCELED;
+        if (error != null) return Outcome.ERROR;
+        if (result == null) return Outcome.CANCELED; // A queued search was superseded before it ran.
+        try {
+            Method accessor;
             try {
-                Object state = result.getClass().getMethod("state").invoke(result);
-                String stateName = String.valueOf(state);
-                if (stateName.contains("SUCCESSFUL")) {
-                    if (debugLog) {
-                        logger.info("[OverworldAgent][Journey] navigation succeeded for " + player.getName());
-                    }
-                } else {
-                    logger.warning("[OverworldAgent][Journey] navigation finished without trail for "
-                            + player.getName()
-                            + ": "
-                            + stateName);
-                }
-            } catch (ReflectiveOperationException ignored) {
+                accessor = result.getClass().getMethod("state"); // SearchSession.Result
+            } catch (NoSuchMethodException apiResult) {
+                accessor = result.getClass().getMethod("status"); // public SearchResult
             }
+            Object state = accessor.invoke(result);
+            String name = state instanceof Enum<?> value ? value.name() : String.valueOf(state);
+            return switch (name.trim().toUpperCase(Locale.ROOT)) {
+                case "STOPPED_SUCCESSFUL", "STOPPED (SUCCESSFUL)", "SUCCESS" -> Outcome.SUCCESS;
+                case "STOPPED_FAILED", "STOPPED (FAILED)", "FAILED" -> Outcome.FAILED;
+                case "STOPPED_CANCELED", "STOPPED (CANCELED)", "CANCELED" -> Outcome.CANCELED;
+                case "STOPPED_ERROR", "STOPPED (ERROR)", "ERROR" -> Outcome.ERROR;
+                default -> Outcome.UNKNOWN;
+            };
+        } catch (ReflectiveOperationException ex) {
+            return Outcome.UNKNOWN;
+        }
+    }
+
+    static void watch(CompletionStage<?> stage, Request request, Logger logger, Consumer<Outcome> onComplete) {
+        stage.whenComplete((result, error) -> {
+            Outcome status = outcome(result, error);
+            Level level = switch (status) {
+                case SUCCESS, CANCELED -> Level.INFO;
+                default -> Level.WARNING;
+            };
+            logger.log(level, request.context() + " outcome=" + status);
+            onComplete.accept(status);
         });
     }
 
