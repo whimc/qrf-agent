@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="424" viewBox="0 0 1080 424" role="img" aria-labelledby="title desc">
+  <title id="title">Mars assessment concept, cutaway of a block habitat</title>
+  <desc id="desc">Two explorers work in a stepped dome. A small entry chamber has a door on each side. Two tanks are connected by pipes. Inspection questions ask whether the doors separate inside from outside, whether the roof narrows and what flows in the pipes.</desc>
+  <defs>
+    <style>
+      text {font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill:#fff9e8}
+      .label {font-size:27px; font-weight:700}
+      .prompt {font-size:20px; fill:#c7dcef}
+    </style>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#122438"/><stop offset=".45" stop-color="#253854"/><stop offset="1" stop-color="#e08468"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#488eaa"/><stop offset="1" stop-color="#183d53"/>
+    </linearGradient>
+    <pattern id="panes" width="48" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H48" fill="none" stroke="#8eddde" stroke-opacity=".4" stroke-width="4"/>
+      <path d="M7 21 21 7m-7 16 9-9" fill="none" stroke="#caeeee" stroke-width="3" opacity=".26"/>
+    </pattern>
+    <pattern id="soil" width="112" height="48" patternUnits="userSpaceOnUse">
+      <path fill="#a65340" d="M0 0h112v48H0z"/><path fill="#823d34" d="M4 16h22v6H4zM39 35h34v9H39zM93 8h17v8H93z"/>
+      <path fill="#c56141" d="M38 5h22v7H38zM86 27h11v10H86z"/>
+    </pattern>
+    <path id="shell" d="M322 346v-80h26v-44h40v-36h44v-30h58v-24h72v-20h176v20h72v24h58v30h44v36h40v44h26v80Z"/>
+    <g id="door">
+      <path d="M0 0h32v110H0z" fill="#122b3d" stroke="#a6b9bf" stroke-width="7"/>
+      <path d="M5 6h22v97H5z" fill="#e0e9dc"/>
+      <path d="M9 14h14v30H9z" fill="#2a6476"/><path d="M9 14h14v8H9z" fill="#86d5d1"/>
+      <path d="M15 56h12v8H15z" fill="#25344c"/><path d="M9 75h14v21H9z" fill="#88a6aa"/>
+    </g>
+    <g id="tank">
+      <path d="M17 0h20v18H17Z" fill="#f2bf62" stroke="#0e2e40" stroke-width="5"/>
+      <path d="M0 15h54v94H0z" fill="#93e2de" stroke="#102e3f" stroke-width="5"/>
+      <path d="M5 23h43v78H5z" fill="#42b9bc"/><path d="M5 46h43v55H5z" fill="#167786"/>
+      <path d="M11 26h7v68h-7z" fill="#c9ffff" opacity=".8"/>
+      <path d="M-4 12h62v13H-4zM-4 101h62v12H-4z" fill="#dce9d8" stroke="#102e3f" stroke-width="4"/>
+      <path d="M35 40h13m-9 12h9m-13 12h13m-9 12h9m-13 12h13" stroke="#e6ffff" stroke-width="4"/>
+    </g>
+    <g id="person" stroke="#112d40" stroke-width="4" stroke-linejoin="miter">
+      <path d="M3 0h48v40H3Z" fill="#eef4de"/><path d="M17 8h34v24H17Z" fill="#143950"/>
+      <path d="M23 13h19v5H23zm-1 6h6v5h-6z" fill="#76d3db" stroke="none"/>
+      <path d="M4 41h41v40H4z" fill="currentColor"/>
+      <path d="M-7 43H4v33H-7zM7 81h15v19H7zm21 0h15v19H28z" fill="#c8dbd5"/>
+      <path d="M8 50h11v26H8zm25 1h8v8h-8z" fill="#faf3d2" stroke="none"/>
+      <path d="M44 51h17v13H44z" fill="currentColor"/>
+      <path d="M8 96h16v5H8zm21 0h16v5H29z" stroke="none" fill="#183044"/>
+    </g>
+    <g id="plant" fill="#7fc075">
+      <path d="M0 0h46v25H0Z" fill="#cd6949" stroke="#193348" stroke-width="4"/>
+      <path d="M19 0v-22H7v-8H-1v-12h14v8h9v9h6v-9h16v11h-8v8H26V0Z"/>
+      <path d="M19-28v-22h9v16h-4v6Z" fill="#bade75"/>
+    </g>
+    <g id="pin"><circle r="9" fill="#152b44" stroke="#ffcd62" stroke-width="4"/><circle r="3" fill="#fff8cb"/></g>
+    <clipPath id="edge"><rect width="1080" height="424" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <path fill="url(#sky)" d="M0 0h1080v424H0z"/>
+    <path fill="#a4c2d6" d="M52 146h4v4h-4zm200 13h4v4h-4zm98-47h3v3h-3zm76 13h5v5h-5zm543-13h3v3h-3zm67 67h4v4h-4zM110 98h3v3h-3zm161 32h3v3h-3z"/>
+    <path d="M0 247h38v-22h55v-17h28v-22h68v24h53v23h83v34h76v28h453v-46h72v-27h42v-18h46v-20h66v240H0Z" fill="#804459"/>
+    <path d="M0 285h33v17h68v-26h73v14h712v-15h98v-20h46v-17h50v186H0Z" fill="#ba614c"/>
+    <path d="M0 326h73v12h928v-14h27v-15h52v115H0Z" fill="url(#soil)"/>
+    <path d="M0 326h73v12h928v-14h27v-15h52" fill="none" stroke="#f3a45d" stroke-width="11"/>
+    <!-- Two doors around a chamber. -->
+    <path d="M95 231h238v115H95Z" fill="#274459"/>
+    <path d="M82 219h256v17H82z" fill="#dfdfc8" stroke="#163144" stroke-width="6"/>
+    <path d="M135 252h130v71H135Z" fill="#183044"/>
+    <path d="M158 265h84v45h-84Z" fill="#255367"/>
+    <path d="M170 263v48m20-48v48m20-48v48m20-48v48" stroke="#3e7582" stroke-width="6"/>
+    <path d="M156 242h85" stroke="#ffda83" stroke-width="6"/>
+    <use href="#door" x="88" y="235"/>
+    <!-- The two independent outlines allow the glass grid and the hull to share a silhouette. -->
+    <use href="#shell" fill="url(#glass)"/>
+    <use href="#shell" fill="url(#panes)" stroke="#0b273e" stroke-width="25"/>
+    <use href="#shell" stroke="#d3e1d7" stroke-width="14" fill="none"/>
+    <path d="M438 218h466M373 267h533" stroke="#142d42" stroke-width="5" opacity=".6"/>
+    <path d="M520 262V152h48v-22M780 262V152h-48v-22" stroke="#bfe1de" stroke-width="6" fill="none" opacity=".6"/>
+    <path d="M532 183h236" stroke="#1b3445" stroke-width="12"/><path d="M550 183h78m43 0h78" stroke="#ffda83" stroke-width="7"/>
+    <use href="#door" x="288" y="235"/>
+    <use href="#plant" x="365" y="315"/><use href="#plant" x="417" y="315"/>
+    <use href="#person" x="495" y="239" color="#f79242"/>
+    <use href="#person" transform="translate(753 239) scale(-1 1)" color="#42c5bf"/>
+    <!-- Shared bench, showing contributions by the two builders. -->
+    <path d="M575 293h99v50h-99z" fill="#153348" stroke="#0e293e" stroke-width="5"/>
+    <path d="M580 299h42v39h-42z" fill="#f79242"/><path d="M628 299h41v39h-41z" fill="#42c5bf"/>
+    <path d="M586 306h29m20 0h28" stroke="#f3ead6" stroke-width="5"/>
+    <path d="M613 280h18v13h-18zM589 242h66v38h-66z" fill="#173245" stroke="#c4d7ce" stroke-width="4"/>
+    <path d="M598 263h8v-7h8v12h8v-17h8v11h16" fill="none" stroke="#6fd398" stroke-width="4"/>
+    <!-- Reservoirs and supply line. -->
+    <path d="M817 233v-28h69v28m-69-28h-47v-17" stroke="#173348" stroke-width="15" fill="none"/>
+    <path d="M817 233v-28h69v28m-69-28h-47v-17" stroke="#fac160" stroke-width="7" fill="none"/>
+    <use href="#tank" x="790" y="228"/><use href="#tank" x="859" y="228"/>
+    <path d="M69 355h934" stroke="#1a3142" stroke-width="28"/>
+    <path d="M69 351h934" stroke="#ced8ca" stroke-width="11" stroke-dasharray="50 4"/>
+    <path d="M12 379h40m213 14h55m425-6h79m118 12h26" stroke="#e78252" stroke-width="8"/>
+    <!-- Callouts end on the feature being discussed. -->
+    <g stroke="#ffcd62" stroke-width="3" fill="none">
+      <path d="M202 86v85H104v47m98-47h102v47"/>
+      <path d="M540 86v13h65v13"/>
+      <path d="M920 86v70h-34v49"/>
+    </g>
+    <use href="#pin" x="104" y="218"/><use href="#pin" x="304" y="218"/>
+    <use href="#pin" x="605" y="112"/><use href="#pin" x="886" y="205"/>
+    <g text-anchor="middle">
+      <text class="label" x="195" y="39">Airlock</text>
+      <text class="prompt" x="195" y="70">Can both doors open at once?</text>
+      <text class="label" x="540" y="39">Dome</text>
+      <text class="prompt" x="540" y="70">Does the roof narrow?</text>
+      <text class="label" x="896" y="39">Tanks and pipes</text>
+      <text class="prompt" x="896" y="70">What flows through them?</text>
+    </g>
+  </g>
+</svg>

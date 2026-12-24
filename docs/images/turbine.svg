@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="284" viewBox="0 0 1080 284" role="img" aria-labelledby="title desc">
+  <title id="title">One wind turbine, three ways to interact</title>
+  <desc id="desc">Look at this uses local scene clues. Asking what powers the turbine opens a discussion. Asking to go there can start a Journey route search if the destination matches.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; text-anchor: middle; fill: #142b42 }
+      .heading { font-size: 30px; font-weight: 700 }
+      .example { font-size: 23px }
+      .result { font-size: 20px; font-weight: 600 }
+      .spark { fill: #fff }
+    </style>
+    <path id="star" d="M-3-9h6v6h6v6H3v6h-6V3h-6v-6h6Z"/>
+    <path id="bubble" d="M-48-30h8v-8h80v8h8v48h-8v8H-8v8h-8v8h-8V26h-16v-8h-8Z"/>
+  </defs>
+  <g transform="translate(176 0)">
+    <rect x="-176" width="352" height="284" rx="18" fill="#dcf5ed"/>
+    <g transform="translate(0 66)" fill="#12364c">
+      <!-- Viewfinder around a small two-level landscape. -->
+      <path d="M-59-38h28v7h-21v19h-7zm90 0h28v26h-7v-19H31zM-59 12h7v19h21v7h-28zm111 0h7v26H31v-7h21z"/>
+      <path d="M-41 9h10V-1h10v-10h10v10H-1V9H9V-1h10v-10h10V-1h10v22h-80Z" fill="#158876"/>
+      <path d="M-41 11h10V1h10V-9h10V1H-1v10H9v10h-50Z" fill="#39b89d"/>
+      <path d="M-21-9h10V1h-10Z" fill="#fff"/>
+      <path d="M8-26h16v16H8Z" fill="#ffac30"/>
+      <use href="#star" x="-75" y="3" fill="#6fceba"/>
+      <use href="#star" x="78" y="-9" fill="#6fceba"/>
+    </g>
+    <text class="heading" y="151">Look around</text>
+    <text class="example" y="190">“Look at this!”</text>
+    <path d="M-135 215H135" stroke="#aad9c9" stroke-width="2"/>
+    <text class="result" y="254" style="fill:#0b645c">Use clues from the scene</text>
+  </g>
+  <g transform="translate(540 0)">
+    <rect x="-176" width="352" height="284" rx="18" fill="#e1ecff"/>
+    <g transform="translate(-10 63)">
+      <use href="#bubble" transform="translate(30 13) scale(-.84 .84)" stroke="#183653" stroke-width="6" fill="#6496dc"/>
+      <use href="#bubble" transform="translate(-9 -5) scale(.9)" stroke="#183653" stroke-width="6" fill="white"/>
+      <path d="M-35-15h11v11h-11zm20 0h11v11h-11zM5-15h11v11H5z" fill="#173651"/>
+      <use href="#star" x="61" y="-28" fill="#6e9edc"/>
+      <use href="#star" x="-74" y="12" fill="#6e9edc"/>
+    </g>
+    <text class="heading" y="151">Discuss</text>
+    <text class="example" y="190">“What powers the turbine?”</text>
+    <path d="M-135 215H135" stroke="#b8cdeb" stroke-width="2"/>
+    <text class="result" y="254" style="fill:#2b5390">Stay in the conversation</text>
+  </g>
+  <g transform="translate(904 0)">
+    <rect x="-176" width="352" height="284" rx="18" fill="#fff0d2"/>
+    <g transform="translate(0 66)">
+      <!-- Folded map, trail and pin. -->
+      <path d="M-56-21l36-10 40 10 36-10v60L20 39l-40-10-36 10Z" fill="#fffeec" stroke="#17364d" stroke-width="6"/>
+      <path d="M-20-28 20-18V36L-20 26Z" fill="#ffd37e"/>
+      <path d="M-41 19v-24h36v17h22" fill="none" stroke="#765020" stroke-width="5" stroke-dasharray="7 5"/>
+      <path d="M13-38h7v-7h26v7h7v24h-7v8h-7v9h-12v-9h-7v-8h-7Z" fill="#ff7546" stroke="#17364d" stroke-width="5"/>
+      <path d="M27-32h12v12H27Z" fill="#fff"/>
+      <use href="#star" x="-75" y="-6" fill="#ebb449"/>
+      <use href="#star" x="78" y="12" fill="#ebb449"/>
+    </g>
+    <text class="heading" y="151">Ask for directions</text>
+    <text class="example" y="190">“Take me to the Wind Turbine”</text>
+    <path d="M-135 215H135" stroke="#eac680" stroke-width="2"/>
+    <text class="result" y="254" style="fill:#814613">Request a Journey search</text>
+  </g>
+</svg>
