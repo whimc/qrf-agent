@@ -123,6 +123,12 @@ public final class AgentChatResearchLogger {
         return new AgentChatEvent(turnId, time, "llm_response_payload", payload);
     }
 
+    /** The trigger is independent of whether Journey subsequently finds a trail. */
+    public static AgentChatEvent journeyDispatchEvent(String turnId, long time, String source, String destinationId) {
+        return new AgentChatEvent(turnId, time, "journey_dispatch",
+                "{\"source\":\"" + jsonEscape(source) + "\",\"destination_id\":\"" + jsonEscape(destinationId) + "\"}");
+    }
+
     public static AgentChatEvent pmmlIntentEvent(
             String turnId,
             long time,

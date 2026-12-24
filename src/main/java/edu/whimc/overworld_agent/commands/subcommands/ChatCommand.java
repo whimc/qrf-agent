@@ -2,6 +2,7 @@ package edu.whimc.overworld_agent.commands.subcommands;
 
 import edu.whimc.overworld_agent.OverworldAgent;
 import edu.whimc.overworld_agent.commands.AbstractSubCommand;
+import edu.whimc.overworld_agent.dialoguetemplate.ChatHistory;
 import edu.whimc.overworld_agent.dialoguetemplate.Dialogue;
 import edu.whimc.overworld_agent.dialoguetemplate.models.Chatbot;
 import edu.whimc.overworld_agent.dialoguetemplate.models.LlmProvider;
@@ -18,7 +19,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.ArrayList;
@@ -34,8 +35,6 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
 
     private static final String START_COMMAND = "/agent chat test";
     private static final String END_COMMAND = "/agent chat end";
-
-    private static final int MAX_HISTORY_MESSAGES = 10;
 
     private final Map<UUID, ActiveChatSession> activeSessions = new ConcurrentHashMap<>();
 
@@ -105,7 +104,8 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
 
         ActiveChatSession session = new ActiveChatSession(
                 UUID.randomUUID().toString(),
-                playerId.toString() + "-" + System.currentTimeMillis()
+                playerId.toString() + "-" + System.currentTimeMillis(),
+                player.getWorld().getUID()
         );
 
         activeSessions.put(playerId, session);
@@ -158,6 +158,18 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
     }
 
     @EventHandler
+    public void onWorldChange(PlayerChangedWorldEvent event) {
+        Player player = event.getPlayer();
+        activeSessions.computeIfPresent(player.getUniqueId(), (id, previous) ->
+                previous.enterWorld(player.getWorld().getUID()));
+    }
+
+    private boolean isCurrentSession(Player player, ActiveChatSession session) {
+        return player.isOnline() && activeSessions.get(player.getUniqueId()) == session
+                && session.history.inWorld(player.getWorld().getUID());
+    }
+
+    @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         ActiveChatSession removed = activeSessions.remove(event.getPlayer().getUniqueId());
         if (removed != null) {
@@ -166,6 +178,7 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
     }
 
     private void handleInteractiveChatMessage(Player player, ActiveChatSession session, String userMessage) {
+        if (!isCurrentSession(player, session)) return;
         String normalized = userMessage.trim();
 
         if (normalized.isEmpty()) {
@@ -342,6 +355,7 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
 
         final String finalNpcPromptContext = npcPromptContext;
         LearnerActivityContextProvider.load(plugin, player, snapshot -> {
+            if (!isCurrentSession(player, session)) return;
             String activityPrompt = LearnerActivityContextProvider.isEnabled(plugin)
                     ? LearnerActivityContextProvider.formatForPrompt(snapshot, player)
                     : "";
@@ -471,7 +485,7 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
             return;
         }
 
-        String llmUserMessage = buildUserMessageWithHistory(session, userMessage);
+        String llmUserMessage = session.history.withHistory(userMessage, System.currentTimeMillis());
 
         final List<AgentChatContextItem> finalContextItems = contextItems;
         final String finalSystemPrompt = systemPrompt;
@@ -513,6 +527,7 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
                     }
                 })
                 .thenAccept(response -> Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (!isCurrentSession(player, session)) return;
                     long responseReceivedAt = System.currentTimeMillis();
                     int latencyMs = (int) (responseReceivedAt - requestStartedAt);
 
@@ -583,8 +598,7 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
                     } else {
                         String status = "SUCCESS";
 
-                        session.addMessage("user", userMessage);
-                        session.addMessage("assistant", trimmed);
+                        session.history.remember(userMessage, trimmed, responseReceivedAt);
 
                         logStage(traceId, "DISPLAY",
                                 "Displaying response to player. Trimmed response length: " +
@@ -650,6 +664,7 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
                 }))
                 .exceptionally(ex -> {
                     Bukkit.getScheduler().runTask(plugin, () -> {
+                        if (!isCurrentSession(player, session)) return;
                         long responseReceivedAt = System.currentTimeMillis();
                         int latencyMs = (int) (responseReceivedAt - requestStartedAt);
 
@@ -730,33 +745,6 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
                 || message.equalsIgnoreCase("quit")
                 || message.equalsIgnoreCase("stop")
                 || message.equalsIgnoreCase("end");
-    }
-
-    private String buildUserMessageWithHistory(ActiveChatSession session, String currentUserMessage) {
-        List<ChatHistoryMessage> history = session.historySnapshot();
-
-        if (history.isEmpty()) {
-            return "Current player message:\n" + currentUserMessage;
-        }
-
-        StringBuilder builder = new StringBuilder();
-
-        builder.append("Recent conversation history:\n");
-
-        for (ChatHistoryMessage message : history) {
-            if ("assistant".equals(message.role())) {
-                builder.append("Assistant: ");
-            } else {
-                builder.append("User: ");
-            }
-
-            builder.append(message.content()).append("\n");
-        }
-
-        builder.append("\nCurrent player message:\n");
-        builder.append(currentUserMessage);
-
-        return builder.toString();
     }
 
     private void storeResearchTurnWithContextItems(
@@ -896,14 +884,20 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
     private static final class ActiveChatSession {
         private final String conversationId;
         private final String sessionId;
-        private final List<ChatHistoryMessage> history = new ArrayList<>();
+        private final ChatHistory history;
 
         private int turnIndex = 0;
-        private boolean waitingForResponse = false;
-
-        private ActiveChatSession(String conversationId, String sessionId) {
+        private ActiveChatSession(String conversationId, String sessionId, UUID world) {
             this.conversationId = conversationId;
             this.sessionId = sessionId;
+            this.history = new ChatHistory(world);
+        }
+
+        private ActiveChatSession enterWorld(UUID world) {
+            // Keep the research session continuous, but start with empty prompt memory.
+            ActiveChatSession next = new ActiveChatSession(conversationId, sessionId, world);
+            next.turnIndex = turnIndex;
+            return next;
         }
 
         private String conversationId() {
@@ -920,26 +914,11 @@ public class ChatCommand extends AbstractSubCommand implements Listener {
         }
 
         private boolean isWaitingForResponse() {
-            return waitingForResponse;
+            return history.isWaiting();
         }
 
         private void setWaitingForResponse(boolean waitingForResponse) {
-            this.waitingForResponse = waitingForResponse;
+            history.setWaiting(waitingForResponse);
         }
-
-        private void addMessage(String role, String content) {
-            history.add(new ChatHistoryMessage(role, content));
-
-            while (history.size() > MAX_HISTORY_MESSAGES) {
-                history.remove(0);
-            }
-        }
-
-        private List<ChatHistoryMessage> historySnapshot() {
-            return new ArrayList<>(history);
-        }
-    }
-
-    private record ChatHistoryMessage(String role, String content) {
     }
 }

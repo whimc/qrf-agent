@@ -67,21 +67,16 @@ public class Dialogue implements Listener {
     private final int UNKNOWN_LABEL = -2;
     private final double THRESHOLD = .5;
     private final int AGENT_EDIT_NUM = 5;
-    private static final int MAX_DISCUSSION_HISTORY = 10;
     private static final String DIALOGUE_DISCUSSION_COMMAND = "dialogue_discussion";
     private String feedback;
     private String response;
     private boolean text;
     private boolean embodied;
     private Map<Integer, DialoguePrompt> prompts;
-    /** Short-term memory for the ongoing free-discussion chat; only sent to the LLM path. */
-    private final List<String> discussionHistory = new ArrayList<>();
     private String discussionConversationId;
     private String discussionSessionId;
     private int discussionTurnIndex;
     private DialoguePrompt builtInUnknownPrompt;
-    /** Prevents overlapping free-discussion turns while activity + LLM are in flight. */
-    private boolean discussionBusy;
 
     public Dialogue(OverworldAgent plugin, Player player, boolean text, boolean embodied) {
         this.spigotCallback = plugin.getSpigotCallback();
@@ -116,11 +111,10 @@ public class Dialogue implements Listener {
      * can throw {@code IllegalStateException: Duplicate key} when keys collide; {@code journey server waypoint} uses
      * {@link net.whimxiqal.journey.data.PublicWaypointManager#getWaypoint} directly (see Journey's grammar).
      */
-    private void dispatchJourneyCommand(Player player, String rawDestination) {
-        String destination = StringUtils.trimToEmpty(rawDestination);
+    private JourneyNavigationHelper.Request dispatchJourneyCommand(Player player, JourneyNavigationHelper.Request route) {
+        String destination = StringUtils.trimToEmpty(route.nameId());
         if (destination.isEmpty()) {
-            plugin.getLogger().fine("[OverworldAgent][Journey] dispatch skipped: empty destination for " + player.getName());
-            return;
+            throw new IllegalArgumentException("Empty Journey destination");
         }
         FileConfiguration cfg = plugin.getConfig();
         String nameId = resolveJourneyPublicNameId(destination);
@@ -130,6 +124,10 @@ public class Dialogue implements Listener {
         if (displayName == null && manager != null && waypoint != null) {
             displayName = lookupPublicWaypointDisplayName(manager, nameId);
         }
+        String label = StringUtils.firstNonBlank(displayName, route.label(), nameId);
+        String source = route.source();
+        var dispatch = new JourneyNavigationHelper.Request(nameId, label, source);
+        plugin.getLogger().info("[OverworldAgent][Journey] dispatch source=" + source + " destination_id=" + nameId);
         Integer waypointDomain = waypoint == null ? null : waypointCellDomain(waypoint);
         Integer playerDomain = journeyDomainForWorldSafe(player.getWorld());
         boolean preferApi = !"command".equalsIgnoreCase(StringUtils.trimToEmpty(
@@ -164,33 +162,16 @@ public class Dialogue implements Listener {
                             + player.getWorld().getName());
         }
 
-        if (!(preferApi && waypoint != null)) {
-            plugin.getLogger().info(
-                    "[OverworldAgent][Journey] dispatch as player "
-                            + player.getName()
-                            + ": /"
-                            + primaryCmd
-                            + (commands.size() > 1 ? " (fallbacks: " + commands.subList(1, commands.size()) + ")" : "")
-                            + " (nameId="
-                            + nameId
-                            + ", raw="
-                            + rawDestination
-                            + ", dispatch-command="
-                            + cfg.getString("journey.dispatch-command", "auto")
-                            + ")");
-        }
         Runnable runCommandDispatch = () -> {
+            JourneyNavigationHelper.supersede(player.getUniqueId());
             Throwable lastError = null;
             for (int attempt = 0; attempt < commands.size(); attempt++) {
                 String cmd = commands.get(attempt);
                 try {
                     if (player.performCommand(cmd)) {
-                        plugin.getLogger().info(
-                                "[OverworldAgent][Journey] performCommand returned true for "
-                                        + player.getName()
-                                        + " (/"
-                                        + cmd
-                                        + "). If no trail appears, Journey rejected the destination or could not pathfind—check in-game Journey messages.");
+                        player.sendMessage(ChatColor.GRAY + "Asked Journey to find a path to " + label + ".");
+                        plugin.getLogger().info("[OverworldAgent][Journey] command accepted source=" + source
+                                + " destination_id=" + nameId + " (search result unavailable)");
                         return;
                     }
                     plugin.getLogger().warning(
@@ -232,14 +213,16 @@ public class Dialogue implements Listener {
         };
         if (preferApi && waypoint != null) {
             boolean debug = cfg.getBoolean("journey.debug-log", false);
-            JourneyNavigationHelper.scheduleNavigation(plugin, player, nameId, plugin.getLogger(), debug, runCommandDispatch);
-            return;
+            JourneyNavigationHelper.scheduleNavigation(plugin, player, nameId, label, source,
+                    plugin.getLogger(), debug, runCommandDispatch);
+            return dispatch;
         }
         if (Bukkit.isPrimaryThread()) {
             runCommandDispatch.run();
         } else {
             Bukkit.getScheduler().runTask(plugin, runCommandDispatch);
         }
+        return dispatch;
     }
 
     private static List<String> buildJourneyDispatchCommands(FileConfiguration cfg, String journeyRoot, String journeytoRoot,
@@ -638,16 +621,14 @@ public class Dialogue implements Listener {
         if (manager == null || StringUtils.isBlank(rawInput)) {
             return StringUtils.trimToEmpty(rawInput).toLowerCase(Locale.ROOT);
         }
+        String exact = rawInput.trim().toLowerCase(Locale.ROOT);
+        if (invokeGetWaypoint(manager, exact) != null) return exact;
         for (String candidate : buildNameIdCandidates(rawInput)) {
             if (invokeGetWaypoint(manager, candidate) != null) {
                 return candidate;
             }
         }
-        String trimmed = rawInput.trim();
-        if (trimmed.matches("(?i)(npc|poi)-[a-z0-9_-]+")) {
-            return trimmed.toLowerCase(Locale.ROOT);
-        }
-        return trimmed.toLowerCase(Locale.ROOT);
+        return exact;
     }
 
     private Object journeyPublicWaypointManager() {
@@ -876,9 +857,10 @@ public class Dialogue implements Listener {
                 return;
             }
             String destination = text.trim();
-            plugin.getQueryer().storeNewInteraction(new Interaction(plugin, player, "Guidance"), id -> {
-                dispatchJourneyCommand(player, destination);
-            });
+            dispatchJourneyCommand(player, new JourneyNavigationHelper.Request(destination, destination, "menu"));
+            if (plugin.getQueryer() != null) {
+                plugin.getQueryer().storeNewInteraction(new Interaction(plugin, player, "Guidance"), id -> {});
+            }
         });
     }
 
@@ -894,14 +876,14 @@ public class Dialogue implements Listener {
                 Utils.msgNoPrefix(player, ChatColor.RED + "Enter a message in chat, or type stop to end the chat.");
                 return;
             }
-            if (discussionBusy) {
+            if (currentVisit().isWaiting()) {
                 Utils.msgNoPrefix(player, ChatColor.GRAY + "Please wait for the previous reply before sending another message.");
                 return;
             }
             response = StringUtils.trimToEmpty(text);
             // Echo privately because the public chat event is cancelled while in chat mode.
             Utils.msgNoPrefix(player, "&7You: &f" + response);
-            doResponse();
+            doResponse(false);
         });
     }
 
@@ -1229,9 +1211,11 @@ public class Dialogue implements Listener {
                                 "&8" + BULLET + " &r" + wp.label,
                                 "&aClick here to select \"&r" + wp.label + "&a\"",
                                 l -> {
-                                    dispatchJourneyCommand(player, wp.jtKey);
-                                    this.plugin.getQueryer().storeNewInteraction(
-                                            new Interaction(plugin, player, "Guidance"), id -> { });
+                                    dispatchJourneyCommand(player, new JourneyNavigationHelper.Request(wp.jtKey, wp.label, "menu"));
+                                    if (plugin.getQueryer() != null) {
+                                        plugin.getQueryer().storeNewInteraction(
+                                                new Interaction(plugin, player, "Guidance"), id -> { });
+                                    }
                                 }
                         );
                     }
@@ -1281,7 +1265,7 @@ public class Dialogue implements Listener {
                     "&aClick here to see my response!",
                     p -> {
                         player.sendMessage(response);
-                        doResponse();
+                        doResponse(false);
                     });
         }
 
@@ -1298,7 +1282,9 @@ public class Dialogue implements Listener {
         Runnable sendMenuTail = () -> sendDialogueMenuTail(cfg, scoreResponse, agentEdit);
 
         if (showGuidance && Bukkit.getPluginManager().getPlugin("Journey") != null) {
+            var menuVisit = currentVisit();
             loadSameWorldGuidanceDestinations(player, guidanceChoices -> {
+                if (!isCurrentVisit(menuVisit)) return;
                 List<JourneyWaypointChoice> nearest =
                         nearestGuidanceWaypointSample(player, guidanceChoices, GUIDANCE_NEAREST_LIMIT);
                 if (!nearest.isEmpty()) {
@@ -1323,12 +1309,15 @@ public class Dialogue implements Listener {
      * short scientific comment.
      */
     private void startLookAtThis() {
-        if (discussionBusy) {
+        var visit = currentVisit();
+        if (visit.isWaiting()) {
             Utils.msgNoPrefix(player, ChatColor.GRAY + "Please wait for the previous reply before trying again.");
             return;
         }
+        visit.setWaiting(true);
         this.spigotCallback.clearCallbacks(player);
         Consumer<List<JourneyWaypointChoice>> continueWith = choices -> {
+            if (!isCurrentVisit(visit)) return;
             List<LookAtThisSceneBuilder.NearbyDestination> nearby = new ArrayList<>();
             if (choices != null) {
                 for (JourneyWaypointChoice c : choices) {
@@ -1343,7 +1332,7 @@ public class Dialogue implements Listener {
                     + "right now. Use the scene context below and any relevant reference material. "
                     + "Keep it conversational and appropriate for learners.\n\n"
                     + scene;
-            doResponse();
+            doResponse(true);
         };
         if (Bukkit.getPluginManager().getPlugin("Journey") != null) {
             loadSameWorldGuidanceDestinations(player, continueWith);
@@ -1728,87 +1717,77 @@ public class Dialogue implements Listener {
         return builtInUnknownPrompt;
     }
 
-    private void doResponse() {
-        DialoguePrompt prompt = null;
-        plugin.getLogger().fine("[OverworldAgent][Journey] doResponse started");
-            Chatbot chatbot = new Chatbot(response);
-            double[] prediction = chatbot.classifyDialogueIntent();
-            int predictedClass = (int) prediction[0];
-            double certainty = prediction[1];
-            if (certainty > THRESHOLD) {
-                DialoguePrompt matched = prompts.get(predictedClass);
-                prompt = matched != null ? matched : resolvePrompt(UNKNOWN_LABEL);
-                feedback = prompt.getFeedback();
-                if (matched != null) {
-                    this.fillIn();
+    private void doResponse(boolean scene) {
+        var visit = currentVisit();
+        String finalResponse = response;
+        var kind = JourneyLlmBridge.kind(scene, finalResponse);
+        boolean directions = kind == JourneyLlmBridge.TurnKind.DIRECTIONS;
+        // Keep the model's prediction for research. A route request about a wind turbine
+        // can score highly for the airflow tool, which should never run on a directions turn.
+        double[] prediction = new Chatbot(finalResponse).classifyDialogueIntent();
+        int predictedClass = (int) prediction[0];
+        double certainty = prediction[1];
+        DialoguePrompt prompt = resolvePrompt(certainty > THRESHOLD ? predictedClass : UNKNOWN_LABEL);
+        boolean runTemplate = kind == JourneyLlmBridge.TurnKind.DISCUSSION;
+        if (scene) {
+            feedback = "I couldn't interpret this scene. What do you notice around you?";
+        } else if (directions || "guidance".equalsIgnoreCase(prompt.getPrompt())) {
+            feedback = "For directions, ask me to guide you to a specific place or pick one from the menu.";
+        } else {
+            feedback = prompt.getFeedback();
+            fillIn();
+            if (prompt.getPrompt().equalsIgnoreCase("quest")) {
+                int ctr = 0;
+                Quests qp = (Quests) Bukkit.getServer().getPluginManager().getPlugin("Quests");
+                for (Quest quest : qp.getQuester(player.getUniqueId()).getCurrentQuests().keySet()) {
+                    feedback += quest.getDescription();
+                    ctr++;
                 }
-                if (prompt.getPrompt().equalsIgnoreCase("quest")) {
-                    int ctr = 0;
-                    Quests qp = (Quests) Bukkit.getServer().getPluginManager().getPlugin("Quests");
-                    for (Quest quest : qp.getQuester(player.getUniqueId()).getCurrentQuests().keySet()) {
-                        feedback += quest.getDescription();
+                if (ctr == 0) {
+                    feedback = "You are not on any quest currently";
+                }
+
+            } else if (prompt.getPrompt().equalsIgnoreCase("npcs")) {
+                int ctr = 0;
+                Iterable<NPC> serverNPCs = CitizensAPI.getNPCRegistry().sorted();
+                for (NPC currNPC : serverNPCs) {
+                    if ((currNPC.getStoredLocation() != null) && (currNPC.isSpawned()) && (currNPC.getStoredLocation().getWorld().equals(player.getWorld())) && (!plugin.getAgents().containsValue(currNPC))) {
+                        feedback += currNPC.getName() + "'s location is (" + currNPC.getStoredLocation().getBlockX() + ", " + currNPC.getStoredLocation().getBlockY() + ", " + currNPC.getStoredLocation().getBlockZ() + ")\n";
                         ctr++;
                     }
-                    if (ctr == 0) {
-                        feedback = "You are not on any quest currently";
-                    }
-
-                } else if (prompt.getPrompt().equalsIgnoreCase("guidance")) {
-                    String destination = StringUtils.trimToEmpty(response);
-                    feedback = feedback.replace("{LOCATION}", destination);
-                    if(destination.equals("")){
-                        feedback = "Sorry, I could not find that location";
-                    } else {
-                        String finalDestination = destination;
-                        Bukkit.getScheduler().runTask(plugin, () -> dispatchJourneyCommand(player, finalDestination));
-                    }
-                } else if (prompt.getPrompt().equalsIgnoreCase("npcs")) {
-                    int ctr = 0;
-                    Iterable<NPC> serverNPCs = CitizensAPI.getNPCRegistry().sorted();
-                    for (NPC currNPC : serverNPCs) {
-                        if ((currNPC.getStoredLocation() != null) && (currNPC.isSpawned()) && (currNPC.getStoredLocation().getWorld().equals(player.getWorld())) && (!plugin.getAgents().containsValue(currNPC))) {
-                            feedback += currNPC.getName() + "'s location is (" + currNPC.getStoredLocation().getBlockX() + ", " + currNPC.getStoredLocation().getBlockY() + ", " + currNPC.getStoredLocation().getBlockZ() + ")\n";
-                            ctr++;
-                        }
-                    }
-                    if (ctr == 0) {
-                        feedback = "There are currently no characters on your world";
-                    }
-
-                } else if (prompt.getPrompt().equalsIgnoreCase("science_tool")) {
-                    DialoguePrompt finalPrompt = prompt;
-                    Bukkit.getScheduler().runTask(plugin, () -> {
-                        Bukkit.dispatchCommand(player, finalPrompt.getTool());
-                    });
                 }
-            } else {
-                prompt = resolvePrompt(UNKNOWN_LABEL);
-                feedback = prompt.getFeedback();
+                if (ctr == 0) {
+                    feedback = "There are currently no characters on your world";
+                }
 
+            } else if (prompt.getPrompt().equalsIgnoreCase("science_tool")) {
+                DialoguePrompt finalPrompt = prompt;
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (!isCurrentVisit(visit)) return;
+                    Bukkit.dispatchCommand(player, finalPrompt.getTool());
+                });
             }
-        //}
-        String finalResponse = response;
-        //Janky but waits until event is done before stores in db
-        DialoguePrompt finalPrompt1 = prompt;
+        }
+        visit.setWaiting(true);
         final String[] feedbackOut = {feedback};
-        final int finalPredictedClass = predictedClass;
-        final double finalCertainty = certainty;
         final boolean[] dialogueResearchLogged = {false};
 
-        Runnable storeAndSend = () -> Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            discussionBusy = false;
+        Consumer<JourneyNavigationHelper.Request> storeAndSend = route -> Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (!isCurrentVisit(visit)) return;
+            visit.setWaiting(false);
             if (!dialogueResearchLogged[0]) {
                 logDialogueDiscussionPmmlTurn(
                         finalResponse,
                         feedbackOut[0],
-                        finalPrompt1,
-                        finalPredictedClass,
-                        finalCertainty
+                        prompt,
+                        predictedClass,
+                        certainty,
+                        route
                 );
             }
             // Always deliver the reply even if MySQL logging fails.
-            if (finalPrompt1 != null && !finalPrompt1.getPrompt().equalsIgnoreCase("science_tool")) {
-                if (player.isOnline()) {
+            if (!runTemplate || !"science_tool".equalsIgnoreCase(prompt.getPrompt())) {
+                if (player.isOnline() && !feedbackOut[0].isBlank()) {
                     player.sendMessage(feedbackOut[0]);
                 }
             }
@@ -1830,21 +1809,25 @@ public class Dialogue implements Listener {
                 && plugin.getLlmProvider() != null
                 && plugin.getLlmProvider().isConfigured()) {
             plugin.getLogger().fine("[OverworldAgent][Journey] LLM path started");
-            discussionBusy = true;
             Utils.msgNoPrefix(player, ChatColor.GRAY + "Thinking...");
-            boolean journeyActions = plugin.getConfig().getBoolean("llm.journey-actions.enabled", true)
-                    && Bukkit.getPluginManager().getPlugin("Journey") != null;
+            boolean journeyActions = directions && plugin.getConfig().getBoolean("llm.journey-actions.enabled", true)
+                    && Bukkit.getPluginManager().isPluginEnabled("Journey");
 
             java.util.function.Consumer<List<JourneyWaypointChoice>> startLlm = guidanceChoices -> {
+                if (!isCurrentVisit(visit)) return;
                 List<JourneyGuidanceCatalog.Destination> destinations =
                         JourneyLlmBridge.fromWaypointChoices(guidanceChoices);
 
                 LearnerActivityContextProvider.load(plugin, player, snapshot -> {
+                    if (!isCurrentVisit(visit)) return;
                     try {
                         String systemPrompt = plugin.buildLlmSystemPrompt(player);
                         if (journeyActions && !destinations.isEmpty()) {
                             int max = plugin.getConfig().getInt("llm.journey-actions.max-destinations", 60);
                             systemPrompt = JourneyLlmBridge.appendDestinationContext(systemPrompt, destinations, max);
+                        } else {
+                            systemPrompt += "\nNo route action is available for this turn. Do not emit Journey directives, "
+                                    + "offer clickable links or promise teleports or navigation.";
                         }
                         String activityPrompt = LearnerActivityContextProvider.isEnabled(plugin)
                                 ? LearnerActivityContextProvider.formatForPrompt(snapshot, player)
@@ -1858,7 +1841,7 @@ public class Dialogue implements Listener {
                             }
                         }
                         final String llmSystemPrompt = systemPrompt;
-                        final String llmUserMessage = buildLlmMessageWithHistory(finalResponse);
+                        final String llmUserMessage = visit.withHistory(finalResponse, System.currentTimeMillis());
                         final long requestStartedAt = System.currentTimeMillis();
                         final String turnId = newDiscussionTurnId();
                         final int turnIndex = nextDiscussionTurnIndex();
@@ -1877,39 +1860,34 @@ public class Dialogue implements Listener {
                                 return null;
                             }
                         }).whenComplete((llmText, error) -> Bukkit.getScheduler().runTask(plugin, () -> {
+                            if (!isCurrentVisit(visit)) return;
                             long responseReceivedAt = System.currentTimeMillis();
                             int latencyMs = (int) (responseReceivedAt - requestStartedAt);
                             String status;
                             String errorMessage = null;
-                            String assistantForLog = feedbackOut[0];
+                            JourneyNavigationHelper.Request route = null;
 
                             if (error != null) {
                                 status = "FALLBACK_PMML";
                                 errorMessage = error.getMessage();
                                 plugin.getLogger().warning("LLM reply failed: " + errorMessage);
                             } else if (llmText != null && !llmText.isBlank()) {
-                                try {
-                                    JourneyLlmBridge.ParsedReply parsed = JourneyLlmBridge.parseLlmReply(llmText);
-                                    feedbackOut[0] = parsed.displayText().isBlank() ? llmText : parsed.displayText();
-                                    assistantForLog = feedbackOut[0];
-                                    String journeyTarget = parsed.journeyNameId();
-                                    if (journeyTarget == null && journeyActions) {
-                                        journeyTarget = JourneyLlmBridge.matchDestination(finalResponse, destinations).orElse(null);
+                                JourneyLlmBridge.ParsedReply parsed = JourneyLlmBridge.parseLlmReply(llmText);
+                                status = "SUCCESS";
+                                if (!parsed.displayText().isBlank()) feedbackOut[0] = parsed.displayText();
+                                if (journeyActions) {
+                                    var selected = JourneyLlmBridge.route(scene, finalResponse,
+                                            parsed.journeyNameId(), destinations);
+                                    if (selected.isPresent()) {
+                                        try {
+                                            route = dispatchJourneyCommand(player, selected.get());
+                                            // The search sends its own status. Never echo a hidden directive.
+                                            if (parsed.displayText().isBlank()) feedbackOut[0] = "";
+                                        } catch (RuntimeException ex) {
+                                            plugin.getLogger().warning("Journey dispatch failed: " + ex.getClass().getSimpleName());
+                                            feedbackOut[0] = "I couldn't start that route. Try picking a destination from the menu.";
+                                        }
                                     }
-                                    if (journeyTarget != null && journeyActions) {
-                                        plugin.getLogger().info(
-                                                "[OverworldAgent][Journey] LLM-triggered navigation for "
-                                                        + player.getName()
-                                                        + ": "
-                                                        + journeyTarget);
-                                        dispatchJourneyCommand(player, journeyTarget);
-                                    }
-                                    status = "SUCCESS";
-                                } catch (Exception parseEx) {
-                                    feedbackOut[0] = llmText;
-                                    assistantForLog = llmText;
-                                    status = "SUCCESS";
-                                    plugin.getLogger().warning("LLM journey parse failed: " + parseEx.getMessage());
                                 }
                             } else {
                                 status = "FALLBACK_PMML";
@@ -1924,7 +1902,7 @@ public class Dialogue implements Listener {
                                     responseReceivedAt,
                                     latencyMs,
                                     finalResponse,
-                                    assistantForLog,
+                                    feedbackOut[0],
                                     providerName,
                                     modelName,
                                     llmSystemPrompt,
@@ -1934,18 +1912,19 @@ public class Dialogue implements Listener {
                                     status,
                                     errorMessage,
                                     traceId,
-                                    finalPrompt1,
-                                    finalPredictedClass,
-                                    finalCertainty
+                                    prompt,
+                                    predictedClass,
+                                    certainty,
+                                    route
                             );
-                            recordDiscussionTurn(finalResponse, feedbackOut[0]);
-                            storeAndSend.run();
+                            visit.remember(finalResponse, feedbackOut[0], responseReceivedAt);
+                            storeAndSend.accept(null);
                         }));
                     } catch (Exception prepEx) {
                         plugin.getLogger().warning(
                                 "LLM prompt preparation failed; using PMML reply: " + prepEx.getMessage());
-                        recordDiscussionTurn(finalResponse, feedbackOut[0]);
-                        storeAndSend.run();
+                        visit.remember(finalResponse, feedbackOut[0], System.currentTimeMillis());
+                        storeAndSend.accept(null);
                     }
                 });
             };
@@ -1955,31 +1934,36 @@ public class Dialogue implements Listener {
             } else {
                 startLlm.accept(List.of());
             }
+        } else if (directions && Bukkit.getPluginManager().isPluginEnabled("Journey")) {
+            loadGuidanceDestinations(player, choices -> {
+                if (!isCurrentVisit(visit)) return;
+                var selected = JourneyLlmBridge.route(false, finalResponse, null,
+                        JourneyLlmBridge.fromWaypointChoices(choices));
+                JourneyNavigationHelper.Request route = null;
+                if (selected.isPresent()) {
+                    try {
+                        route = dispatchJourneyCommand(player, selected.get());
+                        feedbackOut[0] = "If a trail appears, follow it to " + route.label() + ".";
+                    } catch (RuntimeException ex) {
+                        plugin.getLogger().warning("Journey dispatch failed: " + ex.getClass().getSimpleName());
+                        feedbackOut[0] = "I couldn't start that route. Try picking a destination from the menu.";
+                    }
+                }
+                visit.remember(finalResponse, feedbackOut[0], System.currentTimeMillis());
+                storeAndSend.accept(route);
+            });
         } else {
-            recordDiscussionTurn(finalResponse, feedbackOut[0]);
-            storeAndSend.run();
+            visit.remember(finalResponse, feedbackOut[0], System.currentTimeMillis());
+            storeAndSend.accept(null);
         }
-
     }
 
-    private String buildLlmMessageWithHistory(String currentMessage) {
-        if (discussionHistory.isEmpty()) {
-            return currentMessage;
-        }
-        StringBuilder builder = new StringBuilder("Recent conversation history:\n");
-        for (String line : discussionHistory) {
-            builder.append(line).append('\n');
-        }
-        builder.append("\nCurrent player message:\n").append(currentMessage);
-        return builder.toString();
+    private ChatHistory currentVisit() {
+        return plugin.getChatTextInputFactory().currentVisit(player);
     }
 
-    private void recordDiscussionTurn(String userMessage, String agentReply) {
-        discussionHistory.add("User: " + userMessage);
-        discussionHistory.add("Assistant: " + agentReply);
-        while (discussionHistory.size() > MAX_DISCUSSION_HISTORY) {
-            discussionHistory.remove(0);
-        }
+    private boolean isCurrentVisit(ChatHistory visit) {
+        return plugin.getChatTextInputFactory().isCurrentVisit(player, visit);
     }
 
     private void ensureDiscussionConversation() {
@@ -2025,16 +2009,20 @@ public class Dialogue implements Listener {
             String assistantResponse,
             DialoguePrompt prompt,
             int predictedClass,
-            double certainty
+            double certainty,
+            JourneyNavigationHelper.Request route
     ) {
         long time = System.currentTimeMillis();
         String turnId = newDiscussionTurnId();
         int turnIndex = nextDiscussionTurnIndex();
         String intentLabel = dialogueIntentLabel(prompt);
 
-        List<AgentChatEvent> events = List.of(
+        List<AgentChatEvent> events = new ArrayList<>(List.of(
                 AgentChatResearchLogger.pmmlIntentEvent(turnId, time, predictedClass, certainty, intentLabel)
-        );
+        ));
+        if (route != null) {
+            events.add(AgentChatResearchLogger.journeyDispatchEvent(turnId, time, route.source(), route.nameId()));
+        }
 
         AgentChatResearchLogger.storeTurn(
                 plugin,
@@ -2087,10 +2075,11 @@ public class Dialogue implements Listener {
             String traceId,
             DialoguePrompt prompt,
             int predictedClass,
-            double certainty
+            double certainty,
+            JourneyNavigationHelper.Request route
     ) {
         String intentLabel = dialogueIntentLabel(prompt);
-        List<AgentChatEvent> events = List.of(
+        List<AgentChatEvent> events = new ArrayList<>(List.of(
                 AgentChatResearchLogger.pmmlIntentEvent(
                         turnId, requestStartedAt, predictedClass, certainty, intentLabel),
                 AgentChatResearchLogger.llmRequestPayloadEvent(
@@ -2113,7 +2102,10 @@ public class Dialogue implements Listener {
                         status,
                         latencyMs,
                         errorMessage)
-        );
+        ));
+        if (route != null) {
+            events.add(AgentChatResearchLogger.journeyDispatchEvent(turnId, responseReceivedAt, route.source(), route.nameId()));
+        }
 
         AgentChatResearchLogger.storeTurn(
                 plugin,
