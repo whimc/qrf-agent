@@ -1,0 +1,106 @@
+{
+  "scene-coast-north": {
+    "columns": 60651,
+    "top_materials": {
+      "coarse_dirt": 53851,
+      "dirt": 2705,
+      "stone": 2217,
+      "cobblestone": 1669,
+      "grass_block": 202,
+      "coal_ore": 4,
+      "gravel": 2,
+      "andesite": 1
+    },
+    "accepted_standing_columns": 60409,
+    "accepted_percent": 99.6,
+    "feet_y_range": [
+      64,
+      84
+    ],
+    "pin": [
+      -5,
+      71,
+      -350
+    ],
+    "pin_block": "coarse_dirt",
+    "pin_surface_feet_y": 76
+  },
+  "scene-coast-east": {
+    "columns": 84072,
+    "top_materials": {
+      "coarse_dirt": 76921,
+      "dirt": 2793,
+      "stone": 1967,
+      "cobblestone": 1844,
+      "grass_block": 534,
+      "gravel": 12,
+      "brown_mushroom": 1
+    },
+    "accepted_standing_columns": 83492,
+    "accepted_percent": 99.31,
+    "feet_y_range": [
+      64,
+      80
+    ],
+    "pin": [
+      320,
+      71,
+      -30
+    ],
+    "pin_block": "stone",
+    "pin_surface_feet_y": 79
+  },
+  "scene-coast-south": {
+    "columns": 38005,
+    "top_materials": {
+      "coarse_dirt": 32828,
+      "dirt": 5018,
+      "stone": 103,
+      "grass_block": 18,
+      "gravel": 18,
+      "diorite": 9,
+      "andesite": 9,
+      "brown_mushroom": 2
+    },
+    "accepted_standing_columns": 37949,
+    "accepted_percent": 99.85,
+    "feet_y_range": [
+      71,
+      80
+    ],
+    "pin": [
+      0,
+      71,
+      335
+    ],
+    "pin_block": "stone",
+    "pin_surface_feet_y": 77
+  },
+  "scene-coast-west": {
+    "columns": 35829,
+    "top_materials": {
+      "coarse_dirt": 35255,
+      "grass_block": 329,
+      "stone": 100,
+      "dirt": 65,
+      "cobblestone": 42,
+      "diorite": 29,
+      "gravel": 6,
+      "ladder": 2,
+      "carrots": 1
+    },
+    "accepted_standing_columns": 35410,
+    "accepted_percent": 98.83,
+    "feet_y_range": [
+      64,
+      80
+    ],
+    "pin": [
+      -365,
+      71,
+      -30
+    ],
+    "pin_block": "coarse_dirt",
+    "pin_surface_feet_y": 73
+  }
+}

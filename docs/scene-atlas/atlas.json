@@ -1,0 +1,2666 @@
+{
+  "version": 1,
+  "status": "offline review only",
+  "approved_routes": [],
+  "units": "Minecraft blocks, X east, Y up, Z south. Floor each feet coordinate, including negatives. Heights and edges inclusive.",
+  "guides": {
+    "N": "plugins/WHIMC-QRF-Agent/llm-context/nomoon/5. No Moon Guide.docx",
+    "T": "plugins/WHIMC-QRF-Agent/llm-context/tilted/7. Tilted Earth Guide.docx",
+    "locator": "One-based w:p order in word/document.xml, including empty paragraphs, tables and contents. See README.md for section names."
+  },
+  "policy": {
+    "key": [
+      "world UUID",
+      "region ID"
+    ],
+    "resolution": "Filter on exact UUID and geometry. Highest rank wins, then smallest inclusive bounding volume, then ascending ID. Include matching semantic parents only. For low confidence, omit the specific theme. Require the bare_surface check where indicated. Suppress all unmapped WG IDs. In the Melting shaft suppress season and habitat dialogue.",
+    "unknown": "General world label for a known UUID, otherwise unknown. No nearest-pin fallback.",
+    "meaning": "Context describes a possible lesson. Occupancy cannot confirm attention, interaction, observation, quest progress or transit.",
+    "routing": "No authorization inferred. journey_candidate is a review reference only. Require separate approval for exact UUID and public ID.",
+    "confidence": "Geometry confidence for the local snapshot. High = enclosing blocks or configured threshold. Medium = traced terrain or functional zone. Low = ambiguous use or access. No live verification."
+  },
+  "worlds": {
+    "eb473101-56b0-4f61-8c42-8f70eef23acd": {
+      "name": "NoMoon",
+      "label": "No Moon",
+      "regions": {
+        "scene-coast-north": {
+          "literal": "Stripped Northern Coast",
+          "theme": "Wind exposure and sparse vegetation compared with the sheltered valley",
+          "guide": "N 24–32, 64–69, 90–92, 107–111 · poi_coast_north",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 64,
+            "max-y": 84,
+            "points": [
+              {
+                "x": -300,
+                "z": -416
+              },
+              {
+                "x": -254,
+                "z": -420
+              },
+              {
+                "x": -211,
+                "z": -401
+              },
+              {
+                "x": -167,
+                "z": -386
+              },
+              {
+                "x": -130,
+                "z": -396
+              },
+              {
+                "x": -70,
+                "z": -432
+              },
+              {
+                "x": -20,
+                "z": -432
+              },
+              {
+                "x": 13,
+                "z": -414
+              },
+              {
+                "x": 52,
+                "z": -422
+              },
+              {
+                "x": 89,
+                "z": -410
+              },
+              {
+                "x": 141,
+                "z": -433
+              },
+              {
+                "x": 182,
+                "z": -425
+              },
+              {
+                "x": 235,
+                "z": -431
+              },
+              {
+                "x": 284,
+                "z": -411
+              },
+              {
+                "x": 319,
+                "z": -390
+              },
+              {
+                "x": 259,
+                "z": -281
+              },
+              {
+                "x": 189,
+                "z": -266
+              },
+              {
+                "x": 108,
+                "z": -287
+              },
+              {
+                "x": 50,
+                "z": -292
+              },
+              {
+                "x": -10,
+                "z": -313
+              },
+              {
+                "x": -79,
+                "z": -335
+              },
+              {
+                "x": -137,
+                "z": -351
+              },
+              {
+                "x": -215,
+                "z": -355
+              },
+              {
+                "x": -275,
+                "z": -347
+              }
+            ]
+          },
+          "sample": [
+            -5,
+            76,
+            -350
+          ],
+          "evidence": "The north sight probe grazes soil at Z −361. The bare shelf narrows at the bay around X −170 and widens east of the low saddle near X 0. The inland edge steps south along the dirt scarp. At X −5 the grass returns near Z −300.",
+          "check": "Check the mixed fringe, corner handoff and sight line to bare ground. Decide if an ocean view is required. Treat this as broad context only.",
+          "kind": "landscape",
+          "rank": 20,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [
+            "perimeter",
+            "ocean"
+          ],
+          "column": {
+            "below": "coarse_dirt",
+            "feet": "air",
+            "head": "air"
+          },
+          "requires": "bare_surface"
+        },
+        "scene-coast-east": {
+          "literal": "Stripped Eastern Coast",
+          "theme": "Wind exposure and sparse vegetation compared with the sheltered valley",
+          "guide": "N 24–32, 64–69, 90–92, 107–111 · poi_coast_east",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 64,
+            "max-y": 82,
+            "points": [
+              {
+                "x": 261,
+                "z": -279
+              },
+              {
+                "x": 321,
+                "z": -388
+              },
+              {
+                "x": 365,
+                "z": -366
+              },
+              {
+                "x": 384,
+                "z": -300
+              },
+              {
+                "x": 415,
+                "z": -253
+              },
+              {
+                "x": 415,
+                "z": -200
+              },
+              {
+                "x": 386,
+                "z": -170
+              },
+              {
+                "x": 404,
+                "z": -99
+              },
+              {
+                "x": 416,
+                "z": -47
+              },
+              {
+                "x": 416,
+                "z": 50
+              },
+              {
+                "x": 401,
+                "z": 122
+              },
+              {
+                "x": 394,
+                "z": 173
+              },
+              {
+                "x": 367,
+                "z": 213
+              },
+              {
+                "x": 286,
+                "z": 183
+              },
+              {
+                "x": 223,
+                "z": 149
+              },
+              {
+                "x": 240,
+                "z": 88
+              },
+              {
+                "x": 253,
+                "z": 45
+              },
+              {
+                "x": 279,
+                "z": 12
+              },
+              {
+                "x": 252,
+                "z": -37
+              },
+              {
+                "x": 241,
+                "z": -85
+              },
+              {
+                "x": 245,
+                "z": -162
+              },
+              {
+                "x": 232,
+                "z": -207
+              }
+            ]
+          },
+          "sample": [
+            320,
+            79,
+            -30
+          ],
+          "evidence": "Wide coarse-dirt bench east of the scarp. The outer trace pulls west at the rocky inlet near Z −170. The inner boundary detours around the green spur near Z 12.",
+          "check": "Check the mixed fringe, corner handoff and sight line to bare ground. Decide if an ocean view is required. Treat this as broad context only.",
+          "kind": "landscape",
+          "rank": 20,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [
+            "perimeter",
+            "ocean"
+          ],
+          "column": {
+            "below": "coarse_dirt",
+            "feet": "air",
+            "head": "air"
+          },
+          "requires": "bare_surface"
+        },
+        "scene-coast-south": {
+          "literal": "Stripped Southern Coast",
+          "theme": "Wind exposure and sparse vegetation compared with the sheltered valley",
+          "guide": "N 24–32, 64–69, 90–92, 107–111 · poi_coast_south",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 69,
+            "max-y": 82,
+            "points": [
+              {
+                "x": -274,
+                "z": 201
+              },
+              {
+                "x": -220,
+                "z": 205
+              },
+              {
+                "x": -175,
+                "z": 219
+              },
+              {
+                "x": -122,
+                "z": 266
+              },
+              {
+                "x": -67,
+                "z": 261
+              },
+              {
+                "x": 2,
+                "z": 266
+              },
+              {
+                "x": 68,
+                "z": 257
+              },
+              {
+                "x": 113,
+                "z": 244
+              },
+              {
+                "x": 154,
+                "z": 214
+              },
+              {
+                "x": 209,
+                "z": 158
+              },
+              {
+                "x": 277,
+                "z": 186
+              },
+              {
+                "x": 338,
+                "z": 226
+              },
+              {
+                "x": 321,
+                "z": 291
+              },
+              {
+                "x": 115,
+                "z": 291
+              },
+              {
+                "x": -35,
+                "z": 291
+              },
+              {
+                "x": -182,
+                "z": 291
+              },
+              {
+                "x": -259,
+                "z": 276
+              }
+            ]
+          },
+          "sample": [
+            0,
+            79,
+            278
+          ],
+          "evidence": "South of the broken grass line at Z ≈250–260 near X 0, widening towards both shoulders. Clip at Z 291 before perimeter Z 292. The public pin at Z 335 lies beyond it. The view from Z 278 to ground at Z 290 is blocked by the lip at 287. Review the nearer exposed ground instead.",
+          "check": "Check the mixed fringe, corner handoff and sight line to bare ground. Decide if an ocean view is required. Treat this as broad context only.",
+          "kind": "landscape",
+          "rank": 20,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [
+            "perimeter",
+            "ocean"
+          ],
+          "column": {
+            "below": "coarse_dirt",
+            "feet": "air",
+            "head": "air"
+          },
+          "journey_candidate": "poi-coast_south",
+          "requires": "bare_surface"
+        },
+        "scene-coast-west": {
+          "literal": "Stripped Western Coast",
+          "theme": "Wind exposure and sparse vegetation compared with the sheltered valley",
+          "guide": "N 24–32, 64–69, 90–92, 107–111 · poi_coast_west",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 64,
+            "max-y": 83,
+            "points": [
+              {
+                "x": -410,
+                "z": -302
+              },
+              {
+                "x": -340,
+                "z": -293
+              },
+              {
+                "x": -358,
+                "z": -255
+              },
+              {
+                "x": -372,
+                "z": -224
+              },
+              {
+                "x": -368,
+                "z": -190
+              },
+              {
+                "x": -350,
+                "z": -153
+              },
+              {
+                "x": -355,
+                "z": -112
+              },
+              {
+                "x": -361,
+                "z": -76
+              },
+              {
+                "x": -381,
+                "z": -53
+              },
+              {
+                "x": -363,
+                "z": -32
+              },
+              {
+                "x": -367,
+                "z": -11
+              },
+              {
+                "x": -345,
+                "z": 15
+              },
+              {
+                "x": -320,
+                "z": 46
+              },
+              {
+                "x": -348,
+                "z": 81
+              },
+              {
+                "x": -342,
+                "z": 122
+              },
+              {
+                "x": -315,
+                "z": 156
+              },
+              {
+                "x": -276,
+                "z": 198
+              },
+              {
+                "x": -274,
+                "z": 273
+              },
+              {
+                "x": -309,
+                "z": 275
+              },
+              {
+                "x": -343,
+                "z": 243
+              },
+              {
+                "x": -398,
+                "z": 229
+              },
+              {
+                "x": -395,
+                "z": 155
+              },
+              {
+                "x": -403,
+                "z": 55
+              },
+              {
+                "x": -403,
+                "z": -16
+              },
+              {
+                "x": -417,
+                "z": -77
+              },
+              {
+                "x": -403,
+                "z": -130
+              },
+              {
+                "x": -418,
+                "z": -216
+              }
+            ]
+          },
+          "sample": [
+            -365,
+            73,
+            -30
+          ],
+          "evidence": "The western strip bends around the tree tongue near Z −50, a hollow near Z −120 and the grassy bay near Z 90. The inner edge leaves mixed grass patches for a staff walk.",
+          "check": "Check the mixed fringe, corner handoff and sight line to bare ground. Decide if an ocean view is required. Treat this as broad context only.",
+          "kind": "landscape",
+          "rank": 20,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [
+            "perimeter",
+            "ocean"
+          ],
+          "column": {
+            "below": "coarse_dirt",
+            "feet": "air",
+            "head": "air"
+          },
+          "requires": "bare_surface"
+        },
+        "scene-valley": {
+          "literal": "Sheltered valley floor",
+          "theme": "Short trees and crops in the lee of the hills",
+          "guide": "N 24–27, 107–111 · poi_valley",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 69,
+            "max-y": 77,
+            "points": [
+              {
+                "x": -154,
+                "z": -58
+              },
+              {
+                "x": -107,
+                "z": -86
+              },
+              {
+                "x": -42,
+                "z": -82
+              },
+              {
+                "x": 12,
+                "z": -61
+              },
+              {
+                "x": 51,
+                "z": -6
+              },
+              {
+                "x": 51,
+                "z": 44
+              },
+              {
+                "x": 21,
+                "z": 91
+              },
+              {
+                "x": -29,
+                "z": 109
+              },
+              {
+                "x": -93,
+                "z": 83
+              },
+              {
+                "x": -126,
+                "z": 59
+              },
+              {
+                "x": -163,
+                "z": 10
+              }
+            ]
+          },
+          "sample": [
+            -88,
+            75,
+            6
+          ],
+          "evidence": "Low grass and crop mosaic around the two buildings. At the valley pin the ground is Y 74. The southwest turbine hill rises to Y 121 near the turbine pin. This trace samples the valley core.",
+          "check": "Walk the rising edges, paths and tree crowns. Give named interiors precedence. The public Y 81 is above the local valley floor.",
+          "kind": "landscape",
+          "rank": 10,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "grass_block",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-station": {
+          "literal": "Welcome Center building",
+          "theme": "Indoor shelter and observation tools",
+          "guide": "N 85–102, 145–157 · poi_welcome_center",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": -9,
+              "y": 73,
+              "z": -2
+            },
+            "max": {
+              "x": -1,
+              "y": 76,
+              "z": 14
+            }
+          },
+          "sample": [
+            -7,
+            74,
+            7
+          ],
+          "evidence": "Inset in X/Z from nomoon_house. Y 73 allows for fractional farmland in the garden. Iron, wool and garden floor at Y 73, concrete and glass shell at X −10/0 and Z −3/15. The desk recess at X −7 Z 7 stays in the building.",
+          "check": "Check interior partitions, the desk and outer shell. Roof and outside pressure plates must stay outside.",
+          "kind": "building",
+          "rank": 35,
+          "parent": "scene-valley",
+          "confidence": "high",
+          "existing_wg_refs": [
+            "nomoon_house"
+          ],
+          "column": {
+            "below": "yellow_wool",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-reception": {
+          "literal": "Welcome Center reception",
+          "theme": "Carl S. and using the observation tool",
+          "guide": "N 85–99, 145–150",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": -9,
+              "y": 74,
+              "z": -2
+            },
+            "max": {
+              "x": -1,
+              "y": 76,
+              "z": 5
+            }
+          },
+          "sample": [
+            -7,
+            74,
+            0
+          ],
+          "evidence": "Citizens #108 stands on the north side. The outer iron doors occupy X −10 Z 1–2. The internal door line is Z 6. Iron floor at Y 73, supplies along the east wall.",
+          "check": "Test both door leaves and the alcove. Only a real dialogue event can establish a conversation with Carl.",
+          "kind": "room",
+          "rank": 60,
+          "parent": "scene-station",
+          "confidence": "high",
+          "existing_wg_refs": [
+            "nomoon_house",
+            "shelf-nomoon",
+            "supplies-nomoon"
+          ],
+          "column": {
+            "below": "iron_block",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-glass-door": {
+          "literal": "Door between reception and the greenhouse",
+          "theme": "Comparing indoor spaces",
+          "guide": "N 97–102",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": -3,
+              "y": 74,
+              "z": 6
+            },
+            "max": {
+              "x": -2,
+              "y": 75,
+              "z": 6
+            }
+          },
+          "sample": [
+            -3,
+            74,
+            6
+          ],
+          "evidence": "Paired iron doors at X −3/−2 over smooth stone. Pressure plates lie on both sides. The old greenhouse polygon includes part of this threshold.",
+          "check": "Test while open. Stop on the plate before passing through. No greenhouse credit on the threshold.",
+          "kind": "threshold",
+          "rank": 80,
+          "parent": "scene-station",
+          "confidence": "high",
+          "existing_wg_refs": [
+            "nomoon-greenhouse",
+            "nomoon_house"
+          ],
+          "column": {
+            "below": "smooth_stone",
+            "feet": "iron_door",
+            "head": "iron_door"
+          }
+        },
+        "scene-greenhouse": {
+          "literal": "Greenhouse",
+          "theme": "Plant height, wind shelter and humidity",
+          "guide": "N 97–102, 130, 152–157 · poi_greenhouse",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 73,
+            "max-y": 76,
+            "points": [
+              {
+                "x": -4,
+                "z": 7
+              },
+              {
+                "x": -1,
+                "z": 7
+              },
+              {
+                "x": -1,
+                "z": 14
+              },
+              {
+                "x": -9,
+                "z": 14
+              },
+              {
+                "x": -9,
+                "z": 10
+              },
+              {
+                "x": -4,
+                "z": 10
+              }
+            ]
+          },
+          "sample": [
+            -2,
+            74,
+            10
+          ],
+          "evidence": "Citizens #109 Tanya J. at the east planting bed. Enter past Z 6. Glass divider at X −5 through Z 9 and west return along Z 9. Water, bamboo, sugar cane and crops fill the south wing. Eave glass starts at Y 77. Include feet flooring to 73 on beds.",
+          "check": "Walk the L including its corner. The pin above the chest is conceptual. Check the plants from the aisle. Verify Tanya’s task through the interaction and quest plugins.",
+          "kind": "room",
+          "rank": 60,
+          "parent": "scene-station",
+          "confidence": "high",
+          "existing_wg_refs": [
+            "nomoon_house",
+            "nomoon-greenhouse"
+          ],
+          "column": {
+            "below": "grass_block",
+            "feet": "air",
+            "head": "air"
+          },
+          "journey_candidate": "poi-greenhouse"
+        },
+        "scene-power": {
+          "literal": "Wind Turbine Power Control building",
+          "theme": "How local wind affects energy choices",
+          "guide": "N 43, 97–99, 110, 159–164 · poi_turbine_control",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 74,
+            "max-y": 76,
+            "points": [
+              {
+                "x": -105,
+                "z": 49
+              },
+              {
+                "x": -98,
+                "z": 49
+              },
+              {
+                "x": -98,
+                "z": 50
+              },
+              {
+                "x": -95,
+                "z": 50
+              },
+              {
+                "x": -95,
+                "z": 52
+              },
+              {
+                "x": -99,
+                "z": 56
+              },
+              {
+                "x": -105,
+                "z": 56
+              }
+            ]
+          },
+          "sample": [
+            -96,
+            74,
+            50
+          ],
+          "evidence": "Quartz brick floor at Y 73 and glass/slab roof at Y 78. Iron doors at X −96/−95 Z 49. Follow the diagonal southeast wall, excluding the back hatch.",
+          "check": "Verify the north vestibule, machinery and rear door. Keep the distant turbine separate.",
+          "kind": "building",
+          "rank": 35,
+          "parent": "scene-valley",
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "quartz_bricks",
+            "feet": "stone_pressure_plate",
+            "head": "air"
+          }
+        },
+        "scene-control-room": {
+          "literal": "Kwali T.’s control room",
+          "theme": "Wind generation compared with solar power",
+          "guide": "N 43, 97–99, 159–164",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 74,
+            "max-y": 76,
+            "points": [
+              {
+                "x": -104,
+                "z": 50
+              },
+              {
+                "x": -98,
+                "z": 50
+              },
+              {
+                "x": -98,
+                "z": 51
+              },
+              {
+                "x": -96,
+                "z": 51
+              },
+              {
+                "x": -96,
+                "z": 52
+              },
+              {
+                "x": -99,
+                "z": 55
+              },
+              {
+                "x": -104,
+                "z": 55
+              }
+            ]
+          },
+          "sample": [
+            -102,
+            74,
+            52
+          ],
+          "evidence": "Open work area in front of the iron machinery at Z 56. Citizens #193 floors to (−102,74,53). The guide and public pin use (−101,74,52).",
+          "check": "Check the line of sight across the work floor and the inner edge near signs. This is a functional zone in an open room.",
+          "kind": "room",
+          "rank": 60,
+          "parent": "scene-power",
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "quartz_bricks",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-gallery": {
+          "literal": "Underground gallery",
+          "theme": "Choosing a guide for exploration",
+          "guide": "N 21–22, 142–143 · intended use unconfirmed",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": -55,
+              "y": 58,
+              "z": -47
+            },
+            "max": {
+              "x": -40,
+              "y": 61,
+              "z": -24
+            }
+          },
+          "sample": [
+            -43,
+            58,
+            -34
+          ],
+          "evidence": "White concrete floor Y 57 and ceiling Y 63. East row of Citizens #284–291 and #293. West end gateway at X −56 Z −35/−34 is excluded. Geometric overlap with ocean does not make this room water.",
+          "check": "Confirm camp access and purpose of this separate space. Withhold the proposed lesson pending review.",
+          "kind": "room",
+          "rank": 60,
+          "parent": null,
+          "confidence": "low",
+          "existing_wg_refs": [
+            "ocean"
+          ],
+          "column": {
+            "below": "white_concrete",
+            "feet": "air",
+            "head": "air"
+          }
+        }
+      }
+    },
+    "5b703589-cc27-49b2-b69c-1ff55abc1fe4": {
+      "name": "TiltedWarm",
+      "label": "Tilted Earth · Warm",
+      "regions": {
+        "scene-meadow": {
+          "literal": "Rabbit meadow",
+          "theme": "Foraging on open grass in the warm season",
+          "guide": "T 37, 101–104, 126",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 70,
+            "max-y": 74,
+            "points": [
+              {
+                "x": 112,
+                "z": 105
+              },
+              {
+                "x": 117,
+                "z": 102
+              },
+              {
+                "x": 125,
+                "z": 102
+              },
+              {
+                "x": 130,
+                "z": 105
+              },
+              {
+                "x": 130,
+                "z": 109
+              },
+              {
+                "x": 126,
+                "z": 112
+              },
+              {
+                "x": 119,
+                "z": 114
+              },
+              {
+                "x": 114,
+                "z": 112
+              }
+            ]
+          },
+          "sample": [
+            121,
+            72,
+            110
+          ],
+          "evidence": "Grass rises from Y 69–70 in the northwest to Y 72 on the southeast. Edge set east of wood at X 111 and north of trees near Z 114. #164–166 span X 115–123, including one west of the Journey example.",
+          "check": "Check tall grass, the western rabbit and views from both slopes. Do not require a sighting for a location answer.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "grass_block",
+            "feet": "short_grass",
+            "head": "air"
+          },
+          "journey_candidate": "poi-rabbits"
+        },
+        "scene-bear-pond": {
+          "literal": "Woodland pond and bear clearing",
+          "theme": "Water, shade and food during the warm season",
+          "guide": "T 37, 101–104, 126",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 69,
+            "max-y": 73,
+            "points": [
+              {
+                "x": 345,
+                "z": 39
+              },
+              {
+                "x": 349,
+                "z": 37
+              },
+              {
+                "x": 354,
+                "z": 39
+              },
+              {
+                "x": 357,
+                "z": 44
+              },
+              {
+                "x": 358,
+                "z": 50
+              },
+              {
+                "x": 355,
+                "z": 52
+              },
+              {
+                "x": 352,
+                "z": 49
+              },
+              {
+                "x": 348,
+                "z": 48
+              },
+              {
+                "x": 346,
+                "z": 45
+              }
+            ]
+          },
+          "sample": [
+            350,
+            71,
+            47
+          ],
+          "evidence": "Water patch narrows near X 350 Z 44. Trace the banks between the woods to the west, north and south. #168–170 stand by the pond and on the grass. #380–381 fish are in the water.",
+          "check": "Walk around the trees at Z 49–52. Check whether the southeast bear is visible from the bank.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "grass_block",
+            "feet": "short_grass",
+            "head": "air"
+          }
+        },
+        "scene-shallows": {
+          "literal": "Sandy axolotl shallows",
+          "theme": "Amphibian habitat at the water’s edge",
+          "guide": "T 37, 101–104, 126, 156–165",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 61,
+            "max-y": 65,
+            "points": [
+              {
+                "x": 208,
+                "z": -89
+              },
+              {
+                "x": 216,
+                "z": -90
+              },
+              {
+                "x": 220,
+                "z": -85
+              },
+              {
+                "x": 221,
+                "z": -81
+              },
+              {
+                "x": 215,
+                "z": -76
+              },
+              {
+                "x": 210,
+                "z": -76
+              },
+              {
+                "x": 208,
+                "z": -81
+              }
+            ]
+          },
+          "sample": [
+            214,
+            63,
+            -83
+          ],
+          "evidence": "The Y 62 sand spits pinch an inlet around X 213–216. Citizens #232–234 use salamander labels. The public name is Axolotls.",
+          "check": "Confirm species vocabulary and the quest’s swapped location labels. Check from dry sand before entering water.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "water",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-summit": {
+          "literal": "Rocky bird nesting ledge",
+          "theme": "Summer nesting and migration",
+          "guide": "T 37, 101–104, 126, 156, 165",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 185,
+            "max-y": 189,
+            "points": [
+              {
+                "x": 273,
+                "z": 342
+              },
+              {
+                "x": 276,
+                "z": 340
+              },
+              {
+                "x": 280,
+                "z": 342
+              },
+              {
+                "x": 282,
+                "z": 346
+              },
+              {
+                "x": 279,
+                "z": 348
+              },
+              {
+                "x": 275,
+                "z": 347
+              },
+              {
+                "x": 273,
+                "z": 345
+              }
+            ]
+          },
+          "sample": [
+            277,
+            187,
+            345
+          ],
+          "evidence": "Gravel and stone cap near Y 186. Slopes drop several blocks to the west and south. #235–238 surround the protected eggs patch at X 277–278 Z 344–345.",
+          "check": "Inspect the rise without interacting with protected blocks. Check views from below. Do not imply the birds stay in winter.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [
+            "eggs"
+          ],
+          "column": {
+            "below": "gravel",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-zoology": {
+          "literal": "Observation walkway by the helipad",
+          "theme": "The zoologist’s migration study",
+          "guide": "T 77, 89, 101–107, 165",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 348,
+              "y": 85,
+              "z": -342
+            },
+            "max": {
+              "x": 354,
+              "y": 86,
+              "z": -341
+            }
+          },
+          "sample": [
+            350,
+            85,
+            -342
+          ],
+          "evidence": "Two-block-wide stone deck next to #216. The east end stops before the pad, the protected helicopter and the launch volume.",
+          "check": "Verify the approach from the stair. Meeting the zoologist requires an interaction.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "smooth_stone",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-tower": {
+          "literal": "Research tower upper floor",
+          "theme": "Studying life across extreme seasons",
+          "guide": "T 101–106, 146–162 · poi_tower",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 398,
+              "y": 81,
+              "z": -455
+            },
+            "max": {
+              "x": 405,
+              "y": 83,
+              "z": -450
+            }
+          },
+          "sample": [
+            403,
+            81,
+            -450
+          ],
+          "evidence": "The tower region includes exterior walls. Inset by one block. Slab floor at Y 80, iron door at X 402 Z −450. Citizens #206 and #208.",
+          "check": "Test the landing separately from the room and roof. The outside pressure plate is present only in Warm. Confirm access.",
+          "kind": "building",
+          "rank": 35,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [
+            "tower"
+          ],
+          "column": {
+            "below": "smooth_stone_slab",
+            "feet": "stone_pressure_plate",
+            "head": "air"
+          }
+        },
+        "scene-lab": {
+          "literal": "Upper research room",
+          "theme": "Comparing bird and amphibian survival",
+          "guide": "T 101–106, 152–162 · poi_tower",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 81,
+            "max-y": 83,
+            "points": [
+              {
+                "x": 398,
+                "z": -455
+              },
+              {
+                "x": 405,
+                "z": -455
+              },
+              {
+                "x": 405,
+                "z": -454
+              },
+              {
+                "x": 401,
+                "z": -454
+              },
+              {
+                "x": 401,
+                "z": -450
+              },
+              {
+                "x": 398,
+                "z": -450
+              }
+            ]
+          },
+          "sample": [
+            400,
+            81,
+            -454
+          ],
+          "evidence": "Citizens #206 and #208 on this level. Tables to the west and a separate stairwell southeast of the inner partition at X 402 and Z −453. The room ends before the iron door.",
+          "check": "Resolve the guide and public Herpetologist pin at X −95 against #206 at X 400. Do not relocate the pin.",
+          "kind": "room",
+          "rank": 60,
+          "parent": "scene-tower",
+          "confidence": "medium",
+          "existing_wg_refs": [
+            "tower"
+          ],
+          "column": {
+            "below": "smooth_stone_slab",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-tower-base": {
+          "literal": "Ground level under the research tower",
+          "theme": "How scientists compare seasons",
+          "guide": "T 105–106, 146–150 · poi_tower",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 72,
+            "max-y": 76,
+            "points": [
+              {
+                "x": 398,
+                "z": -456
+              },
+              {
+                "x": 405,
+                "z": -456
+              },
+              {
+                "x": 405,
+                "z": -452
+              },
+              {
+                "x": 407,
+                "z": -450
+              },
+              {
+                "x": 407,
+                "z": -447
+              },
+              {
+                "x": 403,
+                "z": -447
+              },
+              {
+                "x": 401,
+                "z": -449
+              },
+              {
+                "x": 398,
+                "z": -449
+              }
+            ]
+          },
+          "sample": [
+            405,
+            73,
+            -448
+          ],
+          "evidence": "Open undercroft between diorite supports and iron bars. The southeast corner includes #239. The combined lab and time travel pin is here below the lab, south of the gateway.",
+          "check": "Decide whether the goal is the mechanic, lab or gateway. Check the path blocks and stair foot.",
+          "kind": "landmark",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "grass_block",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-platform": {
+          "literal": "Time machine platform",
+          "theme": "Seasonal contrasts on an Earth tilted 90 degrees",
+          "guide": "T 19–30, 95–105, 131, 140–144",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 186,
+              "y": 83,
+              "z": 172
+            },
+            "max": {
+              "x": 193,
+              "y": 85,
+              "z": 179
+            }
+          },
+          "sample": [
+            190,
+            83,
+            172
+          ],
+          "evidence": "Eight-by-eight smooth stone floor at Y 82. Central equipment at Z 175–178 and a gateway one block past the southern edge. Clara #154 stands in the northeast.",
+          "check": "The southern strip can quit Measuring Migrations. Keep away during ordinary tests.",
+          "kind": "landmark",
+          "rank": 30,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [
+            "sidequest-clear"
+          ],
+          "column": {
+            "below": "smooth_stone",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-hub-edge": {
+          "literal": "Hub exit approach",
+          "theme": "Leaving the warm-season platform",
+          "guide": "T 77, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 188,
+              "y": 83,
+              "z": 179
+            },
+            "max": {
+              "x": 191,
+              "y": 85,
+              "z": 179
+            }
+          },
+          "sample": [
+            189,
+            83,
+            179
+          ],
+          "evidence": "The sidequest-clear command area covers this row. In Warm the next plane at Z 180 goes toward hub-L1.",
+          "check": "Restricted test only. Entering can quit Measuring Migrations. Never present this as a seasonal route.",
+          "kind": "approach",
+          "rank": 70,
+          "parent": "scene-platform",
+          "confidence": "high",
+          "existing_wg_refs": [
+            "sidequest-clear"
+          ],
+          "column": {
+            "below": "smooth_stone",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-hub-plane": {
+          "literal": "Hub gateway",
+          "theme": "Exit from the warm-season platform",
+          "guide": "T 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 189,
+              "y": 83,
+              "z": 180
+            },
+            "max": {
+              "x": 190,
+              "y": 84,
+              "z": 180
+            }
+          },
+          "sample": [
+            189,
+            83,
+            180
+          ],
+          "evidence": "tiltedwarm2hub occupies this exact gateway. It is unrelated to the Warm tower gateway.",
+          "check": "Do not recommend leaving camp. Check applicable Hub restrictions with staff.",
+          "kind": "trigger",
+          "rank": 80,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "grass_block",
+            "feet": "end_gateway",
+            "head": "end_gateway"
+          }
+        },
+        "scene-time-approach": {
+          "literal": "Time portal approach",
+          "theme": "Comparing light and temperature across seasons",
+          "guide": "T 94–105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 400,
+              "y": 73,
+              "z": -457
+            },
+            "max": {
+              "x": 403,
+              "y": 75,
+              "z": -456
+            }
+          },
+          "sample": [
+            401,
+            73,
+            -457
+          ],
+          "evidence": "Diorite sill under the tower sign, facing north. tiltedwarm2frozen is intended to lead toward Frozen.",
+          "check": "Check orientation, input and permissions. No season change on approach.",
+          "kind": "approach",
+          "rank": 70,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "diorite",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-time-plane": {
+          "literal": "Time gateway",
+          "theme": "Transit between seasons",
+          "guide": "T 105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 400,
+              "y": 73,
+              "z": -458
+            },
+            "max": {
+              "x": 403,
+              "y": 75,
+              "z": -458
+            }
+          },
+          "sample": [
+            401,
+            73,
+            -458
+          ],
+          "evidence": "Exact tiltedwarm2frozen trigger in portalData.yml. The first configured target is in the Melting shaft.",
+          "check": "Check cancelled or denied transfer. Never equate entering a trigger with successful arrival.",
+          "kind": "trigger",
+          "rank": 80,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "dirt_path",
+            "feet": "end_gateway",
+            "head": "end_gateway"
+          }
+        },
+        "scene-landing": {
+          "literal": "North end of the time platform",
+          "theme": "Compare ground cover, light and temperature",
+          "guide": "T 94–105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 189,
+              "y": 83,
+              "z": 173
+            },
+            "max": {
+              "x": 191,
+              "y": 84,
+              "z": 174
+            }
+          },
+          "sample": [
+            190,
+            83,
+            174
+          ],
+          "evidence": "Configured destination tiltedwarm. Smooth stone row north of the machinery, west of Clara. Shared with other arrivals.",
+          "check": "Provisional landing vicinity only. Require a successful matching transfer and checked final footing for an arrival statement. Re-survey this small patch on staging.",
+          "kind": "landing",
+          "rank": 65,
+          "parent": "scene-platform",
+          "confidence": "low",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "smooth_stone",
+            "feet": "air",
+            "head": "air"
+          }
+        }
+      }
+    },
+    "8e54c09f-14b7-4fe0-9df2-690c1fcfea82": {
+      "name": "TiltedFrozen",
+      "label": "Tilted Earth · Frozen",
+      "regions": {
+        "scene-bear-cut": {
+          "literal": "Snow opening above the bear den",
+          "theme": "Shelter under the snow",
+          "guide": "T 37, 101–104, 126 · poi_polarbearden",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 69,
+            "max-y": 73,
+            "points": [
+              {
+                "x": 346,
+                "z": -99
+              },
+              {
+                "x": 348,
+                "z": -99
+              },
+              {
+                "x": 350,
+                "z": -96
+              },
+              {
+                "x": 350,
+                "z": -93
+              },
+              {
+                "x": 347,
+                "z": -93
+              },
+              {
+                "x": 346,
+                "z": -96
+              }
+            ]
+          },
+          "sample": [
+            348,
+            69,
+            -96
+          ],
+          "evidence": "The cut narrows at Y 69 near X 348 Z −96 and opens southeast at Y 72. #173 is outside the lower den. The snow surface is distinct from the chamber.",
+          "check": "Test the descent and sight into the chamber from the lip. Keep observers above the roof out of the den label.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [
+            "polarbearden"
+          ],
+          "column": {
+            "below": "dirt",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-bear-den": {
+          "literal": "Lower bear den",
+          "theme": "Winter shelter and hibernation",
+          "guide": "T 37, 101–104, 126 · poi_polarbearden",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 67,
+            "max-y": 68,
+            "points": [
+              {
+                "x": 345,
+                "z": -100
+              },
+              {
+                "x": 347,
+                "z": -100
+              },
+              {
+                "x": 348,
+                "z": -99
+              },
+              {
+                "x": 348,
+                "z": -97
+              },
+              {
+                "x": 346,
+                "z": -97
+              },
+              {
+                "x": 345,
+                "z": -98
+              }
+            ]
+          },
+          "sample": [
+            346,
+            67,
+            -98
+          ],
+          "evidence": "Hay and podzol floor at Y 66, dirt roof in the north. #174 and #187 sit near Z −99. Narrowed the original protected range to the lower air pocket.",
+          "check": "Test room for a standing player and verify the opening. Looking down from the snow is a separate perspective.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [
+            "polarbearden"
+          ],
+          "column": {
+            "below": "podzol",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-burrow-lip": {
+          "literal": "Snow opening by the rabbit burrow",
+          "theme": "How snow cover can shelter small animals",
+          "guide": "T 37, 101–104, 126 · poi_rabbitden",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 73,
+            "max-y": 75,
+            "points": [
+              {
+                "x": 329,
+                "z": -250
+              },
+              {
+                "x": 331,
+                "z": -251
+              },
+              {
+                "x": 333,
+                "z": -249
+              },
+              {
+                "x": 333,
+                "z": -248
+              },
+              {
+                "x": 331,
+                "z": -247
+              },
+              {
+                "x": 329,
+                "z": -248
+              }
+            ]
+          },
+          "sample": [
+            330,
+            74,
+            -250
+          ],
+          "evidence": "The opening shifts west as it rises. Snow and exposed wood frame the upper slit at X 330–331. #171–172 are below it.",
+          "check": "Check sight from the surface and footing. The sample is on the snowy rim above the tiny cavity.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "low",
+          "existing_wg_refs": [
+            "rabbitden"
+          ],
+          "column": {
+            "below": "snow_block",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-burrow": {
+          "literal": "Rabbit burrow",
+          "theme": "A small cavity beneath winter snow",
+          "guide": "T 37, 101–104, 126 · poi_rabbitden",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 331,
+              "y": 71,
+              "z": -249
+            },
+            "max": {
+              "x": 332,
+              "y": 72,
+              "z": -248
+            }
+          },
+          "sample": [
+            331,
+            72,
+            -248
+          ],
+          "evidence": "Oak floor at Y 71 on the west, podzol at Y 70 on the east. Air at Y 72 forms a two-by-two pocket inside rabbitden at the two rabbit records.",
+          "check": "Confirm whether a camper fits or should observe from above. Keep context only even when the public marker is inside.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [
+            "rabbitden"
+          ],
+          "column": {
+            "below": "oak_wood",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-tower": {
+          "literal": "Research tower upper floor",
+          "theme": "Studying life across extreme seasons",
+          "guide": "T 101–106, 146–162 · poi_tower",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 398,
+              "y": 89,
+              "z": -455
+            },
+            "max": {
+              "x": 405,
+              "y": 91,
+              "z": -450
+            }
+          },
+          "sample": [
+            403,
+            89,
+            -450
+          ],
+          "evidence": "The tower region includes exterior walls. Inset by one block. Slab floor at Y 88, iron door at X 402 Z −450. Placeholder records #209–210.",
+          "check": "Test the landing separately from the room and roof. The outside pressure plate is present only in Warm. Confirm access.",
+          "kind": "building",
+          "rank": 35,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [
+            "tower"
+          ],
+          "column": {
+            "below": "smooth_stone_slab",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-lab": {
+          "literal": "Upper research room",
+          "theme": "Comparing bird and amphibian survival",
+          "guide": "T 101–106, 152–162 · poi_tower",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 89,
+            "max-y": 91,
+            "points": [
+              {
+                "x": 398,
+                "z": -455
+              },
+              {
+                "x": 405,
+                "z": -455
+              },
+              {
+                "x": 405,
+                "z": -454
+              },
+              {
+                "x": 401,
+                "z": -454
+              },
+              {
+                "x": 401,
+                "z": -450
+              },
+              {
+                "x": 398,
+                "z": -450
+              }
+            ]
+          },
+          "sample": [
+            400,
+            89,
+            -454
+          ],
+          "evidence": "Placeholder records #209–210 on this level. Tables to the west and a separate stairwell southeast of the inner partition at X 402 and Z −453. The room ends before the iron door.",
+          "check": "Verify room access and the placeholder roles. Do not introduce an NPC by name here.",
+          "kind": "room",
+          "rank": 60,
+          "parent": "scene-tower",
+          "confidence": "medium",
+          "existing_wg_refs": [
+            "tower"
+          ],
+          "column": {
+            "below": "smooth_stone_slab",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-platform": {
+          "literal": "Time machine platform",
+          "theme": "Seasonal contrasts on an Earth tilted 90 degrees",
+          "guide": "T 19–30, 95–105, 131, 140–144",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 186,
+              "y": 83,
+              "z": 172
+            },
+            "max": {
+              "x": 193,
+              "y": 85,
+              "z": 179
+            }
+          },
+          "sample": [
+            190,
+            83,
+            172
+          ],
+          "evidence": "Eight-by-eight smooth stone floor at Y 82. Central equipment at Z 175–178 and a gateway one block past the southern edge.",
+          "check": "Check the usable edges around the equipment and snow.",
+          "kind": "landmark",
+          "rank": 30,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "smooth_stone",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-time-approach": {
+          "literal": "Time portal approach",
+          "theme": "Comparing light and temperature across seasons",
+          "guide": "T 94–105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 189,
+              "y": 83,
+              "z": 179
+            },
+            "max": {
+              "x": 190,
+              "y": 84,
+              "z": 179
+            }
+          },
+          "sample": [
+            189,
+            83,
+            179
+          ],
+          "evidence": "Last smooth stone row before the gateway, facing south. tiltedfrozen2melting is intended to lead toward Melting.",
+          "check": "Check orientation, input and permissions. No season change on approach.",
+          "kind": "approach",
+          "rank": 70,
+          "parent": "scene-platform",
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "smooth_stone",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-time-plane": {
+          "literal": "Time gateway",
+          "theme": "Transit between seasons",
+          "guide": "T 105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 189,
+              "y": 83,
+              "z": 180
+            },
+            "max": {
+              "x": 190,
+              "y": 84,
+              "z": 180
+            }
+          },
+          "sample": [
+            189,
+            83,
+            180
+          ],
+          "evidence": "Exact tiltedfrozen2melting trigger in portalData.yml. The first configured target is in the Melting shaft.",
+          "check": "Check cancelled or denied transfer. Never equate entering a trigger with successful arrival.",
+          "kind": "trigger",
+          "rank": 80,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "dirt",
+            "feet": "end_gateway",
+            "head": "end_gateway"
+          }
+        },
+        "scene-landing": {
+          "literal": "Snowfield below the tower",
+          "theme": "Compare ground cover, light and temperature",
+          "guide": "T 94–105, 131",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 80,
+            "max-y": 82,
+            "points": [
+              {
+                "x": 382,
+                "z": -411
+              },
+              {
+                "x": 385,
+                "z": -412
+              },
+              {
+                "x": 386,
+                "z": -410
+              },
+              {
+                "x": 385,
+                "z": -408
+              },
+              {
+                "x": 382,
+                "z": -409
+              }
+            ]
+          },
+          "sample": [
+            384,
+            81,
+            -410
+          ],
+          "evidence": "Configured destination tiltedfrozen. Snow layer over snow block at Y 80, on the snowfield south of the tower.",
+          "check": "Provisional landing vicinity only. Require a successful matching transfer and checked final footing for an arrival statement. Re-survey this small patch on staging.",
+          "kind": "landing",
+          "rank": 65,
+          "parent": null,
+          "confidence": "low",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "snow_block",
+            "feet": "snow",
+            "head": "air"
+          }
+        }
+      }
+    },
+    "496e2a66-2aad-45d9-a657-04ab306428e2": {
+      "name": "TiltedMelting",
+      "label": "Tilted Earth · Melting",
+      "regions": {
+        "scene-thaw-pond": {
+          "literal": "Thawing inlet by the fishing bears",
+          "theme": "Comparing open water, ice and access to food",
+          "guide": "T 37, 101–104, 126",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 61,
+            "max-y": 65,
+            "points": [
+              {
+                "x": 208,
+                "z": -89
+              },
+              {
+                "x": 212,
+                "z": -91
+              },
+              {
+                "x": 218,
+                "z": -90
+              },
+              {
+                "x": 221,
+                "z": -86
+              },
+              {
+                "x": 222,
+                "z": -81
+              },
+              {
+                "x": 216,
+                "z": -77
+              },
+              {
+                "x": 211,
+                "z": -77
+              },
+              {
+                "x": 207,
+                "z": -82
+              }
+            ]
+          },
+          "sample": [
+            218,
+            63,
+            -84
+          ],
+          "evidence": "Remnant ice and sand surround open water at Y 62 near #178 and #180 and fish #383–385. The same coordinates in Warm lead to a different animal scene.",
+          "check": "Compare the ice margin and the view from land. Do not claim a bear is fishing from coordinates alone.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "ice",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-thaw-wood": {
+          "literal": "Woodland clearing in the thaw",
+          "theme": "Rabbit habitat as the snow retreats",
+          "guide": "T 37, 101–104, 126",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 67,
+            "max-y": 70,
+            "points": [
+              {
+                "x": 355,
+                "z": -80
+              },
+              {
+                "x": 361,
+                "z": -80
+              },
+              {
+                "x": 365,
+                "z": -77
+              },
+              {
+                "x": 365,
+                "z": -73
+              },
+              {
+                "x": 361,
+                "z": -71
+              },
+              {
+                "x": 357,
+                "z": -72
+              },
+              {
+                "x": 354,
+                "z": -75
+              }
+            ]
+          },
+          "sample": [
+            360,
+            68,
+            -74
+          ],
+          "evidence": "Podzol floor near Y 67 with mushrooms and berry bushes, bounded by timber near Z −71 and the eastern wood edge. #176–177 at X 359–361. Quest custom14 includes an observation here.",
+          "check": "Confirm a safe view around berry bushes. No corresponding public rabbit marker for Melting.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "podzol",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-bird-rail": {
+          "literal": "Spring bird overlook",
+          "theme": "Birds returning during the thaw",
+          "guide": "T 37, 101–104, 126, 165",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 348,
+              "y": 85,
+              "z": -342
+            },
+            "max": {
+              "x": 354,
+              "y": 87,
+              "z": -341
+            }
+          },
+          "sample": [
+            350,
+            85,
+            -342
+          ],
+          "evidence": "Smooth stone walkway at Y 84 between iron rails. #386–387 perch to its west. The Spring birds marker at X 347 Z −341 is on the rail. The helicopter launch is farther east.",
+          "check": "Confirm sight over the railing. Do not guide onto it or assume the adjacent helicopter has been boarded.",
+          "kind": "habitat",
+          "rank": 40,
+          "parent": null,
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "smooth_stone",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-tower": {
+          "literal": "Research tower upper floor",
+          "theme": "Studying life across extreme seasons",
+          "guide": "T 101–106, 146–162 · poi_tower",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 398,
+              "y": 87,
+              "z": -455
+            },
+            "max": {
+              "x": 405,
+              "y": 89,
+              "z": -450
+            }
+          },
+          "sample": [
+            403,
+            87,
+            -450
+          ],
+          "evidence": "The tower region includes exterior walls. Inset by one block. Slab floor at Y 86, iron door at X 402 Z −450. Placeholder records #214–215.",
+          "check": "Test the landing separately from the room and roof. The outside pressure plate is present only in Warm. Confirm access.",
+          "kind": "building",
+          "rank": 35,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [
+            "tower"
+          ],
+          "column": {
+            "below": "smooth_stone_slab",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-lab": {
+          "literal": "Upper research room",
+          "theme": "Comparing bird and amphibian survival",
+          "guide": "T 101–106, 152–162 · poi_tower",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 87,
+            "max-y": 89,
+            "points": [
+              {
+                "x": 398,
+                "z": -455
+              },
+              {
+                "x": 405,
+                "z": -455
+              },
+              {
+                "x": 405,
+                "z": -454
+              },
+              {
+                "x": 401,
+                "z": -454
+              },
+              {
+                "x": 401,
+                "z": -450
+              },
+              {
+                "x": 398,
+                "z": -450
+              }
+            ]
+          },
+          "sample": [
+            400,
+            87,
+            -454
+          ],
+          "evidence": "Placeholder records #214–215 on this level. Tables to the west and a separate stairwell southeast of the inner partition at X 402 and Z −453. The room ends before the iron door.",
+          "check": "Verify room access and the placeholder roles. Do not introduce an NPC by name here. Check the wooden divider and bunk annex.",
+          "kind": "room",
+          "rank": 60,
+          "parent": "scene-tower",
+          "confidence": "medium",
+          "existing_wg_refs": [
+            "tower"
+          ],
+          "column": {
+            "below": "smooth_stone_slab",
+            "feet": "cyan_carpet",
+            "head": "air"
+          }
+        },
+        "scene-platform": {
+          "literal": "Time machine platform",
+          "theme": "Seasonal contrasts on an Earth tilted 90 degrees",
+          "guide": "T 19–30, 95–105, 131, 140–144",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 186,
+              "y": 83,
+              "z": 172
+            },
+            "max": {
+              "x": 193,
+              "y": 85,
+              "z": 179
+            }
+          },
+          "sample": [
+            190,
+            83,
+            172
+          ],
+          "evidence": "Eight-by-eight smooth stone floor at Y 82. Central equipment at Z 175–178 and a gateway one block past the southern edge.",
+          "check": "Check the usable edges around the equipment and snow.",
+          "kind": "landmark",
+          "rank": 30,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "smooth_stone",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-time-approach": {
+          "literal": "Time portal approach",
+          "theme": "Comparing light and temperature across seasons",
+          "guide": "T 94–105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 189,
+              "y": 83,
+              "z": 179
+            },
+            "max": {
+              "x": 190,
+              "y": 84,
+              "z": 179
+            }
+          },
+          "sample": [
+            189,
+            83,
+            179
+          ],
+          "evidence": "Last smooth stone row before the gateway, facing south. tiltedmelting2warm is intended to lead toward Warm.",
+          "check": "The public Travel to winter name conflicts with the chain toward Warm. Check orientation, input and permissions. No season change on approach.",
+          "kind": "approach",
+          "rank": 70,
+          "parent": "scene-platform",
+          "confidence": "medium",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "smooth_stone",
+            "feet": "air",
+            "head": "air"
+          }
+        },
+        "scene-time-plane": {
+          "literal": "Time gateway",
+          "theme": "Transit between seasons",
+          "guide": "T 105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": 189,
+              "y": 83,
+              "z": 180
+            },
+            "max": {
+              "x": 190,
+              "y": 84,
+              "z": 180
+            }
+          },
+          "sample": [
+            189,
+            83,
+            180
+          ],
+          "evidence": "Exact tiltedmelting2warm trigger in portalData.yml. The first configured target is in the Melting shaft.",
+          "check": "Check cancelled or denied transfer. Never equate entering a trigger with successful arrival.",
+          "kind": "trigger",
+          "rank": 80,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "dirt",
+            "feet": "end_gateway",
+            "head": "end_gateway"
+          }
+        },
+        "scene-landing": {
+          "literal": "Snowy rise by the thawing shore",
+          "theme": "Compare ground cover, light and temperature",
+          "guide": "T 94–105, 131",
+          "geometry": {
+            "type": "poly2d",
+            "min-y": 68,
+            "max-y": 70,
+            "points": [
+              {
+                "x": 412,
+                "z": -506
+              },
+              {
+                "x": 415,
+                "z": -506
+              },
+              {
+                "x": 417,
+                "z": -504
+              },
+              {
+                "x": 415,
+                "z": -503
+              },
+              {
+                "x": 412,
+                "z": -504
+              }
+            ]
+          },
+          "sample": [
+            413,
+            69,
+            -505
+          ],
+          "evidence": "Configured destination tiltedmelting. Snow on a low sandy rise by the shoreline. Same UUID as the tunnel, far outside its footprint.",
+          "check": "Provisional landing vicinity only. Require a successful matching transfer and checked final footing for an arrival statement. Re-survey this small patch on staging.",
+          "kind": "landing",
+          "rank": 65,
+          "parent": null,
+          "confidence": "low",
+          "existing_wg_refs": [],
+          "column": {
+            "below": "snow_block",
+            "feet": "snow",
+            "head": "air"
+          }
+        },
+        "scene-shaft": {
+          "literal": "Time travel shaft",
+          "theme": "Months passing between seasons",
+          "guide": "T 105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": -1011,
+              "y": -49,
+              "z": 432
+            },
+            "max": {
+              "x": -1007,
+              "y": 310,
+              "z": 436
+            }
+          },
+          "sample": [
+            -1009,
+            231,
+            434
+          ],
+          "evidence": "Matches timetraveltunnel, including exit denial and effects. Gateway bands split the column. Barriers at center Y 83, 230 and 288 invalidate a walking interpretation.",
+          "check": "Suppress the Melting label. Check the intended Jump! cue, slow falling and month holograms with staff. No automatic navigation.",
+          "kind": "transit",
+          "rank": 90,
+          "parent": null,
+          "confidence": "high",
+          "existing_wg_refs": [
+            "timetraveltunnel"
+          ],
+          "column": {
+            "below": "barrier",
+            "feet": "light",
+            "head": "air"
+          }
+        },
+        "scene-shaft-zero": {
+          "literal": "Time shaft, upper gateway",
+          "theme": "Months passing between seasons",
+          "guide": "T 105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": -1011,
+              "y": 235,
+              "z": 432
+            },
+            "max": {
+              "x": -1007,
+              "y": 237,
+              "z": 436
+            }
+          },
+          "sample": [
+            -1009,
+            235,
+            434
+          ],
+          "evidence": "warpzero trigger below timezero at feet block Y 299. The preview.2 scene example and vertical order agree. Live behavior is unverified.",
+          "check": "No stable landing or route approval. Verify the exact post-teleport result in the destination world.",
+          "kind": "transit",
+          "rank": 95,
+          "parent": "scene-shaft",
+          "confidence": "high",
+          "existing_wg_refs": [
+            "timetraveltunnel"
+          ],
+          "column": {
+            "below": "air",
+            "feet": "end_gateway",
+            "head": "end_gateway"
+          }
+        },
+        "scene-shaft-one": {
+          "literal": "Time shaft, middle gateway",
+          "theme": "Months passing between seasons",
+          "guide": "T 105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": -1011,
+              "y": 90,
+              "z": 432
+            },
+            "max": {
+              "x": -1007,
+              "y": 94,
+              "z": 436
+            }
+          },
+          "sample": [
+            -1009,
+            90,
+            434
+          ],
+          "evidence": "warpone trigger below timeone at feet block Y 231. The preview.2 scene example and vertical order agree. Live behavior is unverified.",
+          "check": "No stable landing or route approval. Verify the exact post-teleport result in the destination world.",
+          "kind": "transit",
+          "rank": 95,
+          "parent": "scene-shaft",
+          "confidence": "high",
+          "existing_wg_refs": [
+            "timetraveltunnel"
+          ],
+          "column": {
+            "below": "air",
+            "feet": "end_gateway",
+            "head": "end_gateway"
+          }
+        },
+        "scene-shaft-two": {
+          "literal": "Time shaft, lower gateway",
+          "theme": "Months passing between seasons",
+          "guide": "T 105, 131",
+          "geometry": {
+            "type": "cuboid",
+            "min": {
+              "x": -1011,
+              "y": -39,
+              "z": 432
+            },
+            "max": {
+              "x": -1007,
+              "y": -36,
+              "z": 436
+            }
+          },
+          "sample": [
+            -1009,
+            -39,
+            434
+          ],
+          "evidence": "warptwo trigger below timetwo at feet block Y 84. The preview.2 scene example and vertical order agree. Live behavior is unverified.",
+          "check": "No stable landing or route approval. Verify the exact post-teleport result in the destination world.",
+          "kind": "transit",
+          "rank": 95,
+          "parent": "scene-shaft",
+          "confidence": "high",
+          "existing_wg_refs": [
+            "timetraveltunnel"
+          ],
+          "column": {
+            "below": "air",
+            "feet": "end_gateway",
+            "head": "end_gateway"
+          }
+        }
+      }
+    }
+  },
+  "bare_surface": {
+    "source": "coast-surfaces.json",
+    "rule": "Require top material in allowed list and feet floor at surface block Y + 1 or + 2. Unknown columns fail closed. Apply in addition to WorldGuard geometry.",
+    "allowed": [
+      "coarse_dirt",
+      "dirt",
+      "stone",
+      "cobblestone"
+    ]
+  },
+  "transfers": {
+    "tiltedwarm2frozen": {
+      "approved": false,
+      "source_uuid": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+      "approach": "scene-time-approach",
+      "trigger": "scene-time-plane",
+      "intermediate_uuid": "496e2a66-2aad-45d9-a657-04ab306428e2",
+      "existing_journey_scene": [
+        "496e2a66-2aad-45d9-a657-04ab306428e2",
+        "timetraveltunnel"
+      ],
+      "intermediate_xyz": [
+        -1009,
+        231,
+        434
+      ],
+      "next_trigger": "warpone",
+      "next_region": "scene-shaft-one",
+      "final_uuid": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+      "configured_floor_xyz": [
+        384,
+        81,
+        -410
+      ],
+      "landing": "scene-landing",
+      "requires": "Verified corresponding final hop, successful uncancelled teleport, current actual destination UUID and stable feet on verified landing. Do not infer the first hop from a later position."
+    },
+    "tiltedfrozen2melting": {
+      "approved": false,
+      "source_uuid": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+      "approach": "scene-time-approach",
+      "trigger": "scene-time-plane",
+      "intermediate_uuid": "496e2a66-2aad-45d9-a657-04ab306428e2",
+      "existing_journey_scene": [
+        "496e2a66-2aad-45d9-a657-04ab306428e2",
+        "timetraveltunnel"
+      ],
+      "intermediate_xyz": [
+        -1009,
+        84,
+        434
+      ],
+      "next_trigger": "warptwo",
+      "next_region": "scene-shaft-two",
+      "final_uuid": "496e2a66-2aad-45d9-a657-04ab306428e2",
+      "configured_floor_xyz": [
+        413,
+        69,
+        -505
+      ],
+      "landing": "scene-landing",
+      "requires": "Verified corresponding final hop, successful uncancelled teleport, current actual destination UUID and stable feet on verified landing. Do not infer the first hop from a later position."
+    },
+    "tiltedmelting2warm": {
+      "approved": false,
+      "source_uuid": "496e2a66-2aad-45d9-a657-04ab306428e2",
+      "approach": "scene-time-approach",
+      "trigger": "scene-time-plane",
+      "intermediate_uuid": "496e2a66-2aad-45d9-a657-04ab306428e2",
+      "existing_journey_scene": [
+        "496e2a66-2aad-45d9-a657-04ab306428e2",
+        "timetraveltunnel"
+      ],
+      "intermediate_xyz": [
+        -1009,
+        299,
+        434
+      ],
+      "next_trigger": "warpzero",
+      "next_region": "scene-shaft-zero",
+      "final_uuid": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+      "configured_floor_xyz": [
+        190,
+        83,
+        174
+      ],
+      "landing": "scene-landing",
+      "requires": "Verified corresponding final hop, successful uncancelled teleport, current actual destination UUID and stable feet on verified landing. Do not infer the first hop from a later position."
+    }
+  }
+}

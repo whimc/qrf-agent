@@ -1,0 +1,250 @@
+{
+  "method": "Origin = block center plus 1.62 above feet Y. Traverse the interior of each voxel crossed by the straight line. Exclude edge-only touches. Stop at first opaque voxel before target voxel. Glass, water, common plants, plates and air treated as transparent. Treat doors as closed and partial solid blocks as full. No entity collision, pose, actual gaze, render distance or active state. Null obstruction only supports a candidate view.",
+  "probes": [
+    {
+      "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+      "from_feet": [
+        -3,
+        74,
+        4
+      ],
+      "target_xyz": [
+        -2.5,
+        75.1,
+        13.5
+      ],
+      "subject": "Greenhouse sunflower from reception, door treated as shut",
+      "first_obstruction": [
+        -3,
+        75,
+        6,
+        "iron_door"
+      ]
+    },
+    {
+      "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+      "from_feet": [
+        -2,
+        74,
+        10
+      ],
+      "target_xyz": [
+        -2.5,
+        75.1,
+        13.5
+      ],
+      "subject": "Sunflower from garden aisle",
+      "first_obstruction": null
+    },
+    {
+      "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+      "from_feet": [
+        -7,
+        74,
+        0
+      ],
+      "target_xyz": [
+        -2.7,
+        75.45,
+        0.7
+      ],
+      "subject": "Carl position",
+      "first_obstruction": null
+    },
+    {
+      "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+      "from_feet": [
+        -2,
+        74,
+        10
+      ],
+      "target_xyz": [
+        -0.7034,
+        75.45,
+        12.8351
+      ],
+      "subject": "Tanya position",
+      "first_obstruction": null
+    },
+    {
+      "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+      "from_feet": [
+        -102,
+        74,
+        52
+      ],
+      "target_xyz": [
+        -101.7123,
+        75.45,
+        53.1485
+      ],
+      "subject": "Kwali position",
+      "first_obstruction": null
+    },
+    {
+      "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+      "from_feet": [
+        404,
+        81,
+        -450
+      ],
+      "target_xyz": [
+        399.42,
+        82.4,
+        -450.48
+      ],
+      "subject": "Ornithologist from stair side with door closed",
+      "first_obstruction": [
+        402,
+        82,
+        -450,
+        "iron_door"
+      ]
+    },
+    {
+      "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+      "from_feet": [
+        400,
+        81,
+        -450
+      ],
+      "target_xyz": [
+        399.42,
+        82.4,
+        -450.48
+      ],
+      "subject": "Ornithologist from lab side",
+      "first_obstruction": null
+    },
+    {
+      "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+      "from_feet": [
+        348,
+        69,
+        -96
+      ],
+      "target_xyz": [
+        346.83,
+        67.9,
+        -98.32
+      ],
+      "subject": "Bear position around den bend",
+      "first_obstruction": null
+    },
+    {
+      "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+      "from_feet": [
+        330,
+        74,
+        -250
+      ],
+      "target_xyz": [
+        331.7,
+        72.35,
+        -247.37
+      ],
+      "subject": "Rabbit position below snowy lip",
+      "first_obstruction": null
+    },
+    {
+      "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+      "from_feet": [
+        350,
+        85,
+        -342
+      ],
+      "target_xyz": [
+        347.35,
+        86.3,
+        -341.53
+      ],
+      "subject": "Spring bird position over rail",
+      "first_obstruction": null
+    },
+    {
+      "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+      "from_feet": [
+        401,
+        73,
+        -457
+      ],
+      "target_xyz": [
+        401.5,
+        74.5,
+        -457.5
+      ],
+      "subject": "Warm time gateway",
+      "first_obstruction": null
+    },
+    {
+      "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+      "from_feet": [
+        -5,
+        76,
+        -350
+      ],
+      "target_xyz": [
+        -4.5,
+        76.97,
+        -361.5
+      ],
+      "subject": "north · coarse_dirt 12 blocks outward",
+      "first_obstruction": [
+        -5,
+        76,
+        -361,
+        "coarse_dirt"
+      ]
+    },
+    {
+      "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+      "from_feet": [
+        320,
+        79,
+        -30
+      ],
+      "target_xyz": [
+        332.5,
+        78.97,
+        -29.5
+      ],
+      "subject": "east · coarse_dirt 12 blocks outward",
+      "first_obstruction": null
+    },
+    {
+      "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+      "from_feet": [
+        0,
+        79,
+        278
+      ],
+      "target_xyz": [
+        0.5,
+        76.97,
+        290.5
+      ],
+      "subject": "south · coarse_dirt 12 blocks outward",
+      "first_obstruction": [
+        0,
+        77,
+        287,
+        "coarse_dirt"
+      ]
+    },
+    {
+      "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+      "from_feet": [
+        -365,
+        73,
+        -30
+      ],
+      "target_xyz": [
+        -376.5,
+        74.97,
+        -29.5
+      ],
+      "subject": "west · coarse_dirt 12 blocks outward",
+      "first_obstruction": null
+    }
+  ]
+}
