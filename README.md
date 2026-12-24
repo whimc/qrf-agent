@@ -2,7 +2,7 @@
 
 A Minecraft science guide for [WHIMC](https://whimcproject.web.illinois.edu/). Bring a sidekick along as you explore, ask about the world around you, take measurements and find a trail to the next investigation.
 
-![A player meets a bee sidekick, measures wind at a pier and follows a golden trail to a greenhouse.](docs/images/coast-guide.svg)
+![A player in orange meets an astronaut guide in teal, measures wind at a pier and follows a golden trail to a greenhouse.](docs/images/coast-guide.svg)
 
 [Play](#meet-your-guide) · [Connected plugins](#connected-plugins) · [Paused features](#paused-and-legacy-features) · [Work in progress](#work-in-progress) · [Server guide](docs/server-guide.md) · [Download](https://github.com/whimc/qrf-agent/releases/latest)
 
@@ -14,13 +14,13 @@ A Minecraft science guide for [WHIMC](https://whimcproject.web.illinois.edu/). B
 2. **Open chat with T** and click an underlined option. Choose **I want to discuss something** to keep asking questions. Type `stop` or `exit` to return to public chat.
 3. **Try another option.** Right-click again or reopen `/agent chat`. Menu links work once and expire when you change worlds or log out.
 
-Want a walking astronaut? Try `/agent spawn player astronaut Nova`. For a hovering bee, try `/agent spawn bee Buzz`. Choose one guide at a time. Animal guides and changes to a guide’s name, skin or type need [permission](docs/server-guide.md#permissions).
+To bring an astronaut along, try `/agent spawn player astronaut Nova`. You can have one guide at a time. Animal guides and changes to a guide’s name, skin or type need [permission](docs/server-guide.md#permissions).
 
 ## One wind turbine, three choices
 
 ![Look at this uses the local scene. Asking what powers a turbine stays in discussion. Asking to go to the Wind Turbine requests a Journey search.](docs/images/turbine.svg)
 
-* **Look at this!** The agent checks nearby blocks, light and biome, plus regions and landmarks when available. With a language model enabled, it can offer a science comment. Otherwise it asks what you notice.
+* **Look at this!** The agent checks nearby blocks, light and biome, plus regions and landmarks when available. It uses game data without taking a picture. With a language model enabled, it can offer a science comment. Otherwise it asks what you notice.
 * **Discuss a question.** The built-in classifier matches familiar questions to written responses or science tools. Servers can add a [local or hosted model](docs/server-guide.md#providers) and [world-specific lesson notes](docs/llm-rag.md). Changing worlds clears the short conversation history.
 * **Find a destination.** Choose **Can you show me something cool?** for up to three nearby places, or ask for directions to one named destination. [Journey](docs/server-guide.md#journey) searches for a path. If a trail appears, follow it on foot. Mentioning a place in conversation won’t start a search.
 
@@ -76,6 +76,14 @@ Want a walking astronaut? Try `/agent spawn player astronaut Nova`. For a hoveri
 The local prototype checks enclosed rooms, possible airlocks, openings to the outside, large spaces, rounded walls, domes, corners and tubes. It looks for equipment clues in signs and [HeadDatabase](https://www.spigotmc.org/resources/head-database.14280/) textures. If a pipe leads to a tank, the agent can ask what it carries. A student might explain how their oxygen supply reaches each room.
 
 The prototype estimates base boundaries and gives each builder feedback on two scores, building and collaboration. It distinguishes working nearby, editing the same section and changing another builder’s block. Teachers can review the evidence and opt into local records with per-login codes. Sustained visits and unusual bursts of copper golem activity prompt questions without deducting points. [Historical findings and scoring limits](docs/mars-habitat-validation.md) explain why marked plots and teacher review still matter. These tools are outside v3.3.37.
+
+### Learner camera · proposed
+
+![Camera concept. A learner in orange photographs a turbine, reviews the image and chooses Cancel, Retake or Send. The astronaut in teal asks about measuring wind behind the greenhouse.](docs/images/learner-camera.svg)
+
+Pick up a camera, frame something puzzling and decide whether to share the picture. You could ask a question or send the photo alone. Your guide would reply privately with a detail it noticed and a way to investigate, drawing on the scene, your recent measurements and relevant reading. You wouldn’t need to write an observation.
+
+The proposal uses an optional Minecraft client mod to capture your view. It would work without [Photographer](https://github.com/whimc/Photographer)’s spectator account or Python script. [How the camera would work](docs/learner-camera.md) · [Feature plan and tests #48](https://github.com/whimc/qrf-agent/issues/48)
 
 ### Ideas under review
 

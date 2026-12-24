@@ -2,7 +2,7 @@
 
 [Return to the guide](../../README.md)
 
-The [coastal field trip](coast-guide.svg), [wind turbine comparison](turbine.svg), [plugin map](connections.svg) and [Mars habitat cutaway](habitat.svg) are original SVG illustrations for this guide. The coast and Mars scenes share the same suit, greenhouse plants and gold markers. The bee represents a configurable animal sidekick, and the trail illustrates wayfinding.
+The [coastal field trip](coast-guide.svg), [wind turbine comparison](turbine.svg), [plugin map](connections.svg), [Mars habitat cutaway](habitat.svg) and [camera concept](learner-camera.svg) are original SVG illustrations for this guide. The coast and Mars scenes share the same suit, greenhouse plants and gold markers. In the coastal scene, plugin map and camera concept, the learner wears orange and the astronaut guide wears teal. The golden trail illustrates wayfinding.
 
 ## How the connections work
 
