@@ -1,0 +1,609 @@
+{
+  "status": "Review only. No deployment keys. entry represents one possible 1.5.0-preview.2 value for the exact outer public ID. Require separate educator and technical approval per UUID and ID.",
+  "candidates": {
+    "poi-coast_south": {
+      "approved": false,
+      "name": "Stripped Southern Coast",
+      "marker": [
+        0,
+        71,
+        335
+      ],
+      "guide_aliases": [
+        "poi_coast_south"
+      ],
+      "region": "scene-coast-south",
+      "entry": {
+        "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+        "cuboids": [
+          [
+            -3,
+            78,
+            279,
+            3,
+            78,
+            282
+          ]
+        ]
+      },
+      "question": "Bare southern ground on the near lip at Z 285. The ground below the lip at Z 288 is screened. No open water requirement assumed. Never permit automatic point fallback to Z 335.",
+      "ray_targets": [
+        [
+          0.5,
+          77.97,
+          285.5
+        ],
+        [
+          0.5,
+          76.97,
+          288.5
+        ]
+      ],
+      "blocks_checked": 28,
+      "clear_to_one_or_more": 28,
+      "checks": [
+        {
+          "feet": [
+            -3,
+            78,
+            279
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -3,
+            78,
+            280
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -3,
+            78,
+            281
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -3,
+            78,
+            282
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -2,
+            78,
+            279
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -2,
+            78,
+            280
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -2,
+            78,
+            281
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -2,
+            78,
+            282
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -1,
+            78,
+            279
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -1,
+            78,
+            280
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -1,
+            78,
+            281
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            -1,
+            78,
+            282
+          ],
+          "support": "dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            0,
+            78,
+            279
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            0,
+            78,
+            280
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            0,
+            78,
+            281
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            0,
+            78,
+            282
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            1,
+            78,
+            279
+          ],
+          "support": "dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            1,
+            78,
+            280
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            1,
+            78,
+            281
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            1,
+            78,
+            282
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            2,
+            78,
+            279
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            2,
+            78,
+            280
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            2,
+            78,
+            281
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            2,
+            78,
+            282
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            3,
+            78,
+            279
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            3,
+            78,
+            280
+          ],
+          "support": "dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            3,
+            78,
+            281
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        },
+        {
+          "feet": [
+            3,
+            78,
+            282
+          ],
+          "support": "coarse_dirt",
+          "unblocked_target_indexes": [
+            0
+          ]
+        }
+      ]
+    },
+    "poi-greenhouse": {
+      "approved": false,
+      "name": "Greenhouse",
+      "marker": [
+        -4,
+        76,
+        9
+      ],
+      "guide_aliases": [
+        "poi_greenhouse",
+        "green house"
+      ],
+      "region": "scene-greenhouse",
+      "entry": {
+        "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+        "cuboids": [
+          [
+            -3,
+            74,
+            8,
+            -2,
+            74,
+            10
+          ]
+        ]
+      },
+      "question": "View toward sunflowers or bamboo from the aisle south of the door. Room visit only. No plant contact, NPC or quest condition.",
+      "ray_targets": [
+        [
+          -2.5,
+          75.1,
+          13.5
+        ],
+        [
+          -7.5,
+          75.2,
+          11.5
+        ]
+      ],
+      "blocks_checked": 6,
+      "clear_to_one_or_more": 6,
+      "checks": [
+        {
+          "feet": [
+            -3,
+            74,
+            8
+          ],
+          "support": "smooth_stone",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            -3,
+            74,
+            9
+          ],
+          "support": "smooth_stone",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            -3,
+            74,
+            10
+          ],
+          "support": "grass_block",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            -2,
+            74,
+            8
+          ],
+          "support": "smooth_stone",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            -2,
+            74,
+            9
+          ],
+          "support": "smooth_stone",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            -2,
+            74,
+            10
+          ],
+          "support": "grass_block",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "poi-rabbits": {
+      "approved": false,
+      "name": "Rabbits",
+      "marker": [
+        123,
+        72,
+        107
+      ],
+      "guide_aliases": [],
+      "region": "scene-meadow",
+      "entry": {
+        "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+        "cuboids": [
+          [
+            121,
+            72,
+            109,
+            124,
+            72,
+            110
+          ]
+        ]
+      },
+      "question": "View toward saved #165 or #164 locations. Confirm grass visibility in game. Actual animal presence, observation and quest credit are independent.",
+      "ray_targets": [
+        [
+          121.7553,
+          72.35,
+          108.7192
+        ],
+        [
+          123.9636,
+          72.35,
+          106.497
+        ]
+      ],
+      "blocks_checked": 8,
+      "clear_to_one_or_more": 8,
+      "checks": [
+        {
+          "feet": [
+            121,
+            72,
+            109
+          ],
+          "support": "grass_block",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            121,
+            72,
+            110
+          ],
+          "support": "grass_block",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            122,
+            72,
+            109
+          ],
+          "support": "grass_block",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            122,
+            72,
+            110
+          ],
+          "support": "grass_block",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            123,
+            72,
+            109
+          ],
+          "support": "grass_block",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            123,
+            72,
+            110
+          ],
+          "support": "grass_block",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            124,
+            72,
+            109
+          ],
+          "support": "grass_block",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "feet": [
+            124,
+            72,
+            110
+          ],
+          "support": "grass_block",
+          "unblocked_target_indexes": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

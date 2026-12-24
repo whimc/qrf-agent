@@ -1,0 +1,602 @@
+[
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      120,
+      80,
+      -60
+    ],
+    "expected": null,
+    "why": "Unmapped, no nearest pin"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -11,
+      74,
+      1
+    ],
+    "expected": "scene-valley",
+    "why": "Exterior plate"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -9,
+      74,
+      1
+    ],
+    "expected": "scene-reception",
+    "why": "Interior plate"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -2.7,
+      74,
+      0.7
+    ],
+    "expected": "scene-reception",
+    "why": "Carl coordinate, no interaction inferred"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -3,
+      74,
+      5
+    ],
+    "expected": "scene-reception",
+    "why": "Before the doorway"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -3,
+      74,
+      6
+    ],
+    "expected": "scene-glass-door",
+    "why": "Threshold, no room credit"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -3,
+      74,
+      7
+    ],
+    "expected": "scene-greenhouse",
+    "why": "After door"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -4,
+      74,
+      9
+    ],
+    "expected": "scene-greenhouse",
+    "why": "Edge against divider"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -7,
+      74,
+      7
+    ],
+    "expected": "scene-station",
+    "why": "Desk recess"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -6,
+      74,
+      8
+    ],
+    "expected": "scene-station",
+    "why": "Protected desk is not a name"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -1,
+      76,
+      7
+    ],
+    "expected": "scene-greenhouse",
+    "why": "Protected camera is not a name"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -0.7034,
+      74,
+      12.8351
+    ],
+    "expected": "scene-greenhouse",
+    "why": "Floor negative X to −1 beside Tanya"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -3.0,
+      73.9375,
+      11
+    ],
+    "expected": "scene-greenhouse",
+    "why": "Fractional crop bed"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -2,
+      77,
+      10
+    ],
+    "expected": "scene-valley",
+    "why": "Above room Y band"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -2,
+      80,
+      10
+    ],
+    "expected": null,
+    "why": "Roof"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -102,
+      74,
+      53
+    ],
+    "expected": "scene-control-room",
+    "why": "Kwali context"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -43,
+      58,
+      -34
+    ],
+    "expected": "scene-gallery",
+    "why": "Inside existing ocean volume in dry room"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -43,
+      74,
+      -34
+    ],
+    "expected": "scene-valley",
+    "why": "Same XZ above gallery"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      0,
+      77,
+      335
+    ],
+    "expected": null,
+    "why": "Southern marker column beyond perimeter"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      0,
+      71,
+      335
+    ],
+    "expected": null,
+    "why": "Southern public pin"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      320,
+      72,
+      -30
+    ],
+    "expected": null,
+    "why": "Cave beneath east ground"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      320,
+      79,
+      -30
+    ],
+    "expected": "scene-coast-east",
+    "why": "Exposed eastern ground"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      320,
+      82,
+      -30
+    ],
+    "expected": null,
+    "why": "Above surface tolerance"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -5,
+      75,
+      -311
+    ],
+    "expected": null,
+    "why": "North edge before"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -5,
+      75,
+      -312
+    ],
+    "expected": "scene-coast-north",
+    "why": "North edge after"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      255,
+      75,
+      -30
+    ],
+    "expected": null,
+    "why": "East before"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      256,
+      75,
+      -30
+    ],
+    "expected": "scene-coast-east",
+    "why": "East after"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      0,
+      78,
+      265
+    ],
+    "expected": null,
+    "why": "South before"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      0,
+      78,
+      266
+    ],
+    "expected": "scene-coast-south",
+    "why": "South after"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -364,
+      73,
+      -30
+    ],
+    "expected": null,
+    "why": "West grass"
+  },
+  {
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "xyz": [
+      -365,
+      73,
+      -30
+    ],
+    "expected": "scene-coast-west",
+    "why": "West exposed"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      121,
+      71,
+      101
+    ],
+    "expected": null,
+    "why": "Before meadow"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      121,
+      71,
+      102
+    ],
+    "expected": "scene-meadow",
+    "why": "Meadow edge"
+  },
+  {
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "xyz": [
+      123,
+      72,
+      107
+    ],
+    "expected": null,
+    "why": "Warm rabbit pin in wrong world"
+  },
+  {
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "xyz": [
+      331,
+      72,
+      -248
+    ],
+    "expected": "scene-burrow",
+    "why": "Lower den"
+  },
+  {
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "xyz": [
+      331,
+      74,
+      -248
+    ],
+    "expected": "scene-burrow-lip",
+    "why": "Above den"
+  },
+  {
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "xyz": [
+      348,
+      67,
+      -97
+    ],
+    "expected": "scene-bear-den",
+    "why": "Hibernating bears"
+  },
+  {
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "xyz": [
+      348,
+      70,
+      -97
+    ],
+    "expected": "scene-bear-cut",
+    "why": "Opening above den"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      210,
+      63,
+      -84
+    ],
+    "expected": "scene-shallows",
+    "why": "Warm inlet"
+  },
+  {
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "xyz": [
+      210,
+      63,
+      -84
+    ],
+    "expected": "scene-thaw-pond",
+    "why": "Same place during thaw"
+  },
+  {
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "xyz": [
+      210,
+      63,
+      -84
+    ],
+    "expected": null,
+    "why": "No invented Frozen label"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      400,
+      81,
+      -454
+    ],
+    "expected": "scene-lab",
+    "why": "Lab above base"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      400,
+      73,
+      -454
+    ],
+    "expected": "scene-tower-base",
+    "why": "Below lab"
+  },
+  {
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "xyz": [
+      400,
+      87,
+      -454
+    ],
+    "expected": "scene-lab",
+    "why": "Melting upper floor"
+  },
+  {
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "xyz": [
+      400,
+      87,
+      -454
+    ],
+    "expected": null,
+    "why": "Below Frozen upper floor"
+  },
+  {
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "xyz": [
+      400,
+      89,
+      -454
+    ],
+    "expected": "scene-lab",
+    "why": "Frozen upper floor"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      361,
+      86,
+      -341
+    ],
+    "expected": null,
+    "why": "No-interact protection only"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      410,
+      3,
+      -825
+    ],
+    "expected": null,
+    "why": "Vent or deep ocean flags only"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      189,
+      83,
+      179
+    ],
+    "expected": "scene-hub-edge",
+    "why": "Quest-clearing edge is not a season approach"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      189,
+      83,
+      180
+    ],
+    "expected": "scene-hub-plane",
+    "why": "Warm Hub plane"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      401,
+      73,
+      -457
+    ],
+    "expected": "scene-time-approach",
+    "why": "Warm tower approach"
+  },
+  {
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "xyz": [
+      401,
+      73,
+      -458
+    ],
+    "expected": "scene-time-plane",
+    "why": "Warm tower trigger"
+  },
+  {
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "xyz": [
+      189,
+      83,
+      179
+    ],
+    "expected": "scene-time-approach",
+    "why": "Frozen approach"
+  },
+  {
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "xyz": [
+      189,
+      83,
+      179
+    ],
+    "expected": "scene-time-approach",
+    "why": "Melting approach"
+  },
+  {
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "xyz": [
+      -1008.5,
+      299.58,
+      434.5
+    ],
+    "expected": "scene-shaft",
+    "why": "Still in transit to Warm"
+  },
+  {
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "xyz": [
+      -1008.41,
+      231,
+      434.56
+    ],
+    "expected": "scene-shaft",
+    "why": "Still in transit to Frozen"
+  },
+  {
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "xyz": [
+      -1008.38,
+      84.68,
+      434.65
+    ],
+    "expected": "scene-shaft",
+    "why": "Still in transit to Melting"
+  },
+  {
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "xyz": [
+      -1009,
+      -37,
+      434
+    ],
+    "expected": "scene-shaft-two",
+    "why": "Same-world gateway"
+  },
+  {
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "xyz": [
+      413.5,
+      69,
+      -504.5
+    ],
+    "expected": "scene-landing",
+    "why": "Location, no event"
+  },
+  {
+    "world": "00000000-0000-0000-0000-000000000000",
+    "xyz": [
+      -3,
+      74,
+      10
+    ],
+    "expected": null,
+    "why": "Unknown UUID must fail closed"
+  }
+]

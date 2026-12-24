@@ -1,0 +1,1716 @@
+{
+  "format": "add-only review manifest, not a region store",
+  "apply": false,
+  "warning": "Prefer detached geometry. No registrations requested. A native prism cannot enforce the extra coast surface test. Even passthrough can be logged. See safeguards.md.",
+  "worlds": {
+    "eb473101-56b0-4f61-8c42-8f70eef23acd": {
+      "path": "plugins/WorldGuard/worlds/NoMoon/regions.yml",
+      "baseline_sha256": "c6642bee22d365c4606060426e126e681f58dd000a03891c8144cfab734fbb0f",
+      "add": {
+        "scene-coast-north": {
+          "type": "poly2d",
+          "min-y": 64,
+          "max-y": 84,
+          "points": [
+            {
+              "x": -300,
+              "z": -416
+            },
+            {
+              "x": -254,
+              "z": -420
+            },
+            {
+              "x": -211,
+              "z": -401
+            },
+            {
+              "x": -167,
+              "z": -386
+            },
+            {
+              "x": -130,
+              "z": -396
+            },
+            {
+              "x": -70,
+              "z": -432
+            },
+            {
+              "x": -20,
+              "z": -432
+            },
+            {
+              "x": 13,
+              "z": -414
+            },
+            {
+              "x": 52,
+              "z": -422
+            },
+            {
+              "x": 89,
+              "z": -410
+            },
+            {
+              "x": 141,
+              "z": -433
+            },
+            {
+              "x": 182,
+              "z": -425
+            },
+            {
+              "x": 235,
+              "z": -431
+            },
+            {
+              "x": 284,
+              "z": -411
+            },
+            {
+              "x": 319,
+              "z": -390
+            },
+            {
+              "x": 259,
+              "z": -281
+            },
+            {
+              "x": 189,
+              "z": -266
+            },
+            {
+              "x": 108,
+              "z": -287
+            },
+            {
+              "x": 50,
+              "z": -292
+            },
+            {
+              "x": -10,
+              "z": -313
+            },
+            {
+              "x": -79,
+              "z": -335
+            },
+            {
+              "x": -137,
+              "z": -351
+            },
+            {
+              "x": -215,
+              "z": -355
+            },
+            {
+              "x": -275,
+              "z": -347
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-coast-east": {
+          "type": "poly2d",
+          "min-y": 64,
+          "max-y": 82,
+          "points": [
+            {
+              "x": 261,
+              "z": -279
+            },
+            {
+              "x": 321,
+              "z": -388
+            },
+            {
+              "x": 365,
+              "z": -366
+            },
+            {
+              "x": 384,
+              "z": -300
+            },
+            {
+              "x": 415,
+              "z": -253
+            },
+            {
+              "x": 415,
+              "z": -200
+            },
+            {
+              "x": 386,
+              "z": -170
+            },
+            {
+              "x": 404,
+              "z": -99
+            },
+            {
+              "x": 416,
+              "z": -47
+            },
+            {
+              "x": 416,
+              "z": 50
+            },
+            {
+              "x": 401,
+              "z": 122
+            },
+            {
+              "x": 394,
+              "z": 173
+            },
+            {
+              "x": 367,
+              "z": 213
+            },
+            {
+              "x": 286,
+              "z": 183
+            },
+            {
+              "x": 223,
+              "z": 149
+            },
+            {
+              "x": 240,
+              "z": 88
+            },
+            {
+              "x": 253,
+              "z": 45
+            },
+            {
+              "x": 279,
+              "z": 12
+            },
+            {
+              "x": 252,
+              "z": -37
+            },
+            {
+              "x": 241,
+              "z": -85
+            },
+            {
+              "x": 245,
+              "z": -162
+            },
+            {
+              "x": 232,
+              "z": -207
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-coast-south": {
+          "type": "poly2d",
+          "min-y": 69,
+          "max-y": 82,
+          "points": [
+            {
+              "x": -274,
+              "z": 201
+            },
+            {
+              "x": -220,
+              "z": 205
+            },
+            {
+              "x": -175,
+              "z": 219
+            },
+            {
+              "x": -122,
+              "z": 266
+            },
+            {
+              "x": -67,
+              "z": 261
+            },
+            {
+              "x": 2,
+              "z": 266
+            },
+            {
+              "x": 68,
+              "z": 257
+            },
+            {
+              "x": 113,
+              "z": 244
+            },
+            {
+              "x": 154,
+              "z": 214
+            },
+            {
+              "x": 209,
+              "z": 158
+            },
+            {
+              "x": 277,
+              "z": 186
+            },
+            {
+              "x": 338,
+              "z": 226
+            },
+            {
+              "x": 321,
+              "z": 291
+            },
+            {
+              "x": 115,
+              "z": 291
+            },
+            {
+              "x": -35,
+              "z": 291
+            },
+            {
+              "x": -182,
+              "z": 291
+            },
+            {
+              "x": -259,
+              "z": 276
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-coast-west": {
+          "type": "poly2d",
+          "min-y": 64,
+          "max-y": 83,
+          "points": [
+            {
+              "x": -410,
+              "z": -302
+            },
+            {
+              "x": -340,
+              "z": -293
+            },
+            {
+              "x": -358,
+              "z": -255
+            },
+            {
+              "x": -372,
+              "z": -224
+            },
+            {
+              "x": -368,
+              "z": -190
+            },
+            {
+              "x": -350,
+              "z": -153
+            },
+            {
+              "x": -355,
+              "z": -112
+            },
+            {
+              "x": -361,
+              "z": -76
+            },
+            {
+              "x": -381,
+              "z": -53
+            },
+            {
+              "x": -363,
+              "z": -32
+            },
+            {
+              "x": -367,
+              "z": -11
+            },
+            {
+              "x": -345,
+              "z": 15
+            },
+            {
+              "x": -320,
+              "z": 46
+            },
+            {
+              "x": -348,
+              "z": 81
+            },
+            {
+              "x": -342,
+              "z": 122
+            },
+            {
+              "x": -315,
+              "z": 156
+            },
+            {
+              "x": -276,
+              "z": 198
+            },
+            {
+              "x": -274,
+              "z": 273
+            },
+            {
+              "x": -309,
+              "z": 275
+            },
+            {
+              "x": -343,
+              "z": 243
+            },
+            {
+              "x": -398,
+              "z": 229
+            },
+            {
+              "x": -395,
+              "z": 155
+            },
+            {
+              "x": -403,
+              "z": 55
+            },
+            {
+              "x": -403,
+              "z": -16
+            },
+            {
+              "x": -417,
+              "z": -77
+            },
+            {
+              "x": -403,
+              "z": -130
+            },
+            {
+              "x": -418,
+              "z": -216
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-valley": {
+          "type": "poly2d",
+          "min-y": 69,
+          "max-y": 77,
+          "points": [
+            {
+              "x": -154,
+              "z": -58
+            },
+            {
+              "x": -107,
+              "z": -86
+            },
+            {
+              "x": -42,
+              "z": -82
+            },
+            {
+              "x": 12,
+              "z": -61
+            },
+            {
+              "x": 51,
+              "z": -6
+            },
+            {
+              "x": 51,
+              "z": 44
+            },
+            {
+              "x": 21,
+              "z": 91
+            },
+            {
+              "x": -29,
+              "z": 109
+            },
+            {
+              "x": -93,
+              "z": 83
+            },
+            {
+              "x": -126,
+              "z": 59
+            },
+            {
+              "x": -163,
+              "z": 10
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-station": {
+          "type": "cuboid",
+          "min": {
+            "x": -9,
+            "y": 73,
+            "z": -2
+          },
+          "max": {
+            "x": -1,
+            "y": 76,
+            "z": 14
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-reception": {
+          "type": "cuboid",
+          "min": {
+            "x": -9,
+            "y": 74,
+            "z": -2
+          },
+          "max": {
+            "x": -1,
+            "y": 76,
+            "z": 5
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-glass-door": {
+          "type": "cuboid",
+          "min": {
+            "x": -3,
+            "y": 74,
+            "z": 6
+          },
+          "max": {
+            "x": -2,
+            "y": 75,
+            "z": 6
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-greenhouse": {
+          "type": "poly2d",
+          "min-y": 73,
+          "max-y": 76,
+          "points": [
+            {
+              "x": -4,
+              "z": 7
+            },
+            {
+              "x": -1,
+              "z": 7
+            },
+            {
+              "x": -1,
+              "z": 14
+            },
+            {
+              "x": -9,
+              "z": 14
+            },
+            {
+              "x": -9,
+              "z": 10
+            },
+            {
+              "x": -4,
+              "z": 10
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-power": {
+          "type": "poly2d",
+          "min-y": 74,
+          "max-y": 76,
+          "points": [
+            {
+              "x": -105,
+              "z": 49
+            },
+            {
+              "x": -98,
+              "z": 49
+            },
+            {
+              "x": -98,
+              "z": 50
+            },
+            {
+              "x": -95,
+              "z": 50
+            },
+            {
+              "x": -95,
+              "z": 52
+            },
+            {
+              "x": -99,
+              "z": 56
+            },
+            {
+              "x": -105,
+              "z": 56
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-control-room": {
+          "type": "poly2d",
+          "min-y": 74,
+          "max-y": 76,
+          "points": [
+            {
+              "x": -104,
+              "z": 50
+            },
+            {
+              "x": -98,
+              "z": 50
+            },
+            {
+              "x": -98,
+              "z": 51
+            },
+            {
+              "x": -96,
+              "z": 51
+            },
+            {
+              "x": -96,
+              "z": 52
+            },
+            {
+              "x": -99,
+              "z": 55
+            },
+            {
+              "x": -104,
+              "z": 55
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-gallery": {
+          "type": "cuboid",
+          "min": {
+            "x": -55,
+            "y": 58,
+            "z": -47
+          },
+          "max": {
+            "x": -40,
+            "y": 61,
+            "z": -24
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        }
+      },
+      "remove": [],
+      "replace": []
+    },
+    "5b703589-cc27-49b2-b69c-1ff55abc1fe4": {
+      "path": "plugins/WorldGuard/worlds/TiltedWarm/regions.yml",
+      "baseline_sha256": "494f74b8c92f0145f4d780182c3b51d79c7417788b010072077f89384b87d61e",
+      "add": {
+        "scene-meadow": {
+          "type": "poly2d",
+          "min-y": 70,
+          "max-y": 74,
+          "points": [
+            {
+              "x": 112,
+              "z": 105
+            },
+            {
+              "x": 117,
+              "z": 102
+            },
+            {
+              "x": 125,
+              "z": 102
+            },
+            {
+              "x": 130,
+              "z": 105
+            },
+            {
+              "x": 130,
+              "z": 109
+            },
+            {
+              "x": 126,
+              "z": 112
+            },
+            {
+              "x": 119,
+              "z": 114
+            },
+            {
+              "x": 114,
+              "z": 112
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-bear-pond": {
+          "type": "poly2d",
+          "min-y": 69,
+          "max-y": 73,
+          "points": [
+            {
+              "x": 345,
+              "z": 39
+            },
+            {
+              "x": 349,
+              "z": 37
+            },
+            {
+              "x": 354,
+              "z": 39
+            },
+            {
+              "x": 357,
+              "z": 44
+            },
+            {
+              "x": 358,
+              "z": 50
+            },
+            {
+              "x": 355,
+              "z": 52
+            },
+            {
+              "x": 352,
+              "z": 49
+            },
+            {
+              "x": 348,
+              "z": 48
+            },
+            {
+              "x": 346,
+              "z": 45
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-shallows": {
+          "type": "poly2d",
+          "min-y": 61,
+          "max-y": 65,
+          "points": [
+            {
+              "x": 208,
+              "z": -89
+            },
+            {
+              "x": 216,
+              "z": -90
+            },
+            {
+              "x": 220,
+              "z": -85
+            },
+            {
+              "x": 221,
+              "z": -81
+            },
+            {
+              "x": 215,
+              "z": -76
+            },
+            {
+              "x": 210,
+              "z": -76
+            },
+            {
+              "x": 208,
+              "z": -81
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-summit": {
+          "type": "poly2d",
+          "min-y": 185,
+          "max-y": 189,
+          "points": [
+            {
+              "x": 273,
+              "z": 342
+            },
+            {
+              "x": 276,
+              "z": 340
+            },
+            {
+              "x": 280,
+              "z": 342
+            },
+            {
+              "x": 282,
+              "z": 346
+            },
+            {
+              "x": 279,
+              "z": 348
+            },
+            {
+              "x": 275,
+              "z": 347
+            },
+            {
+              "x": 273,
+              "z": 345
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-zoology": {
+          "type": "cuboid",
+          "min": {
+            "x": 348,
+            "y": 85,
+            "z": -342
+          },
+          "max": {
+            "x": 354,
+            "y": 86,
+            "z": -341
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-tower": {
+          "type": "cuboid",
+          "min": {
+            "x": 398,
+            "y": 81,
+            "z": -455
+          },
+          "max": {
+            "x": 405,
+            "y": 83,
+            "z": -450
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-lab": {
+          "type": "poly2d",
+          "min-y": 81,
+          "max-y": 83,
+          "points": [
+            {
+              "x": 398,
+              "z": -455
+            },
+            {
+              "x": 405,
+              "z": -455
+            },
+            {
+              "x": 405,
+              "z": -454
+            },
+            {
+              "x": 401,
+              "z": -454
+            },
+            {
+              "x": 401,
+              "z": -450
+            },
+            {
+              "x": 398,
+              "z": -450
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-tower-base": {
+          "type": "poly2d",
+          "min-y": 72,
+          "max-y": 76,
+          "points": [
+            {
+              "x": 398,
+              "z": -456
+            },
+            {
+              "x": 405,
+              "z": -456
+            },
+            {
+              "x": 405,
+              "z": -452
+            },
+            {
+              "x": 407,
+              "z": -450
+            },
+            {
+              "x": 407,
+              "z": -447
+            },
+            {
+              "x": 403,
+              "z": -447
+            },
+            {
+              "x": 401,
+              "z": -449
+            },
+            {
+              "x": 398,
+              "z": -449
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-platform": {
+          "type": "cuboid",
+          "min": {
+            "x": 186,
+            "y": 83,
+            "z": 172
+          },
+          "max": {
+            "x": 193,
+            "y": 85,
+            "z": 179
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-hub-edge": {
+          "type": "cuboid",
+          "min": {
+            "x": 188,
+            "y": 83,
+            "z": 179
+          },
+          "max": {
+            "x": 191,
+            "y": 85,
+            "z": 179
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-hub-plane": {
+          "type": "cuboid",
+          "min": {
+            "x": 189,
+            "y": 83,
+            "z": 180
+          },
+          "max": {
+            "x": 190,
+            "y": 84,
+            "z": 180
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-time-approach": {
+          "type": "cuboid",
+          "min": {
+            "x": 400,
+            "y": 73,
+            "z": -457
+          },
+          "max": {
+            "x": 403,
+            "y": 75,
+            "z": -456
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-time-plane": {
+          "type": "cuboid",
+          "min": {
+            "x": 400,
+            "y": 73,
+            "z": -458
+          },
+          "max": {
+            "x": 403,
+            "y": 75,
+            "z": -458
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-landing": {
+          "type": "cuboid",
+          "min": {
+            "x": 189,
+            "y": 83,
+            "z": 173
+          },
+          "max": {
+            "x": 191,
+            "y": 84,
+            "z": 174
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        }
+      },
+      "remove": [],
+      "replace": []
+    },
+    "8e54c09f-14b7-4fe0-9df2-690c1fcfea82": {
+      "path": "plugins/WorldGuard/worlds/TiltedFrozen/regions.yml",
+      "baseline_sha256": "4eadc15c3d3d4a3d56c6c8c1c744e859c7c3c41e15c0fc5a9ccbc95ab47e24f6",
+      "add": {
+        "scene-bear-cut": {
+          "type": "poly2d",
+          "min-y": 69,
+          "max-y": 73,
+          "points": [
+            {
+              "x": 346,
+              "z": -99
+            },
+            {
+              "x": 348,
+              "z": -99
+            },
+            {
+              "x": 350,
+              "z": -96
+            },
+            {
+              "x": 350,
+              "z": -93
+            },
+            {
+              "x": 347,
+              "z": -93
+            },
+            {
+              "x": 346,
+              "z": -96
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-bear-den": {
+          "type": "poly2d",
+          "min-y": 67,
+          "max-y": 68,
+          "points": [
+            {
+              "x": 345,
+              "z": -100
+            },
+            {
+              "x": 347,
+              "z": -100
+            },
+            {
+              "x": 348,
+              "z": -99
+            },
+            {
+              "x": 348,
+              "z": -97
+            },
+            {
+              "x": 346,
+              "z": -97
+            },
+            {
+              "x": 345,
+              "z": -98
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-burrow-lip": {
+          "type": "poly2d",
+          "min-y": 73,
+          "max-y": 75,
+          "points": [
+            {
+              "x": 329,
+              "z": -250
+            },
+            {
+              "x": 331,
+              "z": -251
+            },
+            {
+              "x": 333,
+              "z": -249
+            },
+            {
+              "x": 333,
+              "z": -248
+            },
+            {
+              "x": 331,
+              "z": -247
+            },
+            {
+              "x": 329,
+              "z": -248
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-burrow": {
+          "type": "cuboid",
+          "min": {
+            "x": 331,
+            "y": 71,
+            "z": -249
+          },
+          "max": {
+            "x": 332,
+            "y": 72,
+            "z": -248
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-tower": {
+          "type": "cuboid",
+          "min": {
+            "x": 398,
+            "y": 89,
+            "z": -455
+          },
+          "max": {
+            "x": 405,
+            "y": 91,
+            "z": -450
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-lab": {
+          "type": "poly2d",
+          "min-y": 89,
+          "max-y": 91,
+          "points": [
+            {
+              "x": 398,
+              "z": -455
+            },
+            {
+              "x": 405,
+              "z": -455
+            },
+            {
+              "x": 405,
+              "z": -454
+            },
+            {
+              "x": 401,
+              "z": -454
+            },
+            {
+              "x": 401,
+              "z": -450
+            },
+            {
+              "x": 398,
+              "z": -450
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-platform": {
+          "type": "cuboid",
+          "min": {
+            "x": 186,
+            "y": 83,
+            "z": 172
+          },
+          "max": {
+            "x": 193,
+            "y": 85,
+            "z": 179
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-time-approach": {
+          "type": "cuboid",
+          "min": {
+            "x": 189,
+            "y": 83,
+            "z": 179
+          },
+          "max": {
+            "x": 190,
+            "y": 84,
+            "z": 179
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-time-plane": {
+          "type": "cuboid",
+          "min": {
+            "x": 189,
+            "y": 83,
+            "z": 180
+          },
+          "max": {
+            "x": 190,
+            "y": 84,
+            "z": 180
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-landing": {
+          "type": "poly2d",
+          "min-y": 80,
+          "max-y": 82,
+          "points": [
+            {
+              "x": 382,
+              "z": -411
+            },
+            {
+              "x": 385,
+              "z": -412
+            },
+            {
+              "x": 386,
+              "z": -410
+            },
+            {
+              "x": 385,
+              "z": -408
+            },
+            {
+              "x": 382,
+              "z": -409
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        }
+      },
+      "remove": [],
+      "replace": []
+    },
+    "496e2a66-2aad-45d9-a657-04ab306428e2": {
+      "path": "plugins/WorldGuard/worlds/TiltedMelting/regions.yml",
+      "baseline_sha256": "494209197fde2567890f23def2bda14328dc6fb9edefcfd9227a5fbb8f59e23d",
+      "add": {
+        "scene-thaw-pond": {
+          "type": "poly2d",
+          "min-y": 61,
+          "max-y": 65,
+          "points": [
+            {
+              "x": 208,
+              "z": -89
+            },
+            {
+              "x": 212,
+              "z": -91
+            },
+            {
+              "x": 218,
+              "z": -90
+            },
+            {
+              "x": 221,
+              "z": -86
+            },
+            {
+              "x": 222,
+              "z": -81
+            },
+            {
+              "x": 216,
+              "z": -77
+            },
+            {
+              "x": 211,
+              "z": -77
+            },
+            {
+              "x": 207,
+              "z": -82
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-thaw-wood": {
+          "type": "poly2d",
+          "min-y": 67,
+          "max-y": 70,
+          "points": [
+            {
+              "x": 355,
+              "z": -80
+            },
+            {
+              "x": 361,
+              "z": -80
+            },
+            {
+              "x": 365,
+              "z": -77
+            },
+            {
+              "x": 365,
+              "z": -73
+            },
+            {
+              "x": 361,
+              "z": -71
+            },
+            {
+              "x": 357,
+              "z": -72
+            },
+            {
+              "x": 354,
+              "z": -75
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-bird-rail": {
+          "type": "cuboid",
+          "min": {
+            "x": 348,
+            "y": 85,
+            "z": -342
+          },
+          "max": {
+            "x": 354,
+            "y": 87,
+            "z": -341
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-tower": {
+          "type": "cuboid",
+          "min": {
+            "x": 398,
+            "y": 87,
+            "z": -455
+          },
+          "max": {
+            "x": 405,
+            "y": 89,
+            "z": -450
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-lab": {
+          "type": "poly2d",
+          "min-y": 87,
+          "max-y": 89,
+          "points": [
+            {
+              "x": 398,
+              "z": -455
+            },
+            {
+              "x": 405,
+              "z": -455
+            },
+            {
+              "x": 405,
+              "z": -454
+            },
+            {
+              "x": 401,
+              "z": -454
+            },
+            {
+              "x": 401,
+              "z": -450
+            },
+            {
+              "x": 398,
+              "z": -450
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-platform": {
+          "type": "cuboid",
+          "min": {
+            "x": 186,
+            "y": 83,
+            "z": 172
+          },
+          "max": {
+            "x": 193,
+            "y": 85,
+            "z": 179
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-time-approach": {
+          "type": "cuboid",
+          "min": {
+            "x": 189,
+            "y": 83,
+            "z": 179
+          },
+          "max": {
+            "x": 190,
+            "y": 84,
+            "z": 179
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-time-plane": {
+          "type": "cuboid",
+          "min": {
+            "x": 189,
+            "y": 83,
+            "z": 180
+          },
+          "max": {
+            "x": 190,
+            "y": 84,
+            "z": 180
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-landing": {
+          "type": "poly2d",
+          "min-y": 68,
+          "max-y": 70,
+          "points": [
+            {
+              "x": 412,
+              "z": -506
+            },
+            {
+              "x": 415,
+              "z": -506
+            },
+            {
+              "x": 417,
+              "z": -504
+            },
+            {
+              "x": 415,
+              "z": -503
+            },
+            {
+              "x": 412,
+              "z": -504
+            }
+          ],
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-shaft": {
+          "type": "cuboid",
+          "min": {
+            "x": -1011,
+            "y": -49,
+            "z": 432
+          },
+          "max": {
+            "x": -1007,
+            "y": 310,
+            "z": 436
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-shaft-zero": {
+          "type": "cuboid",
+          "min": {
+            "x": -1011,
+            "y": 235,
+            "z": 432
+          },
+          "max": {
+            "x": -1007,
+            "y": 237,
+            "z": 436
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-shaft-one": {
+          "type": "cuboid",
+          "min": {
+            "x": -1011,
+            "y": 90,
+            "z": 432
+          },
+          "max": {
+            "x": -1007,
+            "y": 94,
+            "z": 436
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        },
+        "scene-shaft-two": {
+          "type": "cuboid",
+          "min": {
+            "x": -1011,
+            "y": -39,
+            "z": 432
+          },
+          "max": {
+            "x": -1007,
+            "y": -36,
+            "z": 436
+          },
+          "flags": {
+            "passthrough": "allow"
+          },
+          "priority": -10,
+          "owners": {},
+          "members": {}
+        }
+      },
+      "remove": [],
+      "replace": []
+    }
+  }
+}

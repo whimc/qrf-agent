@@ -382,6 +382,8 @@ Use these as **`<skin>`** after **`player`**; names are **lowercase** and must m
 
 ## Player dialogue options
 
+For a proposed way to answer location and science questions without starting navigation, see the [No Moon and Tilted Earth scene atlas](docs/scene-atlas/README.md). The review files are separate from the running plugin.
+
 The main menu lists **free discussion first** ("I want to discuss something"), then guidance, scores, build, edit, and close.
 
 ### Guide

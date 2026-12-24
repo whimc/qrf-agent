@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>WHIMC · Scene atlas</title>
+<style>
+:root {
+  --ink:#182e2b; --muted:#50645e; --pine:#114d42; --lime:#d8f88c; --line:#ced8d0;
+  --paper:#fffefa; --wash:#f0f3ea; --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink); background:var(--wash)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ul,dl,dd{margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:7px}
+button{padding:.42rem .7rem;min-height:2.5rem;font-weight:600}
+button:hover,select:hover{border-color:var(--pine);background:#f3f9e6}
+:focus-visible{outline:3px solid #0065ad;outline-offset:3px;box-shadow:0 0 0 3px white}
+a{color:inherit;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+.skip{position:absolute;top:-6em;left:1rem;z-index:4;padding:.75rem;background:white}
+.skip:focus{top:.5rem}
+.frame{width:min(1500px,94vw);margin-inline:auto}
+header{background:#113932;color:white}
+header .frame,.bar,.action,.key,.line,.toolbox,.foot{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+header .frame{min-height:3.55rem;justify-content:space-between;padding:.6rem 0}
+.brand{display:flex;gap:.72rem;align-items:center;font-weight:720;letter-spacing:.03em}
+.brand svg{color:var(--lime);width:2rem;height:2rem}
+header a{font-size:.9rem}
+.tag,dt,.eyebrow,label,.index,.small-title{font-size:.73rem;font-weight:720;text-transform:uppercase;letter-spacing:.09em}
+.tag{color:var(--lime);border-left:1px solid #78968a;padding-left:.72rem}
+.bar{justify-content:space-between;padding:1.25rem 0 1rem;align-items:end}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(1.9rem,3.7vw,3.15rem);font-weight:690}
+.eyebrow,label,dt,.small-title{color:var(--muted)}
+.eyebrow{margin-bottom:.22rem}
+.picker{max-width:100%;min-width:min(100%,24rem)}
+label{display:block;margin-bottom:.32rem}
+select{min-width:0;max-width:100%;width:100%;padding:.62rem .5rem;font-weight:620;text-overflow:ellipsis}
+.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(345px,1fr);gap:1.15rem;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;min-width:0;overflow:hidden}
+.map-head,.map-foot,.detail,.aside-head,.foot{padding:.9rem 1.1rem}
+.map-head,.aside-head,.foot,.line{justify-content:space-between}
+.map-head h2{font-size:1.18rem}
+.map-head{gap:.52rem;padding-block:.63rem}
+.toolbox{gap:.32rem}
+.toolbox button{font-size:.9rem}
+.toolbox .symbol{font-size:1.28rem;line-height:1;padding:.2rem;min-width:2.5rem}
+#zoom{font: .83rem var(--mono);min-width:4.6ch;text-align:center}
+#stage{
+  position:relative;display:grid;place-items:center;height:clamp(360px,61vh,780px);overflow:hidden;
+  background-color:#142e2e;background-image:radial-gradient(#8fb1ae39 .8px,transparent .85px);
+  background-size:14px 14px
+}
+#map{display:block;position:relative;cursor:crosshair;overflow:hidden;user-select:none;-webkit-user-select:none}
+#map:focus-visible{outline:3px solid white;outline-offset:-4px}
+#map.zoomed{touch-action:none}
+#map.dragging{cursor:grabbing}
+#map image{image-rendering:pixelated}
+#map path,#map circle{vector-effect:non-scaling-stroke;pointer-events:none}
+.halo,.edge{stroke-linejoin:round;fill:none}
+.halo{stroke:#12212d;stroke-width:4;opacity:.9}
+.edge{stroke:#fcfffb;stroke-width:1.75;fill:#fafbed;fill-opacity:.045}
+.selected .halo{stroke-width:5.6}
+.selected .edge{stroke:#ebff61;stroke-width:3.1;fill:#e9ff46;fill-opacity:.16}
+.pin{fill:#ff8d54;stroke:#231f1f;stroke-width:1.6}
+.ring{fill:none;stroke:#101f27;stroke-width:6}
+.cross{fill:none;stroke:#efff61;stroke-width:3}
+.north{position:absolute;top:.65rem;right:.65rem;color:white;text-align:center;background:#102f30dc;padding:.28rem .48rem;border-radius:6px;pointer-events:none;font:bold .77rem/1.2 var(--mono)}
+.north svg{display:block;width:15px;height:20px;margin:.15rem auto}
+.readout{background:#113932;color:#fff;display:flex;align-items:baseline;gap:.35rem .9rem;flex-wrap:wrap;padding:.75rem 1rem;font-size:.92rem}
+#coords{font:600 .88rem/1.35 var(--mono);color:var(--lime)}
+#target{overflow-wrap:anywhere;flex:1 1 12rem}
+.key{gap:.45rem 1rem;font-size:.85rem;padding-bottom:.75rem}
+.key span{display:inline-flex;align-items:center;gap:.42rem}
+.key i{display:inline-block;width:15px;height:14px;border:2px solid white;background:#5b6a67;outline:1px solid #29433b;border-radius:2px}
+.key .on{border-color:#eaff55;background:#26423f}
+.key .dot{border-radius:50%;width:11px;height:11px;background:#ff8d54;border:1px solid #231f1f}
+.key .sample{background:#29433b;border-radius:50%;border:3px solid #efff61}
+#note,.detail dd{font-size:.94rem}
+.help,.sub,.foot{color:var(--muted);font-size:.85rem}
+.help{margin-top:.65rem}
+summary{cursor:pointer;font-weight:620;font-size:.9rem}
+details{margin-top:.8rem;border-top:1px solid var(--line);padding-top:.75rem}
+#pinList{list-style:none;padding:0;margin:.5rem 0}
+#pinList li{padding:.34rem 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+code,.xyz{font: .82rem/1.4 var(--mono);overflow-wrap:anywhere}
+.aside-head{display:flex;gap:.5rem;align-items:baseline;border-bottom:1px solid var(--line)}
+.aside-head h2{font-size:1.13rem}
+#areas{max-height:clamp(10rem,30vh,21rem);overflow:auto;scrollbar-gutter:stable;display:grid;gap:.25rem;padding:.48rem}
+.area{display:grid;grid-template-columns:1.55rem 1fr auto;align-items:center;text-align:left;gap:.5rem;line-height:1.26;font-size:.92rem;padding:.65rem .55rem;border-color:transparent}
+.area .index{font: .76rem var(--mono);color:var(--muted)}
+.area .height{font: .8rem var(--mono);white-space:nowrap}
+.area[aria-pressed=true]{color:#fff;background:var(--pine)}
+.area[aria-pressed=true] .index,.area[aria-pressed=true] .height{color:var(--lime)}
+.area:focus-visible{outline-offset:0}
+.detail{border-top:1px solid var(--line);overflow-wrap:anywhere;padding-bottom:1.15rem}
+.detail h3{font-size:1.48rem;margin:.65rem 0 .25rem}
+.detail code{display:block;color:var(--muted)}
+.badge{color:var(--pine);background:#e5f1db;padding:.19rem .44rem;border-radius:5px;font-size:.8rem;font-weight:660}
+#confidence{color:#564419;background:#fbefd0}
+dl{display:grid;gap:.8rem;margin-top:.95rem}
+dt{margin-bottom:.15rem}
+dd.xyz{font-size:.865rem}
+.check{background:#f4f4e8;border-left:3px solid #a49449;padding:.6rem .8rem}
+.foot{padding-inline:0;margin-bottom:1.8rem;gap:.35rem .8rem}
+.foot code{font-size:.77rem}
+[hidden]{display:none!important}
+@media(max-width:925px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  #stage{height:clamp(300px,63vh,690px)}
+  .picker{width:100%}
+  .bar{gap:.9rem;padding-top:1rem}
+  #areas{max-height:14rem}
+}
+@media(max-width:510px){
+  .tag{letter-spacing:.05em;font-size:.65rem}
+  .brand{gap:.48rem}
+  .brand svg{width:1.55rem}
+  .frame{width:95vw}
+  .map-head,.map-foot,.aside-head,.detail{padding-inline:.8rem}
+  #stage{height:min(100vw,52vh)}
+  .toolbox{width:100%;justify-content:flex-start}
+  .area{padding:.63rem .25rem;gap:.3rem}
+  .map-head h2{font-size:1rem}
+  #areas{scrollbar-gutter:auto}
+}
+@media print{
+  body,header,.panel{background:#fff;color:#000}
+  .layout{display:block}
+  #stage{height:52vh}
+  .picker,.toolbox,.help,.tag,header a,#areas,.aside-head{display:none}
+  .frame{width:100%}
+  .panel{overflow:visible;border:0}
+  .readout{display:none}
+  .detail{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#areas">Skip to region list</a>
+<header>
+  <div class="frame">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 10 16 3l14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/>
+      </svg>
+      WHIMC <span class="tag">Staff review</span>
+    </div>
+    <a href="README.md">Review guide ↗</a>
+  </div>
+</header>
+<main class="frame">
+  <div class="bar">
+    <div><p class="eyebrow" id="scope"></p><h1>Scene atlas</h1></div>
+    <div class="picker"><label for="maps">Choose a map</label><select id="maps"></select></div>
+  </div>
+  <div class="layout">
+    <figure class="panel" aria-labelledby="mapName">
+      <div class="line map-head">
+        <h2 id="mapName"></h2>
+        <div class="toolbox" role="group" aria-label="Map view">
+          <button class="symbol" id="out" aria-label="Zoom out">−</button>
+          <span id="zoom"></span>
+          <button class="symbol" id="in" aria-label="Zoom in">+</button>
+          <button id="fit">Fit map</button>
+          <button id="locate">Find sample</button>
+        </div>
+      </div>
+      <div id="stage">
+        <svg id="map" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="img" aria-describedby="instructions"></svg>
+        <div class="north" aria-hidden="true">N<svg viewBox="0 0 15 20"><path d="M7.5 0 15 20 7.5 15 0 20Z" fill="white"/></svg>−Z</div>
+      </div>
+      <div class="readout"><span id="coords"></span><span id="target"></span></div>
+      <figcaption class="map-foot">
+        <div class="key">
+          <span><i class="on"></i>Selected area</span><span><i></i>Other areas</span>
+          <span><i class="sample"></i>Sample</span><span id="trialKey" hidden><i style="background:#064652;border:2px dashed #58ecff"></i>Unapproved stop</span><span id="pinKey"><i class="dot"></i>Reference pin</span>
+        </div>
+        <p id="note"></p>
+        <p class="help" id="instructions">Select an area or a list entry. Hover or tap for block coordinates. The map shows X/Z outlines. Check Y and surface conditions separately. Y shows the top-ranked area's feet range unless a pin or sample gives an exact value. Zoom and drag to pan. With the map focused, use + or − to zoom, the arrow keys to pan and 0 to reset.</p>
+        <details id="pinDetails">
+          <summary id="pinSummary"></summary><ul id="pinList"></ul>
+        </details>
+      </figcaption>
+    </figure>
+    <aside class="panel" aria-labelledby="listName">
+      <div class="aside-head"><h2 id="listName">Regions</h2><span class="sub">Feet Y · inclusive</span></div>
+      <div id="areas" tabindex="-1"></div>
+      <article class="detail" id="detail" aria-live="polite" aria-atomic="true">
+        <div class="line"><span id="kind" class="badge"></span><span id="confidence" class="badge"></span></div>
+        <h3 id="literal"></h3>
+        <code id="regionId"></code>
+        <dl>
+          <div><dt>Science scene</dt><dd id="theme"></dd></div>
+          <div><dt>Containing scene</dt><dd id="parents"></dd></div>
+          <div><dt>Sample block · X Y Z</dt><dd class="xyz" id="sample"></dd></div>
+          <div><dt>Evidence</dt><dd id="evidence"></dd></div>
+          <div class="check"><dt>Check in game</dt><dd id="check"></dd></div>
+          <div><dt>Teacher guide</dt><dd id="guide"></dd></div>
+          <div><dt>Journey</dt><dd id="journey"></dd></div>
+        </dl>
+      </article>
+    </aside>
+  </div>
+  <footer class="foot">
+    <span id="extent"></span><code id="world"></code>
+    <span>Local snapshot · Proposed boundaries · No live tracking</span>
+  </footer>
+</main>
+<noscript>This offline map needs JavaScript. See <a href="README.md">the review guide</a> for static views.</noscript>
+<script type="application/json" id="atlas">__DATA__</script>
+<script>
+'use strict';
+const {worlds,maps} = JSON.parse(document.getElementById('atlas').textContent);
+const el = id => document.getElementById(id);
+const put = (id,value) => {el(id).textContent=value};
+const map=el('map'), stage=el('stage'), choices=el('maps'), areas=el('areas');
+const NS='http://www.w3.org/2000/svg';
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const range=r=>r.geometry.type==='cuboid'
+  ? [r.geometry.min.y,r.geometry.max.y] : [r.geometry['min-y'],r.geometry['max-y']];
+const height=r=>'Y '+[...new Set(range(r))].join('–');
+function svg(name,attributes,parent=map) {
+  const node=document.createElementNS(NS,name);
+  for (const [key,v] of Object.entries(attributes)) node.setAttribute(key,v);
+  parent.append(node);
+  return node;
+}
+let page,world,regions,selected,x0,z0,x1,z1,width,depth,zoom,cx,cz,drag,art;
+const shapes=new Map(), buttons=new Map();
+const visible=(x,z)=>x>=x0&&x<=x1&&z>=z0&&z<=z1;
+function outline(g) {
+  if(g.type==='cuboid') return 'M'+g.min.x+' '+g.min.z+'H'+(g.max.x+1)+'V'+(g.max.z+1)+'H'+g.min.x+'Z';
+  return 'M'+g.points.map(p=>(p.x+.5)+' '+(p.z+.5)).join('L')+'Z';
+}
+function volume(r) {
+  const g=r.geometry,[lo,hi]=range(r);
+  const points=g.type==='cuboid'?[g.min,g.max]:g.points;
+  const span=k=>Math.max(...points.map(p=>p[k]))-Math.min(...points.map(p=>p[k]))+1;
+  return span('x')*span('z')*(hi-lo+1);
+}
+function contains(g,x,z) {
+  if(g.type==='cuboid') return x>=g.min.x&&x<=g.max.x&&z>=g.min.z&&z<=g.max.z;
+  let inside=false;
+  for (let i=0,j=g.points.length-1;i<g.points.length;j=i++) {
+    const a=g.points[j], b=g.points[i];
+    const cross=(b.x-a.x)*(z-a.z)-(b.z-a.z)*(x-a.x);
+    if(!cross&&x>=Math.min(a.x,b.x)&&x<=Math.max(a.x,b.x)
+        &&z>=Math.min(a.z,b.z)&&z<=Math.max(a.z,b.z)) return true;
+    if((a.z>z)!==(b.z>z)&&x<a.x+(b.x-a.x)*(z-a.z)/(b.z-a.z)) inside=!inside;
+  }
+  return inside;
+}
+function parentLabels(region) {
+  const labels=[],seen=new Set();
+  let key=region.parent;
+  while(key&&regions[key]&&!seen.has(key)){
+    seen.add(key);
+    labels.unshift(regions[key].literal);
+    key=regions[key].parent;
+  }
+  return [region.kind==='transit'?'Tilted Earth · in transit':world.label,...labels].join(' › ');
+}
+function sampleReadout(){
+  if(!selected) {put('coords','');put('target','Select a region');return}
+  const r=regions[selected];
+  put('coords','X '+r.sample[0]+'   Y '+r.sample[1]+'   Z '+r.sample[2]);
+  put('target',r.literal+' · sample');
+}
+function selectRegion(id,reveal=false){
+  selected=id;
+  for (const [key,node] of buttons){
+    node.setAttribute('aria-pressed',key===id?'true':'false');
+    shapes.get(key).classList.toggle('selected',key===id);
+  }
+  el('detail').hidden=!id;
+  el('locate').hidden=!id;
+  if(id){
+    const r=regions[id];
+    art.bounds.append(shapes.get(id));
+    for(const key of ['literal','theme','guide','check','evidence','kind']) put(key,r[key]);
+    put('confidence','Confidence · '+r.confidence);
+    put('regionId',id);
+    put('parents',parentLabels(r));
+    put('sample',r.sample.join('   ')+'   ·   '+height(r));
+    const q=page.trial?.box;
+    put('journey',r.journey_candidate && q ? 'Unapproved · '+r.journey_candidate+' · X '+q[0]+'…'+q[3]+'  Y '+q[1]+'  Z '+q[2]+'…'+q[5] : 'Context only');
+    el('locate').hidden=!visible(r.sample[0],r.sample[2]);
+    if(reveal) {
+      const a=areas.getBoundingClientRect(),b=buttons.get(id).getBoundingClientRect();
+      if(b.top<a.top||b.bottom>a.bottom) areas.scrollTop+=b.top-a.top-(a.height-b.height)/2;
+    }
+  }
+  sampleReadout();
+  draw();
+}
+function draw(){
+  const scale=Math.min(stage.clientWidth/width,stage.clientHeight/depth);
+  if(!scale) return;
+  const w=width/zoom,d=depth/zoom;
+  cx=clamp(cx,x0+w/2,x1+1-w/2);
+  cz=clamp(cz,z0+d/2,z1+1-d/2);
+  map.setAttribute('width',width*scale);
+  map.setAttribute('height',depth*scale);
+  map.setAttribute('viewBox',[cx-w/2,cz-d/2,w,d].join(' '));
+  map.classList.toggle('zoomed',zoom>1);
+  put('zoom',Math.round(100*zoom)+'%');
+  const unit=1/(scale*zoom);
+  for(const pin of art.pins.children) pin.setAttribute('r',4.7*unit);
+  art.sample.replaceChildren();
+  if(selected){
+    const [x,,z]=regions[selected].sample;
+    for(const c of ['ring','cross']){
+      svg('circle',{cx:x+.5,cy:z+.5,r:9*unit,class:c},art.sample);
+    }
+  }
+}
+function fit(){
+  zoom=1;cx=x0+width/2;cz=z0+depth/2;
+  draw();sampleReadout();
+}
+function changeZoom(factor){
+  zoom=clamp(zoom*factor,1,16);
+  draw();
+}
+function centerSample(){
+  if(!selected) return;
+  const [x,,z]=regions[selected].sample;
+  if(!visible(x,z)) return;
+  cx=x+.5;cz=z+.5;
+  zoom=Math.max(zoom,Math.min(8,Math.max(2,Math.round(Math.max(width,depth)/100))));
+  draw();sampleReadout();
+}
+function loadMap(){
+  page=maps[choices.selectedIndex];
+  world=worlds[page.world];regions=world.regions;
+  [x0,z0,x1,z1]=page.bounds;
+  width=x1-x0+1;depth=z1-z0+1;
+  const ids=page.ids.filter(id=>Object.hasOwn(regions,id));
+  const pins=page.pins||[];
+  selected=null;drag=null;
+  put('mapName',page.name);
+  el('trialKey').hidden=!page.trial;
+  const trial=page.trial?.box;
+  put('note',(page.note||'')+(trial?' Cyan marks a possible stop at Y '+trial[1]+', pending approval.':''));
+  if(trial)el('trialKey').title=page.trial.id;
+  put('extent','X '+x0+' … '+x1+'    /    Z '+z0+' … '+z1);
+  put('world',world.name+' · '+page.world);
+  put('listName','Regions ('+ids.length+')');
+  put('pinSummary','Reference pins ('+pins.length+') · X Y Z');
+  el('pinKey').hidden=el('pinDetails').hidden=!pins.length;
+  el('pinDetails').open=false;
+  el('pinList').replaceChildren();
+  areas.replaceChildren();
+  shapes.clear();buttons.clear();
+  map.replaceChildren();
+  map.setAttribute('aria-label',page.name+' overhead, north up. Use the region list for all area details.');
+  const image=svg('image',{x:x0,y:z0,width,height:depth,href:page.src,preserveAspectRatio:'none'});
+  image.addEventListener('error',()=>{if(image.isConnected)put('note','Terrain image unavailable. See the static views in README.md.')});
+  art={bounds:svg('g',{}),sample:svg('g',{}),pins:svg('g',{})};
+  ids.forEach((id,i)=>{
+    const r=regions[id];
+    const shape=svg('g',{},art.bounds);
+    const d=outline(r.geometry);
+    svg('path',{d,class:'halo'},shape);
+    svg('path',{d,class:'edge'},shape);
+    shapes.set(id,shape);
+    const button=document.createElement('button');
+    button.className='area';
+    for(const [name,value] of [['index',String(i+1).padStart(2,'0')],['name',r.literal],['height',height(r)]]){
+      const span=document.createElement('span');
+      span.className=name;span.textContent=value;button.append(span);
+    }
+    button.addEventListener('click',()=>{
+      selectRegion(id);
+      if(zoom>1) centerSample();
+    });
+    buttons.set(id,button);
+    areas.append(button);
+  });
+  if(trial){
+    const [a,b,c,A,B,C]=trial;
+    const d='M'+a+' '+c+'H'+(A+1)+'V'+(C+1)+'H'+a+'Z';
+    const layer=svg('g',{});map.insertBefore(layer,art.sample);
+    svg('path',{d,fill:'#00d5ff','fill-opacity':'.12',stroke:'#063641','stroke-width':3.6},layer);
+    svg('path',{d,fill:'none',stroke:'#5df3ff','stroke-width':2.4,'stroke-dasharray':'6 4'},layer);
+  }
+  for(const pin of pins){
+    const [x,,z]=pin.xyz;
+    svg('circle',{cx:x+.5,cy:z+.5,class:'pin'},art.pins);
+    const item=document.createElement('li'),code=document.createElement('code');
+    code.textContent=pin.xyz.join('  ');
+    item.append(pin.label,code);el('pinList').append(item);
+  }
+  areas.scrollTop=0;
+  fit();selectRegion(ids[0]);
+}
+function inspect(event,pick=false) {
+  const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(map.getScreenCTM().inverse());
+  const x=Math.floor(point.x),z=Math.floor(point.y);
+  if(!visible(x,z)) return;
+  const here=[...shapes.keys()].filter(id=>contains(regions[id].geometry,x,z))
+    .sort((a,b)=>regions[b].rank-regions[a].rank||volume(regions[a])-volume(regions[b])||(a<b?-1:a>b?1:0));
+  if(pick&&here.length) selectRegion(here[0],true);
+  const distance=xyz=>Math.hypot(point.x-xyz[0]-.5,point.y-xyz[2]-.5);
+  const radius=6/map.getScreenCTM().a;
+  const nearby=(page.pins||[]).filter(p=>distance(p.xyz)<=radius)
+    .sort((a,b)=>distance(a.xyz)-distance(b.xyz));
+  const sample=selected&&regions[selected].sample;
+  const exact=nearby.length?nearby[0].xyz:sample&&distance(sample)<=radius?sample:null;
+  if(exact){
+    put('coords','X '+exact[0]+'   Y '+exact[1]+'   Z '+exact[2]);
+    put('target',nearby.length ? nearby[0].label+' · pin' : regions[selected].literal+' · sample');
+  }else{
+    put('coords','X '+x+'   '+(here.length?height(regions[here[0]]):'Y ?')+'   Z '+z);
+    put('target',here.length?here.map(id=>regions[id].literal).join(' · '):'Outside displayed areas');
+  }
+}
+map.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary) return;
+  map.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,z:e.clientY,cx,cz,moved:false};
+});
+map.addEventListener('pointermove',e=>{
+  if(drag&&drag.id===e.pointerId){
+    const dx=e.clientX-drag.x,dz=e.clientY-drag.z;
+    if(Math.hypot(dx,dz)>4) drag.moved=true;
+    if(drag.moved&&zoom>1){
+      map.classList.add('dragging');
+      const scale=map.getScreenCTM().a;
+      cx=drag.cx-dx/scale;cz=drag.cz-dz/scale;
+      draw();
+    }
+  }
+  if(e.isPrimary) inspect(e);
+});
+map.addEventListener('pointerup',e=>{
+  if(!drag||drag.id!==e.pointerId) return;
+  if(!drag.moved) inspect(e,true);
+  drag=null;map.classList.remove('dragging');
+});
+map.addEventListener('lostpointercapture',()=>{drag=null;map.classList.remove('dragging')});
+map.addEventListener('pointerleave',e=>{if(!drag&&e.pointerType==='mouse')sampleReadout()});
+map.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(step) {
+    cx+=step[0]*width/(5*zoom);cz+=step[1]*depth/(5*zoom);draw();
+  } else if(e.key==='0') fit();
+  else if(e.key==='+'||e.key==='=') changeZoom(2);
+  else if(e.key==='-') changeZoom(.5);
+  else return;
+  e.preventDefault();
+});
+el('in').onclick=()=>changeZoom(2);
+el('out').onclick=()=>changeZoom(.5);
+el('fit').onclick=fit;
+el('locate').onclick=centerSample;
+choices.onchange=loadMap;
+maps.forEach((p,i)=>choices.add(new Option(String(i+1).padStart(2,'0')+'   ·   '+p.name,String(i))));
+choices.selectedIndex=0;
+put('scope',Object.keys(worlds).length+' worlds   /   '+maps.length+' maps');
+loadMap();
+new ResizeObserver(draw).observe(stage);
+</script>
+</body>
+</html>

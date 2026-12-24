@@ -1,0 +1,1037 @@
+[
+  {
+    "name": "No Moon · Four coasts",
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "src": "maps/01.png",
+    "bounds": [
+      -450,
+      -450,
+      430,
+      360
+    ],
+    "ids": [
+      "scene-coast-north",
+      "scene-coast-east",
+      "scene-coast-south",
+      "scene-coast-west",
+      "scene-valley"
+    ],
+    "note": "Overhead Y 50–132. Tan is bare soil, green is vegetation and blue is water. Dashed red shows the south limit at Z 292. Pins retain exported heights. The outlines also require a bare surface at feet level.",
+    "pins": [
+      {
+        "label": "Stripped Northern Coast · poi-coast_north",
+        "xyz": [
+          -5,
+          71,
+          -350
+        ]
+      },
+      {
+        "label": "Stripped Eastern Coast · poi-coast_east",
+        "xyz": [
+          320,
+          71,
+          -30
+        ]
+      },
+      {
+        "label": "Stripped Southern Coast · poi-coast_south",
+        "xyz": [
+          0,
+          71,
+          335
+        ]
+      },
+      {
+        "label": "Stripped Western Coast · poi-coast_west",
+        "xyz": [
+          -365,
+          71,
+          -30
+        ]
+      },
+      {
+        "label": "Wind Sheltered Valley · poi-valley",
+        "xyz": [
+          -88,
+          81,
+          6
+        ]
+      }
+    ],
+    "trial": {
+      "id": "poi-coast_south",
+      "box": [
+        -3,
+        78,
+        279,
+        3,
+        78,
+        282
+      ]
+    }
+  },
+  {
+    "name": "No Moon · Welcome Center",
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "src": "maps/02.png",
+    "bounds": [
+      -14,
+      -6,
+      4,
+      18
+    ],
+    "ids": [
+      "scene-greenhouse",
+      "scene-reception",
+      "scene-glass-door",
+      "scene-station"
+    ],
+    "note": "Cut at Y 74. Pale cells reveal the layer below. Dark walls, red doors and orange plates. Glass starts above the low walls. The north side is reception. Crops and water fill the south wing.",
+    "pins": [
+      {
+        "label": "Welcome Center · poi-welcome_center",
+        "xyz": [
+          -5,
+          76,
+          6
+        ]
+      },
+      {
+        "label": "Greenhouse · poi-greenhouse",
+        "xyz": [
+          -4,
+          76,
+          9
+        ]
+      },
+      {
+        "label": "Carl S. · #108",
+        "xyz": [
+          -3,
+          74,
+          0
+        ]
+      },
+      {
+        "label": "Tanya J. · #109",
+        "xyz": [
+          -1,
+          74,
+          12
+        ]
+      }
+    ],
+    "trial": {
+      "id": "poi-greenhouse",
+      "box": [
+        -3,
+        74,
+        8,
+        -2,
+        74,
+        10
+      ]
+    }
+  },
+  {
+    "name": "No Moon · Power control",
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "src": "maps/03.png",
+    "bounds": [
+      -109,
+      45,
+      -91,
+      61
+    ],
+    "ids": [
+      "scene-control-room",
+      "scene-power"
+    ],
+    "note": "Cut at Y 74. Pale cells reveal the layer below. Enter from the north. The iron equipment and angled wall shape the work area.",
+    "pins": [
+      {
+        "label": "Wind Turbine Power Control · poi-turbine_control",
+        "xyz": [
+          -100,
+          76,
+          54
+        ]
+      },
+      {
+        "label": "Kwali T. · #193",
+        "xyz": [
+          -102,
+          74,
+          53
+        ]
+      }
+    ]
+  },
+  {
+    "name": "No Moon · Underground gallery",
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "src": "maps/04.png",
+    "bounds": [
+      -60,
+      -51,
+      -36,
+      -20
+    ],
+    "ids": [
+      "scene-gallery"
+    ],
+    "note": "Cut at Y 58. Pale cells reveal the layer below. White concrete appears slate, the west gateway purple. Staff access needs confirmation.",
+    "pins": [
+      {
+        "label": "Astronaut · #284",
+        "xyz": [
+          -40,
+          58,
+          -47
+        ]
+      },
+      {
+        "label": "Scientist · #288",
+        "xyz": [
+          -40,
+          58,
+          -35
+        ]
+      },
+      {
+        "label": "Scientist · #293",
+        "xyz": [
+          -41,
+          58,
+          -24
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Warm · Rabbit meadow",
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "src": "maps/05.png",
+    "bounds": [
+      106,
+      96,
+      136,
+      119
+    ],
+    "ids": [
+      "scene-meadow"
+    ],
+    "note": "Overhead Y 63–78. The grass rises to the southeast. Dark wood marks the western edge. Pin markers can cover NPC points.",
+    "pins": [
+      {
+        "label": "Rabbits · poi-rabbits",
+        "xyz": [
+          123,
+          72,
+          107
+        ]
+      },
+      {
+        "label": "Rabbit1 · #164",
+        "xyz": [
+          123,
+          72,
+          106
+        ]
+      },
+      {
+        "label": "Rabbit2 · #165",
+        "xyz": [
+          121,
+          72,
+          108
+        ]
+      },
+      {
+        "label": "Rabbit3 · #166",
+        "xyz": [
+          115,
+          71,
+          108
+        ]
+      }
+    ],
+    "trial": {
+      "id": "poi-rabbits",
+      "box": [
+        121,
+        72,
+        109,
+        124,
+        72,
+        110
+      ]
+    }
+  },
+  {
+    "name": "Warm · Bear clearing",
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "src": "maps/06.png",
+    "bounds": [
+      336,
+      34,
+      364,
+      57
+    ],
+    "ids": [
+      "scene-bear-pond"
+    ],
+    "note": "Overhead Y 65–78. Compare the pond margin with the open bank between trees.",
+    "pins": [
+      {
+        "label": "Bears · poi-bears",
+        "xyz": [
+          349,
+          71,
+          47
+        ]
+      },
+      {
+        "label": "PolarBear1 · #168",
+        "xyz": [
+          350,
+          71,
+          48
+        ]
+      },
+      {
+        "label": "PolarBear2 · #169",
+        "xyz": [
+          351,
+          70,
+          44
+        ]
+      },
+      {
+        "label": "PolarBear3 · #170",
+        "xyz": [
+          355,
+          71,
+          51
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Warm · Sandy inlet",
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "src": "maps/07.png",
+    "bounds": [
+      201,
+      -96,
+      227,
+      -72
+    ],
+    "ids": [
+      "scene-shallows"
+    ],
+    "note": "Overhead Y 56–68. Compare the narrow water channel with the Melting inlet at the same X/Z.",
+    "pins": [
+      {
+        "label": "Axolotls · poi-axolotls",
+        "xyz": [
+          214,
+          63,
+          -82
+        ]
+      },
+      {
+        "label": "salamander · #232",
+        "xyz": [
+          213,
+          62,
+          -83
+        ]
+      },
+      {
+        "label": "salamander-baby · #233",
+        "xyz": [
+          213,
+          63,
+          -85
+        ]
+      },
+      {
+        "label": "salamander-babies · #234",
+        "xyz": [
+          216,
+          62,
+          -82
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Warm · Summit",
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "src": "maps/08.png",
+    "bounds": [
+      265,
+      334,
+      288,
+      355
+    ],
+    "ids": [
+      "scene-summit"
+    ],
+    "note": "Overhead Y 161–200. Gray rock and gravel form the crest. Look for a view of the protected nesting site.",
+    "pins": [
+      {
+        "label": "Birds · poi-birds",
+        "xyz": [
+          276,
+          187,
+          343
+        ]
+      },
+      {
+        "label": "birdone · #235",
+        "xyz": [
+          277,
+          187,
+          343
+        ]
+      },
+      {
+        "label": "birdtwo · #236",
+        "xyz": [
+          275,
+          186,
+          346
+        ]
+      },
+      {
+        "label": "birdthree · #237",
+        "xyz": [
+          276,
+          187,
+          344
+        ]
+      },
+      {
+        "label": "birdfour · #238",
+        "xyz": [
+          276,
+          187,
+          343
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Warm · Helipad walkway",
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "src": "maps/09.png",
+    "bounds": [
+      343,
+      -350,
+      364,
+      -333
+    ],
+    "ids": [
+      "scene-zoology"
+    ],
+    "note": "Cut at Y 85. Pale cells reveal the layer below. The deck ends before the helicopter launch. Confirm the route up from the south.",
+    "pins": [
+      {
+        "label": "Zoologist · #216",
+        "xyz": [
+          349,
+          85,
+          -342
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Warm · Tower and time gateway",
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "src": "maps/10.png",
+    "bounds": [
+      393,
+      -463,
+      411,
+      -443
+    ],
+    "ids": [
+      "scene-tower-base",
+      "scene-time-approach",
+      "scene-time-plane"
+    ],
+    "note": "Cut at Y 73. Pale cells reveal the layer below. Purple is the north gateway. The mechanic stands at ground level, below the researchers.",
+    "pins": [
+      {
+        "label": "Research Lab and Time Travel · poi-research_lab_and_time_travel",
+        "xyz": [
+          402,
+          73,
+          -450
+        ]
+      },
+      {
+        "label": "Tower mechanic · #239",
+        "xyz": [
+          405,
+          73,
+          -448
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Warm · Tower floor",
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "src": "maps/11.png",
+    "bounds": [
+      394,
+      -460,
+      409,
+      -445
+    ],
+    "ids": [
+      "scene-lab",
+      "scene-tower"
+    ],
+    "note": "Cut at Y 81. Pale cells reveal the layer below. Red marks the iron door. The stairwell is southeast. The public Herpetologist pin is far outside this view.",
+    "pins": [
+      {
+        "label": "Herpetologist · #206",
+        "xyz": [
+          400,
+          81,
+          -454
+        ]
+      },
+      {
+        "label": "Ornithologist · #208",
+        "xyz": [
+          399,
+          81,
+          -451
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Frozen · Tower floor",
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "src": "maps/12.png",
+    "bounds": [
+      394,
+      -460,
+      409,
+      -445
+    ],
+    "ids": [
+      "scene-lab",
+      "scene-tower"
+    ],
+    "note": "Cut at Y 89. Pale cells reveal the layer below. Red marks the door. The stairwell is southeast. Placeholder NPC records need review.",
+    "pins": [
+      {
+        "label": "Biologist Placeholder v2 · #209",
+        "xyz": [
+          400,
+          89,
+          -455
+        ]
+      },
+      {
+        "label": "Radiation Placeholder v2 · #210",
+        "xyz": [
+          404,
+          89,
+          -455
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Melting · Tower floor",
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "src": "maps/13.png",
+    "bounds": [
+      394,
+      -460,
+      409,
+      -445
+    ],
+    "ids": [
+      "scene-lab",
+      "scene-tower"
+    ],
+    "note": "Cut at Y 87. Pale cells reveal the layer below. Red marks the door. The stairwell is southeast. Placeholder NPC records need review.",
+    "pins": [
+      {
+        "label": "Radiation Placeholder v3 · #214",
+        "xyz": [
+          400,
+          87,
+          -451
+        ]
+      },
+      {
+        "label": "Biologist Placeholder v3 · #215",
+        "xyz": [
+          399,
+          87,
+          -455
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Frozen · Bear den",
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "src": "maps/14.png",
+    "bounds": [
+      339,
+      -105,
+      355,
+      -91
+    ],
+    "ids": [
+      "scene-bear-den"
+    ],
+    "note": "Cut at Y 67. Pale cells reveal the layer below. The hay and podzol chamber lies under the snow. Compare with the next view.",
+    "pins": [
+      {
+        "label": "Hibernating bears · poi-hibernating-bears",
+        "xyz": [
+          348,
+          67,
+          -97
+        ]
+      },
+      {
+        "label": "Mother Bear · #174",
+        "xyz": [
+          346,
+          67,
+          -99
+        ]
+      },
+      {
+        "label": "Baby Bear · #187",
+        "xyz": [
+          345,
+          67,
+          -99
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Frozen · Bear den opening",
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "src": "maps/15.png",
+    "bounds": [
+      339,
+      -105,
+      355,
+      -91
+    ],
+    "ids": [
+      "scene-bear-cut"
+    ],
+    "note": "Cut at Y 71. Pale cells reveal the layer below. The opening steps toward the southeast. The lower room has a separate Y range.",
+    "pins": [
+      {
+        "label": "PolarBear4 · #173",
+        "xyz": [
+          351,
+          73,
+          -95
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Frozen · Rabbit burrow",
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "src": "maps/16.png",
+    "bounds": [
+      325,
+      -255,
+      338,
+      -242
+    ],
+    "ids": [
+      "scene-burrow"
+    ],
+    "note": "Cut at Y 72. Pale cells reveal the layer below. Wood borders a small pocket in snow. Check headroom before suggesting entry.",
+    "pins": [
+      {
+        "label": "Burrowing rabbits · poi-burrowing-rabbits",
+        "xyz": [
+          331,
+          72,
+          -249
+        ]
+      },
+      {
+        "label": "Rabbit4 · #171",
+        "xyz": [
+          331,
+          72,
+          -248
+        ]
+      },
+      {
+        "label": "Rabbit5 · #172",
+        "xyz": [
+          332,
+          71,
+          -249
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Frozen · Burrow opening",
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "src": "maps/17.png",
+    "bounds": [
+      325,
+      -255,
+      338,
+      -242
+    ],
+    "ids": [
+      "scene-burrow-lip"
+    ],
+    "note": "Cut at Y 74. Pale cells reveal the layer below. The slit shifts west with height. The sample stands on a snow block beside the opening.",
+    "pins": []
+  },
+  {
+    "name": "Melting · Thawing inlet",
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "src": "maps/18.png",
+    "bounds": [
+      201,
+      -96,
+      227,
+      -72
+    ],
+    "ids": [
+      "scene-thaw-pond"
+    ],
+    "note": "Overhead Y 56–68. Pale blue ice fragments surround open water near the bear records.",
+    "pins": [
+      {
+        "label": "Fishing bears · poi-fishing-bears",
+        "xyz": [
+          217,
+          63,
+          -87
+        ]
+      },
+      {
+        "label": "PolarBear7 · #178",
+        "xyz": [
+          218,
+          63,
+          -84
+        ]
+      },
+      {
+        "label": "PolarBear9 · #180",
+        "xyz": [
+          214,
+          62,
+          -84
+        ]
+      },
+      {
+        "label": "fish · #385",
+        "xyz": [
+          213,
+          62,
+          -89
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Melting · Woodland",
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "src": "maps/19.png",
+    "bounds": [
+      348,
+      -85,
+      373,
+      -64
+    ],
+    "ids": [
+      "scene-thaw-wood"
+    ],
+    "note": "Cut at Y 68. Pale cells reveal the layer below. The opening ends at timber to the south. Check around the berry bushes.",
+    "pins": [
+      {
+        "label": "rabbit4 · #176",
+        "xyz": [
+          361,
+          68,
+          -76
+        ]
+      },
+      {
+        "label": "Rabbit6 · #177",
+        "xyz": [
+          359,
+          68,
+          -74
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Melting · Spring bird overlook",
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "src": "maps/20.png",
+    "bounds": [
+      343,
+      -350,
+      364,
+      -333
+    ],
+    "ids": [
+      "scene-bird-rail"
+    ],
+    "note": "Cut at Y 85. Pale cells reveal the layer below. The public pin sits on the west railing. Check the view from the two-block-wide deck.",
+    "pins": [
+      {
+        "label": "Spring birds · poi-spring-birds",
+        "xyz": [
+          347,
+          85,
+          -341
+        ]
+      },
+      {
+        "label": "parrotfive · #386",
+        "xyz": [
+          347,
+          86,
+          -340
+        ]
+      },
+      {
+        "label": "parritsix · #387",
+        "xyz": [
+          347,
+          86,
+          -342
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Warm · Time platform",
+    "world": "5b703589-cc27-49b2-b69c-1ff55abc1fe4",
+    "src": "maps/21.png",
+    "bounds": [
+      182,
+      169,
+      197,
+      183
+    ],
+    "ids": [
+      "scene-platform",
+      "scene-hub-edge",
+      "scene-hub-plane",
+      "scene-landing"
+    ],
+    "note": "Cut at Y 83. Pale cells reveal the layer below. The final stone row can quit a quest. The purple gateway leads toward the Hub.",
+    "pins": [
+      {
+        "label": "Clara Sousa-Silva · #154",
+        "xyz": [
+          192,
+          83,
+          173
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Frozen · Time platform",
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "src": "maps/22.png",
+    "bounds": [
+      182,
+      169,
+      197,
+      183
+    ],
+    "ids": [
+      "scene-platform",
+      "scene-time-approach",
+      "scene-time-plane"
+    ],
+    "note": "Cut at Y 83. Pale cells reveal the layer below. The last row approaches the gateway toward Melting.",
+    "pins": [
+      {
+        "label": "Travel to spring · poi-travel-to-spring",
+        "xyz": [
+          189,
+          83,
+          175
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Melting · Time platform",
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "src": "maps/23.png",
+    "bounds": [
+      182,
+      169,
+      197,
+      183
+    ],
+    "ids": [
+      "scene-platform",
+      "scene-time-approach",
+      "scene-time-plane"
+    ],
+    "note": "Cut at Y 83. Pale cells reveal the layer below. The winter label conflicts with the configured path toward Warm.",
+    "pins": [
+      {
+        "label": "Travel to winter · poi-travel-to-winter",
+        "xyz": [
+          189,
+          83,
+          178
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Transit · Three shaft levels",
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "src": "maps/24.png",
+    "bounds": [
+      -1014,
+      429,
+      -1004,
+      439
+    ],
+    "ids": [
+      "scene-shaft",
+      "scene-shaft-zero",
+      "scene-shaft-one",
+      "scene-shaft-two"
+    ],
+    "note": "Cut at Y 90. Pale cells reveal the layer below. All three gateways share this footprint. Select each Y band from the list. The shaft is in Melting even during a trip to Frozen or Warm.",
+    "pins": [
+      {
+        "label": "timezero",
+        "xyz": [
+          -1009,
+          299,
+          434
+        ]
+      },
+      {
+        "label": "timeone",
+        "xyz": [
+          -1009,
+          231,
+          434
+        ]
+      },
+      {
+        "label": "timetwo",
+        "xyz": [
+          -1009,
+          84,
+          434
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Frozen · Snowfield landing",
+    "world": "8e54c09f-14b7-4fe0-9df2-690c1fcfea82",
+    "src": "maps/25.png",
+    "bounds": [
+      373,
+      -420,
+      397,
+      -400
+    ],
+    "ids": [
+      "scene-landing"
+    ],
+    "note": "Overhead Y 55–104. Provisional snowfield around the configured exit. No transfer can be inferred from position.",
+    "pins": []
+  },
+  {
+    "name": "Melting · Shore landing",
+    "world": "496e2a66-2aad-45d9-a657-04ab306428e2",
+    "src": "maps/26.png",
+    "bounds": [
+      401,
+      -515,
+      425,
+      -494
+    ],
+    "ids": [
+      "scene-landing"
+    ],
+    "note": "Overhead Y 51–98. The snowy rise is a separate location in the same world as the shaft. Confirm the last teleport.",
+    "pins": []
+  },
+  {
+    "name": "No Moon · South coast sight lines",
+    "world": "eb473101-56b0-4f61-8c42-8f70eef23acd",
+    "src": "maps/27.png",
+    "bounds": [
+      -16,
+      268,
+      16,
+      295
+    ],
+    "ids": [
+      "scene-coast-south"
+    ],
+    "note": "Overhead Y 61–89. Unapproved study area. The ground at Z 285 is visible from the small test box. The drop to Z 288 hides the farther target. The red line marks the limit at Z 292.",
+    "pins": [
+      {
+        "label": "Near lip · visible in the model",
+        "xyz": [
+          0,
+          77,
+          285
+        ]
+      },
+      {
+        "label": "Below lip · screened",
+        "xyz": [
+          0,
+          76,
+          288
+        ]
+      }
+    ],
+    "trial": {
+      "id": "poi-coast_south",
+      "box": [
+        -3,
+        78,
+        279,
+        3,
+        78,
+        282
+      ]
+    }
+  }
+]

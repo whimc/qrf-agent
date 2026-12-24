@@ -1,0 +1,18 @@
+# Offline, deliberately empty approval set. Does not disable existing Journey point routes.
+# No approved IDs. The preview has no per-goal enabled switch. Do not load this file.
+waypoints: {}
+
+# Non-operative review examples below. Each proposed value belongs under waypoints.
+# Hold all three. See journey-candidates.json for every cell and its sight test.
+#   poi-coast_south:
+#     world: eb473101-56b0-4f61-8c42-8f70eef23acd
+#     cuboids:
+#       - [-3, 78, 279, 3, 78, 282]
+#   poi-greenhouse:
+#     world: eb473101-56b0-4f61-8c42-8f70eef23acd
+#     cuboids:
+#       - [-3, 74, 8, -2, 74, 10]
+#   poi-rabbits:
+#     world: 5b703589-cc27-49b2-b69c-1ff55abc1fe4
+#     cuboids:
+#       - [121, 72, 109, 124, 72, 110]
