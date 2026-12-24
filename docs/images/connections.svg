@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="848" viewBox="0 0 1080 848" role="img" aria-labelledby="title desc">
   <title id="title">How QRF Agent uses plugins and context</title>
-  <desc id="desc">Paper, Citizens, ProtocolLib, WorldGuard, QRF-Journey and Quests support game interactions. Local replies use a classifier and templates. An optional language model can use world notes, scene and conversation context. When learner context is enabled, MySQL supplies measurements, observations, recent places and saved scores. Research logging is a separate output. The paused builder, legacy assessor and Mars prototype are shown separately.</desc>
+  <desc id="desc">A player in orange and a guide in teal stand at a console. Paper, Citizens, ProtocolLib, WorldGuard, QRF-Journey and Quests support game interactions. Local replies use a classifier and templates. An optional language model can use world notes, scene and conversation context. When learner context is enabled, MySQL supplies measurements, observations, recent places and saved scores. Research logging is a separate output. The paused builder, legacy assessor and Mars prototype are shown separately.</desc>
   <defs>
     <style>
       text {font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:20px;fill:#c7dcef}
@@ -65,33 +65,28 @@
       <path d="M2 3h36v10H2zm0 13h36v10H2zm0 13h36v10H2z" fill="#71adc1"/>
       <path d="M6 6h6v4H6zm0 13h6v4H6zm0 13h6v4H6z" fill="#baffcb"/>
     </g>
-    <g id="operator" stroke="#112d40" stroke-width="4">
+    <g id="astronaut" stroke="#112d40" stroke-width="4">
       <path d="M3 0h48v40H3Z" fill="#eef4de"/><path d="M17 8h34v24H17Z" fill="#143950"/>
       <path d="M23 13h19v5H23zm-1 6h6v5h-6z" fill="#76d3db" stroke="none"/>
-      <path d="M4 41h41v40H4zM44 51h17v13H44z" fill="#f79242"/>
+      <path d="M4 41h41v40H4zM44 51h17v13H44z" fill="currentColor"/>
       <path d="M-7 43H4v33H-7zM7 81h15v19H7zm21 0h15v19H28z" fill="#c8dbd5"/>
       <path d="M8 50h11v26H8zm25 1h8v8h-8z" fill="#faf3d2" stroke="none"/>
     </g>
   </defs>
   <g clip-path="url(#edge)">
     <rect width="1080" height="848" fill="#122438"/>
-    <!-- Window behind the player and the bee guide. -->
+    <!-- Window behind the player and the astronaut guide. -->
     <path d="M350 0h380v289H350Z" fill="url(#sky)"/>
     <path d="M370 212h40v-21h28v15h23v12h58v12h28v-28h36v-13h40v-18h48v-24h39v140H370Z" fill="#804459"/>
     <path d="M372 230h26v-8h38v17h35v7h116v-15h24v-16h53v-9h46v69H372Z" fill="#bb6250"/>
     <path d="M419 119h4v4h-4zm65-22h4v4h-4zm113 5h4v4h-4zm63 30h4v4h-4zm-124 18h4v4h-4z" fill="#aed5df"/>
-    <use href="#operator" transform="translate(446 159) scale(1.05)"/>
-    <g transform="translate(580 146)" stroke="#112d40" stroke-width="4">
-      <path d="M30 5v-22h16V0h17v-9H43v15" fill="#b8eeed"/>
-      <path d="M0 0h58v37H0Z" fill="#ffcb4d"/>
-      <path d="M33 2h8v33h-8zm14 0h7v33h-7zM5 11h7v10H5zm16 0h7v10h-7zM13 25h7v4h-7zM60 16h6v5h-6z" fill="#122438" stroke="none"/>
-      <path d="M7 0v-8H2m20 8v-8h5M12 38v6m14-6v6m14-6v6" fill="none"/>
-    </g>
-    <path d="M440 105h70v35h-23v10h-11v-10h-36Z" fill="#fff8dc" stroke="#122438" stroke-width="4"/>
-    <path d="M452 119h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z" fill="#234962"/>
-    <path d="M520 227h70v36h-70z" fill="#173245" stroke="#0d2839" stroke-width="5"/>
-    <path d="M524 231h29v29h-29z" fill="#f79242"/><path d="M557 231h29v29h-29z" fill="#42c5bf"/>
-    <use href="#meter" transform="translate(530 182) scale(1.17)"/>
+    <use href="#astronaut" transform="translate(439 159) scale(1.05)" color="#f79242"/>
+    <use href="#astronaut" transform="translate(641 159) scale(-1.05 1.05)" color="#42c5bf"/>
+    <path d="M436 105h70v35h-23v10h-11v-10h-36Z" fill="#fff8dc" stroke="#122438" stroke-width="4"/>
+    <path d="M448 119h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z" fill="#234962"/>
+    <path d="M505 227h70v36h-70z" fill="#173245" stroke="#0d2839" stroke-width="5"/>
+    <path d="M509 231h29v29h-29z" fill="#f79242"/><path d="M542 231h29v29h-29z" fill="#42c5bf"/>
+    <use href="#meter" transform="translate(517 182) scale(1.17)"/>
     <path d="M360 272h360" stroke="#0e2c40" stroke-width="20"/>
     <path d="M370 271h340" stroke="#ced8ca" stroke-width="10" stroke-dasharray="38 4"/>
     <g class="center">

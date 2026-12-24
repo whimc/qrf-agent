@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="396" viewBox="0 0 1080 396" role="img" aria-labelledby="title desc">
   <title id="title">Exploring the coast with QRF Agent</title>
-  <desc id="desc">A bee sidekick hovers beside a player. A windsock and instrument on the pier suggest measuring wind speed. A trail of golden squares crosses the water toward a greenhouse and wind turbine.</desc>
+  <desc id="desc">A player in an orange spacesuit meets an astronaut guide in teal. A windsock and instrument on the pier suggest measuring wind speed. A trail of golden squares crosses the water toward a greenhouse and wind turbine.</desc>
   <defs>
     <style>
       text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; text-anchor:middle; fill:#fff9e8 }
@@ -30,22 +30,14 @@
       <path d="M-3-129h7v20h14v7H-3zm0 36H9v13h18v8H-3zm5 32h10v15h22v8H2Z" fill="#52ac86"/>
     </g>
     <!-- Same suit, potted seedlings and inspection marks as the Mars cutaway. -->
-    <g id="person" stroke="#112d40" stroke-width="4">
+    <g id="astronaut" stroke="#112d40" stroke-width="4">
       <path d="M3 0h48v40H3Z" fill="#eef4de"/><path d="M17 8h34v24H17Z" fill="#143950"/>
       <path d="M23 13h19v5H23zm-1 6h6v5h-6z" fill="#76d3db" stroke="none"/>
-      <path d="M4 41h41v40H4z" fill="#f79242"/>
+      <path d="M4 41h41v40H4z" fill="currentColor"/>
       <path d="M-7 43H4v33H-7zM7 81h15v19H7zm21 0h15v19H28z" fill="#c8dbd5"/>
       <path d="M8 50h11v26H8zm25 1h8v8h-8z" fill="#faf3d2" stroke="none"/>
-      <path d="M44 51h17v13H44z" fill="#f79242"/>
+      <path d="M44 51h17v13H44z" fill="currentColor"/>
       <path d="M8 96h16v5H8zm21 0h16v5H29z" stroke="none" fill="#183044"/>
-    </g>
-    <g id="bee" stroke="#10283d" stroke-width="4">
-      <path d="M37 8v-26h19v26m-14 0v-19h26V4H56v4" fill="#c1f1ef"/>
-      <path d="M1 0h66v42H1Z" fill="#ffcb4d"/>
-      <path d="M38 2h9v38h-9zm18 0h7v38h-7zm13 17h7v6h-7zM12 44h5v7h-5zm17 0h5v7h-5zm17 0h5v7h-5z" fill="#182a3a" stroke="none"/>
-      <path d="M5 14h8v11H5zm19 0h8v11h-8zM15 28h7v4h-7z" stroke="none" fill="#122438"/>
-      <path d="M5 26h7v5H5zm20 0h7v5h-7z" fill="#fa835c" stroke="none"/>
-      <path d="M8 0v-9H2m24 9v-9h6" fill="none"/>
     </g>
     <g id="plant">
       <path d="M0 0h46v25H0Z" fill="#cd6949" stroke="#193348" stroke-width="4"/>
@@ -83,8 +75,8 @@
     <path d="M278 301H665" stroke="#122b3d" stroke-width="21"/><path d="M278 300H665" stroke="#e0a368" stroke-width="10" stroke-dasharray="27 4"/>
     <use href="#pine" x="36" y="271"/><use href="#pine" transform="translate(88 271) scale(.68)"/>
     <use href="#pine" transform="translate(1052 236) scale(.89)"/>
-    <use href="#person" transform="translate(135 155) scale(1.12)"/>
-    <use href="#bee" x="231" y="155"/>
+    <use href="#astronaut" transform="translate(115 166) scale(1.04)" color="#f79242"/>
+    <use href="#astronaut" transform="translate(243 166) scale(-1.04 1.04)" color="#42c5bf"/>
     <path d="M96 99h71v36h-19v12h-11v-12h-41Z" fill="#f6f6df" stroke="#132b40" stroke-width="4"/>
     <path d="M109 114h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z" fill="#24465d"/>
     <!-- Windsock and live instrument on the pier. -->
@@ -109,15 +101,15 @@
     <use href="#plant" transform="translate(902 217) scale(.77)"/><use href="#plant" transform="translate(952 217) scale(.77)"/>
     <path d="M906 155h82" stroke="#193344" stroke-width="12"/><path d="M915 155h62" stroke="#ffe395" stroke-width="5"/>
     <!-- Wayfinding squares stop outside the entrance. -->
-    <use href="#step" x="238" y="251"/><use href="#step" x="283" y="270"/>
+    <use href="#step" x="260" y="251"/><use href="#step" x="293" y="274"/>
     <use href="#step" x="331" y="275"/><use href="#step" x="381" y="275"/>
     <use href="#step" x="528" y="275"/><use href="#step" x="578" y="275"/>
     <use href="#step" x="628" y="275"/><use href="#step" x="673" y="253"/>
     <use href="#step" x="700" y="235"/><use href="#step" x="745" y="216"/><use href="#step" x="790" y="216"/>
-    <path d="M175 86v6h72v39M540 86v14h-60v30M899 86v15H790v115" fill="none" stroke="#ffcd62" stroke-width="3"/>
-    <use href="#pin" x="247" y="131"/><use href="#pin" x="480" y="130"/><use href="#pin" x="790" y="216"/>
+    <path d="M175 86v19h40v43M540 86v14h-60v30M899 86v15H790v115" fill="none" stroke="#ffcd62" stroke-width="3"/>
+    <use href="#pin" x="215" y="148"/><use href="#pin" x="480" y="130"/><use href="#pin" x="790" y="216"/>
     <text class="label" x="175" y="39">Meet your guide</text>
-    <text class="prompt" x="175" y="70">Choose a sidekick</text>
+    <text class="prompt" x="175" y="70">Talk to an astronaut</text>
     <text class="label" x="540" y="39">Take a reading</text>
     <text class="prompt" x="540" y="70">How fast is the wind?</text>
     <text class="label" x="899" y="39">Follow a trail</text>

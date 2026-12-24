@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="338" viewBox="0 0 1080 338" role="img" aria-labelledby="title desc">
+  <title id="title">A learner chooses when to share a picture</title>
+  <desc id="desc">A learner in orange aims a handheld camera at the wind turbine and greenhouse. The local preview offers Cancel, Retake and Send. After Send, a guide in teal asks if the wind speed would be the same behind the greenhouse.</desc>
+  <defs>
+    <style>
+      text { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; text-anchor:middle; fill:#fff9e8 }
+      .heading { font-size:27px; font-weight:700 }
+      .action { font-size:21px; font-weight:600 }
+      .reply { font-size:22px; fill:#17344b; font-weight:600 }
+    </style>
+    <clipPath id="edge"><rect width="1080" height="338" rx="18"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#122438"/><stop offset=".4" stop-color="#253854"/><stop offset="1" stop-color="#e08468"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#334968"/><stop offset="1" stop-color="#f79b6e"/>
+    </linearGradient>
+    <g id="astronaut" stroke="#112d40" stroke-width="4">
+      <path d="M3 0h48v40H3Z" fill="#eef4de"/><path d="M17 8h34v24H17Z" fill="#143950"/>
+      <path d="M23 13h19v5H23zm-1 6h6v5h-6z" fill="#76d3db" stroke="none"/>
+      <path d="M4 41h41v40H4zM44 51h17v13H44z" fill="currentColor"/>
+      <path d="M-7 43H4v33H-7zM7 81h15v19H7zm21 0h15v19H28z" fill="#c8dbd5"/>
+      <path d="M8 50h11v26H8zm25 1h8v8h-8z" fill="#faf3d2" stroke="none"/>
+    </g>
+    <path id="blade" d="M-6-7v-28h4v-23h6v23h3v28Z" fill="#eef4de" stroke="#163144" stroke-width="4"/>
+    <g id="site">
+      <path d="M54 139V53h14v86Z" stroke="#163144" stroke-width="5" fill="#d5e1d6"/>
+      <g transform="translate(61 54) rotate(-32)">
+        <use href="#blade"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/>
+        <circle r="11" fill="#ffb86b" stroke="#163144" stroke-width="5"/>
+      </g>
+      <path d="M124 139V78h18V62h23V49h56v13h23v16h18v61Z" fill="#296479" stroke="#122b3d" stroke-width="12"/>
+      <path d="M124 139V78h18V62h23V49h56v13h23v16h18v61Z" fill="none" stroke="#d5e1d6" stroke-width="5"/>
+      <path d="M164 65v69m31-81v80m30-68v68m-96-47h128" fill="none" stroke="#71b6b9" stroke-width="3"/>
+      <path d="M137 139V91h30v48Z" fill="#e0e9dc" stroke="#122b3d" stroke-width="4"/>
+      <path d="M143 97h18v20h-18Z" fill="#285568"/>
+      <path d="M181 119h29v16h-29zm36 0h29v16h-29z" fill="#cd6949" stroke="#193348" stroke-width="3"/>
+      <path d="M192 118v-10h-10v-8h10v5h6v-11h7v12h-6v12zm36 0v-10h-10v-8h10v5h6v-11h7v12h-6v12z" fill="#a0d679"/>
+    </g>
+    <g id="next">
+      <circle r="19" fill="#122438" stroke="#ffc95a" stroke-width="3"/>
+      <path d="M-9 0H8m-7-8 8 8-8 8" fill="none" stroke="#ffc95a" stroke-width="4"/>
+    </g>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1080" height="338" fill="url(#sky)"/>
+    <path d="M0 198h94v34h82v-54h68v-31h49v24h91v38h352v-20h123v-28h54v25h96v-30h71v182H0Z" fill="#81536b"/>
+    <path d="M0 239h128v-32h77v20h130v-27h431v-12h50v40h96v-15h92v19h76v106H0Z" fill="#424764"/>
+    <path d="M50 93h4v4h-4zm73 36h4v4h-4zm159-55h4v4h-4zm46 45h3v3h-3zm430 80h4v4h-4zm100 40h3v3h-3zm186-47h3v3h-3z" fill="#cbe5ed"/>
+    <path d="M0 288h117v-32h45v-21h185v59h387v-15h98v15h248v44H0Z" fill="#604052"/>
+    <path d="M0 300h117v-32h45v-21h185v59h387v-15h98v15h248" fill="none" stroke="#122438" stroke-width="24"/>
+    <path d="M0 296h117v-32h45v-21h185v59h387v-15h98v15h248" fill="none" stroke="#39836b" stroke-width="15"/>
+    <path d="M0 288h117v-32h45v-21h185v59h387v-15h98v15h248" fill="none" stroke="#b3d873" stroke-width="5"/>
+    <!-- The learner aims a hand camera. The same scene fills the preview. -->
+    <text class="heading" x="179" y="43">Frame a scene</text>
+    <use href="#site" transform="translate(130 126) scale(.77)"/>
+    <use href="#astronaut" transform="translate(35 171) scale(1.15)" color="#f79242"/>
+    <path d="M98 225l45-55m-41 58 76-10" stroke="#ffdd8c" stroke-width="3" stroke-dasharray="6 6"/>
+    <g transform="translate(81 205) rotate(-17)">
+      <path d="M18 6h19v15H18z" fill="#96dbde" stroke="#142d43" stroke-width="4"/>
+      <path d="M0 1h5v-6h12v6h8v24H0Z" stroke="#142d43" stroke-width="4" fill="#ffc651"/>
+      <path d="M5 7h13v9H5Z" fill="#143950"/>
+    </g>
+    <!-- Preview and actions are local until Send. -->
+    <rect x="354" width="372" height="338" fill="#122438"/>
+    <text class="heading" x="540" y="43">Review your photo</text>
+    <rect x="383" y="67" width="314" height="181" rx="7" fill="url(#dusk)"/>
+    <path d="M383 177h123v-14h62v-21h54v15h75v80H383Z" fill="#81536b"/>
+    <path d="M383 191h86v11h122v-10h106v48H383Z" fill="#424764"/>
+    <use href="#site" transform="translate(405 84)"/>
+    <path d="M383 224h314v20H383Z" fill="#39836b"/><path d="M383 224h314" stroke="#b3d873" stroke-width="5"/>
+    <rect x="383" y="67" width="314" height="181" rx="7" stroke="#e4e9dc" stroke-width="4" fill="none"/>
+    <rect x="381" y="267" width="96" height="46" rx="8" fill="#294762"/>
+    <rect x="486" y="267" width="106" height="46" rx="8" fill="#294762"/>
+    <rect x="601" y="267" width="98" height="46" rx="8" fill="#ffce67"/>
+    <text class="action" x="429" y="297">Cancel</text>
+    <text class="action" x="539" y="297">Retake</text>
+    <text class="action" x="650" y="297" style="fill:#122438">Send</text>
+    <!-- After Send, the astronaut proposes a measurement. -->
+    <text class="heading" x="903" y="43">Get a private reply</text>
+    <path d="M753 67h299v101h-59v16h-18v-16H753Z" fill="#fff7da" stroke="#122438" stroke-width="4"/>
+    <text class="reply" x="902" y="96">Would you measure</text>
+    <text class="reply" x="902" y="123">the same wind speed</text>
+    <text class="reply" x="902" y="150">behind the greenhouse?</text>
+    <use href="#astronaut" transform="translate(1012 194) scale(-1 1)" color="#42c5bf"/>
+    <path d="M881 294v-52" stroke="#132d40" stroke-width="13"/><path d="M881 294v-52" stroke="#d6e3db" stroke-width="5"/>
+    <path d="M854 220h55v42h-55z" fill="#d3e1d7" stroke="#122b3d" stroke-width="5"/>
+    <path d="M860 226h43v30h-43Z" fill="#16374a"/><path d="M865 242h10v-8h7v14h8v-8h8" fill="none" stroke="#83d997" stroke-width="4"/>
+    <use href="#next" x="354" y="168"/><use href="#next" x="726" y="168"/>
+  </g>
+</svg>
