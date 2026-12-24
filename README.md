@@ -6,6 +6,8 @@ To select a dialogue option must click enter then left click on the desired opti
 
 Alternatively you can spawn a guide agent with **`/agent spawn`** (`/agents` is an alias).
 
+See the [Mars habitat and collaboration findings](docs/mars-habitat-validation.md) for the experimental assessment rubric, historical comparisons and testing limits.
+
 **Spawn syntax**
 
 - **Player agent (config skin):** `/agent spawn player <skin> <name…>` — skin key from `skins.<agent_type>` in `config.yml`.
