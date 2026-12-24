@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="396" viewBox="0 0 1080 396" role="img" aria-labelledby="title desc">
+  <title id="title">Exploring the coast with QRF Agent</title>
+  <desc id="desc">A bee sidekick hovers beside a player. A windsock and instrument on the pier suggest measuring wind speed. A trail of golden squares crosses the water toward a greenhouse and wind turbine.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; text-anchor:middle; fill:#fff9e8 }
+      .label { font-size:27px; font-weight:700 }
+      .prompt { font-size:20px; fill:#c7dcef }
+    </style>
+    <clipPath id="edge"><rect width="1080" height="396" rx="18"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#122438"/><stop offset=".45" stop-color="#253854"/><stop offset="1" stop-color="#e08468"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#238e9e"/><stop offset="1" stop-color="#14374f"/>
+    </linearGradient>
+    <pattern id="rock" width="110" height="55" patternUnits="userSpaceOnUse">
+      <path d="M0 0h110v55H0Z" fill="#604052"/>
+      <path d="M4 24h24v8H4zm39 12h32v12H43zM76 6h26v8H76z" fill="#453449"/>
+      <path d="M4 4h40v8H4zm84 29h12v8H88z" fill="#92545a"/>
+    </pattern>
+    <pattern id="panes" width="42" height="39" patternUnits="userSpaceOnUse">
+      <path d="M0 39V0H42" fill="none" stroke="#8eddde" stroke-opacity=".52" stroke-width="4"/>
+      <path d="M8 21 21 8m-7 16 9-9" fill="none" stroke="#caeeee" stroke-width="3" opacity=".32"/>
+    </pattern>
+    <g id="pine">
+      <path d="M-7 0v-60H7V0Z" fill="#512f3b"/>
+      <path d="M-41-26v-24h14v-15h-6v-20h14v-15h-5v-15h14v-20h20v20h14v15h-5v15h14v20h-6v15h14v24Z" fill="#102e40"/>
+      <path d="M-35-33v-12h15v-26h-7v-9h14v-29h10v-20h7v27h8v24h14v8h-6v26h14v11Z" fill="#16615e"/>
+      <path d="M-3-129h7v20h14v7H-3zm0 36H9v13h18v8H-3zm5 32h10v15h22v8H2Z" fill="#52ac86"/>
+    </g>
+    <!-- Same suit, potted seedlings and inspection marks as the Mars cutaway. -->
+    <g id="person" stroke="#112d40" stroke-width="4">
+      <path d="M3 0h48v40H3Z" fill="#eef4de"/><path d="M17 8h34v24H17Z" fill="#143950"/>
+      <path d="M23 13h19v5H23zm-1 6h6v5h-6z" fill="#76d3db" stroke="none"/>
+      <path d="M4 41h41v40H4z" fill="#f79242"/>
+      <path d="M-7 43H4v33H-7zM7 81h15v19H7zm21 0h15v19H28z" fill="#c8dbd5"/>
+      <path d="M8 50h11v26H8zm25 1h8v8h-8z" fill="#faf3d2" stroke="none"/>
+      <path d="M44 51h17v13H44z" fill="#f79242"/>
+      <path d="M8 96h16v5H8zm21 0h16v5H29z" stroke="none" fill="#183044"/>
+    </g>
+    <g id="bee" stroke="#10283d" stroke-width="4">
+      <path d="M37 8v-26h19v26m-14 0v-19h26V4H56v4" fill="#c1f1ef"/>
+      <path d="M1 0h66v42H1Z" fill="#ffcb4d"/>
+      <path d="M38 2h9v38h-9zm18 0h7v38h-7zm13 17h7v6h-7zM12 44h5v7h-5zm17 0h5v7h-5zm17 0h5v7h-5z" fill="#182a3a" stroke="none"/>
+      <path d="M5 14h8v11H5zm19 0h8v11h-8zM15 28h7v4h-7z" stroke="none" fill="#122438"/>
+      <path d="M5 26h7v5H5zm20 0h7v5h-7z" fill="#fa835c" stroke="none"/>
+      <path d="M8 0v-9H2m24 9v-9h6" fill="none"/>
+    </g>
+    <g id="plant">
+      <path d="M0 0h46v25H0Z" fill="#cd6949" stroke="#193348" stroke-width="4"/>
+      <path d="M19 0v-22H7v-8H-1v-12h14v8h9v9h6v-9h16v11h-8v8H26V0Z" fill="#7fc075"/>
+      <path d="M19-28v-22h9v16h-4v6Z" fill="#bade75"/>
+    </g>
+    <path id="blade" d="M-6-7v-28h4v-23h6v23h3v28Z" fill="#eef4de" stroke="#163144" stroke-width="4"/>
+    <path id="house" d="M836 242v-84h21v-22h25v-16h78v16h25v22h21v84Z"/>
+    <g id="step">
+      <rect x="-10" y="-10" width="20" height="20" fill="#ffd664" opacity=".18"/>
+      <rect x="-5" y="-5" width="10" height="10" fill="#fff3b1" stroke="#ffba47" stroke-width="3"/>
+    </g>
+    <g id="pin"><circle r="9" fill="#152b44" stroke="#ffcd62" stroke-width="4"/><circle r="3" fill="#fff8cb"/></g>
+    <g id="fish" fill="#f4b555"><path d="M0 4h5V0h16v4h6v8h-6v4H5v-4H0ZM27 5l10-5v16L27 11Z"/><path d="M6 5h4v4H6z" fill="#133148"/></g>
+  </defs>
+  <g clip-path="url(#edge)">
+    <path fill="url(#sky)" d="M0 0h1080v307H0z"/>
+    <path fill="#b6cde3" d="M26 92h4v4h-4zm66 20h3v3h-3zm236-7h4v4h-4zm40 51h4v4h-4zm74-63h3v3h-3zm164 45h3v3h-3zm47-40h4v4h-4zm143 19h4v4h-4zm241-18h3v3h-3z"/>
+    <path fill="#faac74" d="M314 237v-31h8v-13h13v-8h38v8h13v13h8v31Z"/>
+    <path fill="#ffda8c" d="M322 218v-12h8v-10h12v-5h24v5h12v10h8v12Z"/>
+    <!-- Stepped shoreline, seen directly from the side. -->
+    <path d="M0 179h106v24h39v-9h66v16h68v18h41v12h93v-13h24v-19h52v15h63v-28h35v-12h23v-15h43v23h54v23h76v-15h113v28h184v88H0Z" fill="#80506a"/>
+    <path d="M0 242h61v-23h89v9h80v17h69v17h82v10h80v-14h83v-14h54v-18h47v-13h56v17h52v22h327v47H0Z" fill="#3c4663"/>
+    <path d="M0 296h1080v100H0z" fill="url(#sea)"/>
+    <path d="M280 305h520M355 331h46m19 0h29m104-8h75m-314 50h71m186 5h30m47-29h33m-181 0h25" fill="none" stroke="#56c3c8" stroke-width="5"/>
+    <use href="#fish" x="413" y="358"/><use href="#fish" transform="translate(562 339) scale(-.75 .75)"/>
+    <path d="M399 352h5v5h-5zm-10-10h6v6h-6zm181-5h5v5h-5z" fill="#92e9e3"/>
+    <!-- Grass, exposed rock and the boardwalk. -->
+    <path fill="url(#rock)" d="M0 277h251v21h54v44h33v54H0ZM1080 242H751v20h-36v19h-35v17h-34v59h-25v39h459Z"/>
+    <path d="M0 284h245v21h56m341 0h44v-17h35v-19h36v-20h323" stroke="#16364a" stroke-width="28" fill="none"/>
+    <path d="M0 281h248v21h53m341 0h41v-17h35v-19h36v-20h326" stroke="#378365" stroke-width="18" fill="none"/>
+    <path d="M0 273h256v21h45m341 0h33v-17h35v-19h36v-20h334" stroke="#b3d873" stroke-width="6" fill="none"/>
+    <path d="M337 301v70m139-70v80m133-80v61" stroke="#162e42" stroke-width="17"/>
+    <path d="M337 301v54m139-54v59m133-59v40" stroke="#a06a4f" stroke-width="7"/>
+    <path d="M278 301H665" stroke="#122b3d" stroke-width="21"/><path d="M278 300H665" stroke="#e0a368" stroke-width="10" stroke-dasharray="27 4"/>
+    <use href="#pine" x="36" y="271"/><use href="#pine" transform="translate(88 271) scale(.68)"/>
+    <use href="#pine" transform="translate(1052 236) scale(.89)"/>
+    <use href="#person" transform="translate(135 155) scale(1.12)"/>
+    <use href="#bee" x="231" y="155"/>
+    <path d="M96 99h71v36h-19v12h-11v-12h-41Z" fill="#f6f6df" stroke="#132b40" stroke-width="4"/>
+    <path d="M109 114h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z" fill="#24465d"/>
+    <!-- Windsock and live instrument on the pier. -->
+    <path d="M456 291V145" stroke="#163144" stroke-width="13"/><path d="M456 291V145" stroke="#d6e3db" stroke-width="5"/>
+    <path d="M456 147l24-19v42Z" fill="none" stroke="#15344a" stroke-width="4"/>
+    <path d="M480 129h30v6h30v6h30v24h-30v-3h-30v6h-30Z" fill="#fa824c" stroke="#112b3f" stroke-width="5"/>
+    <path d="M495 132h13v33h-13zm32 6h12v21h-12zm26 6h14v18h-14Z" fill="#fff4df"/>
+    <path d="M429 221h55v42h-55z" fill="#d3e1d7" stroke="#122b3d" stroke-width="5"/>
+    <path d="M435 227h43v30h-43Z" fill="#16374a"/><path d="M440 243h10v-8h7v14h8v-8h8" fill="none" stroke="#83d997" stroke-width="4"/>
+    <path d="M395 166h25m-17 12h32m142-25h28m-15 11h27" stroke="#b3d8e2" stroke-width="3"/>
+    <!-- A wind turbine and greenhouse on the opposite bank. -->
+    <path d="M707 259v-98h15v98Z" fill="#d5e1d6" stroke="#163144" stroke-width="5"/>
+    <g transform="translate(715 162) rotate(15)">
+      <use href="#blade"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/>
+      <circle r="11" fill="#ffb86b" stroke="#163144" stroke-width="5"/>
+    </g>
+    <use href="#house" fill="#2a677b"/>
+    <use href="#house" fill="url(#panes)" stroke="#0b273e" stroke-width="18"/>
+    <use href="#house" fill="none" stroke="#d3e1d7" stroke-width="9"/>
+    <path d="M853 171h35v68h-35Z" fill="#e0e9dc" stroke="#122b3d" stroke-width="5"/>
+    <path d="M860 179h21v27h-21z" fill="#285568"/><path d="M872 213h9v6h-9Z" fill="#17354a"/>
+    <use href="#plant" transform="translate(902 217) scale(.77)"/><use href="#plant" transform="translate(952 217) scale(.77)"/>
+    <path d="M906 155h82" stroke="#193344" stroke-width="12"/><path d="M915 155h62" stroke="#ffe395" stroke-width="5"/>
+    <!-- Wayfinding squares stop outside the entrance. -->
+    <use href="#step" x="238" y="251"/><use href="#step" x="283" y="270"/>
+    <use href="#step" x="331" y="275"/><use href="#step" x="381" y="275"/>
+    <use href="#step" x="528" y="275"/><use href="#step" x="578" y="275"/>
+    <use href="#step" x="628" y="275"/><use href="#step" x="673" y="253"/>
+    <use href="#step" x="700" y="235"/><use href="#step" x="745" y="216"/><use href="#step" x="790" y="216"/>
+    <path d="M175 86v6h72v39M540 86v14h-60v30M899 86v15H790v115" fill="none" stroke="#ffcd62" stroke-width="3"/>
+    <use href="#pin" x="247" y="131"/><use href="#pin" x="480" y="130"/><use href="#pin" x="790" y="216"/>
+    <text class="label" x="175" y="39">Meet your guide</text>
+    <text class="prompt" x="175" y="70">Choose a sidekick</text>
+    <text class="label" x="540" y="39">Take a reading</text>
+    <text class="prompt" x="540" y="70">How fast is the wind?</text>
+    <text class="label" x="899" y="39">Follow a trail</text>
+    <text class="prompt" x="899" y="70">Find the greenhouse</text>
+  </g>
+</svg>

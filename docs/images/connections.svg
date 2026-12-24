@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="848" viewBox="0 0 1080 848" role="img" aria-labelledby="title desc">
+  <title id="title">How QRF Agent uses plugins and context</title>
+  <desc id="desc">Paper, Citizens, ProtocolLib, WorldGuard, QRF-Journey and Quests support game interactions. Local replies use a classifier and templates. An optional language model can use world notes, scene and conversation context. When learner context is enabled, MySQL supplies measurements, observations, recent places and saved scores. Research logging is a separate output. The paused builder, legacy assessor and Mars prototype are shown separately.</desc>
+  <defs>
+    <style>
+      text {font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:20px;fill:#c7dcef}
+      .heading {font-size:28px;font-weight:700;fill:#fff9e8}
+      .name {font-size:23px;font-weight:700;fill:#fff9e8}
+      .system {font-size:22px;font-weight:700;fill:#ffcf75}
+      .small {font-size:19px}
+      .center {text-anchor:middle}
+      .port {stroke:#ffcd62;stroke-width:3;fill:none}
+    </style>
+    <clipPath id="edge"><rect width="1080" height="848" rx="18"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#122438"/><stop offset=".45" stop-color="#253854"/><stop offset="1" stop-color="#e08468"/>
+    </linearGradient>
+    <pattern id="rock" width="110" height="48" patternUnits="userSpaceOnUse">
+      <path fill="#663f4c" d="M0 0h110v48H0Z"/><path fill="#92545a" d="M8 7h26v8H8zm45 24h30v9H53z"/>
+    </pattern>
+    <g id="pin"><circle r="8" fill="#152b44" stroke="#ffcd62" stroke-width="4"/><circle r="3" fill="#fff8cb"/></g>
+    <path id="arrow" d="M0 0l-12-8V8Z" fill="#ffcd62"/>
+    <!-- One icon per integration. -->
+    <g id="biome">
+      <path d="M0 8h40v30H0z" fill="#b76a4e"/><path d="M0 6h40v12H29v6h-7v-6H10v4H0Z" fill="#8cd079"/>
+      <path d="M6 28h8v5H6zm21 0h7v6h-7z" fill="#804154"/><path d="M0 6h40v5H0z" fill="#d1ec91"/>
+    </g>
+    <g id="helmet">
+      <path d="M1 3h38v34H1Z" fill="#f0f1de"/><path d="M10 10h29v20H10Z" fill="#295771"/>
+      <path d="M14 14h15v4H14zm0 5h5v4h-5z" fill="#8ce9e2"/>
+    </g>
+    <g id="sign">
+      <path d="M16 26h8v13h-8Z" fill="#9b5a45"/><path d="M0 3h40v25H0z" fill="#f3bc71"/>
+      <path d="M5 9h31v4H5zm0 9h22v4H5z" fill="#7b4137"/>
+    </g>
+    <g id="shield">
+      <path d="M1 4h38v20h-5v6h-7v5h-4v4h-6v-4h-5v-5H6v-6H1Z" fill="#9fe1db"/>
+      <path d="M7 10h26v11h-5v6h-5v4h-6v-4h-5v-6H7Z" fill="#25828a"/>
+      <path d="M20 10h13v11h-5v6h-5v4h-3Z" fill="#53b6b2"/>
+    </g>
+    <g id="marker">
+      <path d="M9 2h22v5h5v17h-6v5h-5v6h-4v5h-3v-5h-4v-6H9v-5H4V7h5Z" fill="#f78e57"/>
+      <path d="M14 9h12v11H14z" fill="#ffefcb"/>
+    </g>
+    <g id="scroll">
+      <path d="M3 2h29v6h6v7h-7v21H7V25H3Z" fill="#f9dda0"/><path d="M0 29h24v7h6v4H3v-4H0z" fill="#d78651"/>
+      <path d="M10 9h15v4H10zm0 9h10v4H10z" fill="#9f5a48"/>
+    </g>
+    <g id="meter">
+      <path d="M0 3h40v30H0Z" fill="#99d3cf"/><path d="M4 7h32v22H4z" fill="#123550"/>
+      <path d="M7 19h6v-7h5v12h6v-8h8" stroke="#91da7e" stroke-width="3" fill="none"/><path d="M13 33h14v5H13z" fill="#dee9d6"/>
+    </g>
+    <g id="notes">
+      <path d="M5 1h31v38H5Z" fill="#f7efcf"/><path d="M5 1h7v38H5z" fill="#ee8656"/>
+      <path d="M1 7h9v4H1zm0 11h9v4H1zm0 11h9v4H1z" fill="#b2d9dc"/>
+      <path d="M17 9h14v4H17zm0 8h14v4H17zm0 8h7v4h-7z" fill="#437991"/>
+    </g>
+    <g id="steps" fill="#facc73">
+      <path d="M3 13h13v15H3zm1 18h11v7H4zM24 1h13v15H24zm1 18h11v7H25z"/>
+    </g>
+    <g id="scores">
+      <path d="M1 22h10v15H1z" fill="#ef8554"/><path d="M15 13h10v24H15z" fill="#ffcd62"/><path d="M29 3h10v34H29z" fill="#66cebb"/>
+    </g>
+    <g id="db">
+      <path d="M2 3h36v10H2zm0 13h36v10H2zm0 13h36v10H2z" fill="#71adc1"/>
+      <path d="M6 6h6v4H6zm0 13h6v4H6zm0 13h6v4H6z" fill="#baffcb"/>
+    </g>
+    <g id="operator" stroke="#112d40" stroke-width="4">
+      <path d="M3 0h48v40H3Z" fill="#eef4de"/><path d="M17 8h34v24H17Z" fill="#143950"/>
+      <path d="M23 13h19v5H23zm-1 6h6v5h-6z" fill="#76d3db" stroke="none"/>
+      <path d="M4 41h41v40H4zM44 51h17v13H44z" fill="#f79242"/>
+      <path d="M-7 43H4v33H-7zM7 81h15v19H7zm21 0h15v19H28z" fill="#c8dbd5"/>
+      <path d="M8 50h11v26H8zm25 1h8v8h-8z" fill="#faf3d2" stroke="none"/>
+    </g>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1080" height="848" fill="#122438"/>
+    <!-- Window behind the player and the bee guide. -->
+    <path d="M350 0h380v289H350Z" fill="url(#sky)"/>
+    <path d="M370 212h40v-21h28v15h23v12h58v12h28v-28h36v-13h40v-18h48v-24h39v140H370Z" fill="#804459"/>
+    <path d="M372 230h26v-8h38v17h35v7h116v-15h24v-16h53v-9h46v69H372Z" fill="#bb6250"/>
+    <path d="M419 119h4v4h-4zm65-22h4v4h-4zm113 5h4v4h-4zm63 30h4v4h-4zm-124 18h4v4h-4z" fill="#aed5df"/>
+    <use href="#operator" transform="translate(446 159) scale(1.05)"/>
+    <g transform="translate(580 146)" stroke="#112d40" stroke-width="4">
+      <path d="M30 5v-22h16V0h17v-9H43v15" fill="#b8eeed"/>
+      <path d="M0 0h58v37H0Z" fill="#ffcb4d"/>
+      <path d="M33 2h8v33h-8zm14 0h7v33h-7zM5 11h7v10H5zm16 0h7v10h-7zM13 25h7v4h-7zM60 16h6v5h-6z" fill="#122438" stroke="none"/>
+      <path d="M7 0v-8H2m20 8v-8h5M12 38v6m14-6v6m14-6v6" fill="none"/>
+    </g>
+    <path d="M440 105h70v35h-23v10h-11v-10h-36Z" fill="#fff8dc" stroke="#122438" stroke-width="4"/>
+    <path d="M452 119h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z" fill="#234962"/>
+    <path d="M520 227h70v36h-70z" fill="#173245" stroke="#0d2839" stroke-width="5"/>
+    <path d="M524 231h29v29h-29z" fill="#f79242"/><path d="M557 231h29v29h-29z" fill="#42c5bf"/>
+    <use href="#meter" transform="translate(530 182) scale(1.17)"/>
+    <path d="M360 272h360" stroke="#0e2c40" stroke-width="20"/>
+    <path d="M370 271h340" stroke="#ced8ca" stroke-width="10" stroke-dasharray="38 4"/>
+    <g class="center">
+      <text class="heading" x="540" y="47">QRF Agent</text>
+      <text x="540" y="78">Menu choices and chat</text>
+    </g>
+    <!-- Live game connections. -->
+    <rect x="18" y="18" width="337" height="510" rx="12" fill="#1b374d" stroke="#315772" stroke-width="3"/>
+    <text class="heading" x="40" y="59">In the game</text>
+    <path d="M40 78H333" stroke="#427087" stroke-width="2"/>
+    <use href="#biome" x="38" y="101"/>
+    <text class="name" x="96" y="116">Paper</text><text class="small" x="96" y="142">World, blocks, light, biome</text>
+    <use href="#helmet" x="38" y="172"/>
+    <text class="name" x="96" y="187">Citizens</text><text x="96" y="213">Guide and nearby NPCs</text>
+    <use href="#sign" x="38" y="243"/>
+    <text class="name" x="96" y="258">ProtocolLib</text><text x="96" y="284">Sign input</text>
+    <use href="#shield" x="38" y="314"/>
+    <text class="name" x="96" y="329">WorldGuard</text><text x="96" y="355">Regions and landmarks</text>
+    <use href="#marker" x="38" y="385"/>
+    <text class="name" x="96" y="400">QRF-Journey</text><text x="96" y="426">Waypoints and routes</text>
+    <use href="#scroll" x="38" y="456"/>
+    <text class="name" x="96" y="471">Quests</text><text x="96" y="497">Active quest descriptions</text>
+    <path class="port" d="M355 188h64"/><use href="#pin" x="355" y="188"/><use href="#arrow" x="422" y="188"/>
+    <!-- Local and model paths are alternatives. Learner data goes only to the model path. -->
+    <g class="center">
+      <rect x="390" y="297" width="300" height="79" rx="10" fill="#194450" stroke="#4c9d97" stroke-width="3"/>
+      <text class="name" x="540" y="329">Local replies</text>
+      <text x="540" y="357">PMML classifier + templates</text>
+      <rect x="390" y="394" width="300" height="134" rx="10" fill="#223d58" stroke="#537a99" stroke-width="3"/>
+      <text class="name" x="540" y="426">Optional model</text>
+      <text x="540" y="455">World prompt + lesson files</text>
+      <text x="540" y="482">Recent chat in this world</text>
+      <text x="540" y="509">Location and scene clues</text>
+    </g>
+    <!-- Blue terminal for optional shared-table reads. -->
+    <rect x="725" y="18" width="337" height="510" rx="12" fill="#1b374d" stroke="#315772" stroke-width="3"/>
+    <text class="heading" x="747" y="59">Learner activity</text>
+    <path d="M747 78h293" stroke="#427087" stroke-width="2"/>
+    <use href="#meter" x="745" y="101"/>
+    <text class="name" x="803" y="116">Science Tools</text><text x="803" y="142">Recent readings</text>
+    <use href="#notes" x="745" y="178"/>
+    <text class="name" x="803" y="193">Observations</text>
+    <text x="803" y="219">Your notes and nearby</text><text x="803" y="243">public observations</text>
+    <use href="#steps" x="745" y="278"/>
+    <text class="name" x="803" y="293">Position Tracker</text><text x="803" y="319">Places and biomes</text>
+    <use href="#scores" x="745" y="355"/>
+    <text class="name" x="803" y="370">Student Feedback</text><text x="803" y="396">Saved progress scores</text>
+    <path d="M747 424h293" stroke="#427087" stroke-width="2"/>
+    <use href="#db" x="745" y="452"/>
+    <text class="system" x="803" y="467">Shared MySQL</text><text x="803" y="495">Context off by default</text>
+    <path class="port" d="M725 465h-32"/><use href="#pin" x="725" y="465"/><use href="#arrow" transform="translate(691 465) rotate(180)"/>
+    <!-- Outputs and service choices. -->
+    <path d="M0 554h1080v125H0Z" fill="#21374e"/>
+    <path d="M0 554h1080M360 574v83m360 0v-83" stroke="#476278" stroke-width="2"/>
+    <g class="center">
+      <text class="system" x="180" y="592">Game actions</text>
+      <text x="180" y="623">Run tools, open /progress</text><text x="180" y="649">or request a route</text>
+      <text class="system" x="540" y="592">Model options</text>
+      <text x="540" y="623">OpenAI, Gemini or an</text><text x="540" y="649">OpenAI-compatible server</text>
+      <text class="system" x="900" y="592">Research records</text>
+      <text x="900" y="623">MySQL can store messages,</text><text x="900" y="649">replies and action events</text>
+    </g>
+    <!-- Distinct from the active paths above. -->
+    <path d="M0 680h1080v168H0Z" fill="#282c42"/>
+    <path d="M0 822h108v-10h62v10h105v-8h55v12h211v-8h111v7h117v-14h65v12h115v-9h131v34H0Z" fill="url(#rock)"/>
+    <path d="M0 680h1080" stroke="#be896a" stroke-width="3" stroke-dasharray="10 8"/>
+    <g class="center">
+      <text class="system" x="180" y="721">Paused builder</text>
+      <text class="name" x="180" y="755">CoreProtect</text>
+      <text x="180" y="784">Block history for replay</text>
+      <text class="system" x="540" y="721">Legacy assessment</text>
+      <text class="name" x="540" y="755">Habitat-Assesser</text>
+      <text x="540" y="784">Team event to external ML API</text>
+      <text class="system" x="900" y="721">Mars prototype</text>
+      <text class="name" x="900" y="755">HeadDatabase</text>
+      <text x="900" y="784">Head textures and labels</text>
+    </g>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 
 A Minecraft science guide for [WHIMC](https://whimcproject.web.illinois.edu/). Bring a sidekick along as you explore, ask about the world around you, take measurements and find a trail to the next investigation.
 
-![Illustration of an explorer and a hovering bee guide looking across a bay toward a wind turbine and greenhouse. A trail of lights leads up the cliff.](docs/images/coast-guide.png)
+![A player meets a bee sidekick, measures wind at a pier and follows a golden trail to a greenhouse.](docs/images/coast-guide.svg)
 
 [Play](#meet-your-guide) · [Connected plugins](#connected-plugins) · [Paused features](#paused-and-legacy-features) · [Work in progress](#work-in-progress) · [Server guide](docs/server-guide.md) · [Download](https://github.com/whimc/qrf-agent/releases/latest)
 
@@ -45,6 +45,10 @@ Want a walking astronaut? Try `/agent spawn player astronaut Nova`. For a hoveri
 
 ## Connected plugins
 
+![QRF Agent connects live Minecraft features to local replies or an optional language model. Learner context from shared MySQL tables is off by default. Research logging, paused features and the Mars preview appear separately.](docs/images/connections.svg)
+
+[Open the full-size diagram](docs/images/connections.svg) · [Read the text description](docs/images/README.md#how-the-connections-work) · [Explore the technical map](docs/contributor-review/relationship-map.md)
+
 | What you can do | What makes it work |
 | --- | --- |
 | Bring a guide along | [Citizens](https://github.com/CitizensDev/Citizens2) manages the characters. Player-shaped guides walk and animal guides hover. [ProtocolLib](https://github.com/dmulloy2/ProtocolLib) supports the sign input menu. [Movement settings](docs/server-guide.md#movement) |
@@ -84,5 +88,5 @@ The prototype estimates base boundaries and gives each builder feedback on two s
 Start with a compatible Paper server, Citizens, ProtocolLib and MySQL. The plugin targets Java 21. The default discussion mode runs locally. For a source build, run `sh mvnw -B -ntp verify`.
 
 * [Install and configure](docs/server-guide.md#installation) · [Commands](docs/server-guide.md#commands) · [Permissions](docs/server-guide.md#permissions) · [Skins](docs/server-guide.md#skins) · [Example configuration](example-config.yml)
-* [Plugin relationship map](docs/contributor-review/relationship-map.md) · [Human testing checklist](https://github.com/whimc/qrf-agent/issues/45) · [Build and release process](docs/ci-and-releases.md)
+* [Human testing checklist](https://github.com/whimc/qrf-agent/issues/45) · [Build and release process](docs/ci-and-releases.md)
 * [Quick Red Fox research](https://whimcproject.web.illinois.edu/qrf/) · [Contributing](CONTRIBUTING.md) · [License](LICENSE) · [Artwork and screenshot credits](docs/images/README.md)
