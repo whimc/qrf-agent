@@ -197,4 +197,4 @@ The prompt also includes the player's **live** coordinates. Results are appended
 
 Free discussion (menu) and `/agent chat test` both show **Thinking…** and block overlapping turns while a reply is in flight.
 
-See the main [README](../README.md) for LLM provider setup, world prompts, and dialogue behavior.
+See the server guide for [provider setup](server-guide.md#providers), [world prompts](server-guide.md#prompts-and-reference-files) and [dialogue behavior](server-guide.md#dialogue).
